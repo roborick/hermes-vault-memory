@@ -1,0 +1,430 @@
+{
+ "note": "Round 2 aggregate results. Token counts and API-equivalent USD from the local proxy log; actual spend $0 (Claude subscription via Claude Agent SDK).",
+ "price_per_M": {
+  "inp": 0.1,
+  "cache_write": 0.2,
+  "cache_read": 0.01,
+  "out": 0.5
+ },
+ "monthly_tokens": {
+  "chat_only": 4000000,
+  "chat_plus_kanban": 32000000
+ },
+ "corpus_tokens": 371539,
+ "judge": {
+  "calls": 338,
+  "errors": 0,
+  "prompt_tokens": 348630,
+  "output_tokens": 21939,
+  "usd_api_equiv": 0.0664
+ },
+ "round2_total": {
+  "calls": 1078,
+  "prompt_tokens": 9051649,
+  "output_tokens": 1610913,
+  "usd_api_equiv": 1.9901
+ },
+ "systems": {
+  "vault": {
+   "name": "Vault + BM25 (control rerun, round-1 vault arm)",
+   "score_pct": 82.4,
+   "fully_right_pct": 67.6,
+   "abstain": "5/5",
+   "wrong": 0,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 1,
+   "by_category_pct": {
+    "policy": 85.0,
+    "decision": 78.6,
+    "kanban": 80.8,
+    "changed": 85.7
+   },
+   "recall_latency_s": {
+    "p50": 0.005,
+    "p95": 0.01
+   },
+   "ingest_wall_secs": 0.1,
+   "context_chars_median": 33270,
+   "llm_ingest": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_recall": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_reader": {
+    "calls": 42,
+    "errors": 0,
+    "prompt_tokens": 594942,
+    "output_tokens": 9445,
+    "usd_api_equiv": 0.1237
+   },
+   "monthly_usd_api_equiv": {
+    "chat_only": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    },
+    "chat_plus_kanban": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    }
+   }
+  },
+  "sessionsearch": {
+   "name": "Hermes session_search, tool defaults (limit 3, adaptive)",
+   "score_pct": 62.2,
+   "fully_right_pct": 40.5,
+   "abstain": "5/5",
+   "wrong": 0,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 6,
+   "by_category_pct": {
+    "policy": 60.0,
+    "decision": 64.3,
+    "kanban": 61.5,
+    "changed": 64.3
+   },
+   "recall_latency_s": {
+    "p50": 0.014,
+    "p95": 0.019
+   },
+   "ingest_wall_secs": 2.3,
+   "context_chars_median": 9963,
+   "llm_ingest": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_recall": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_reader": {
+    "calls": 43,
+    "errors": 0,
+    "prompt_tokens": 210666,
+    "output_tokens": 7308,
+    "usd_api_equiv": 0.0449
+   },
+   "monthly_usd_api_equiv": {
+    "chat_only": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    },
+    "chat_plus_kanban": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    }
+   }
+  },
+  "sessionsearch-full": {
+   "name": "Hermes session_search, limit 8, full detail",
+   "score_pct": 70.3,
+   "fully_right_pct": 51.4,
+   "abstain": "5/5",
+   "wrong": 1,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 3,
+   "by_category_pct": {
+    "policy": 70.0,
+    "decision": 71.4,
+    "kanban": 61.5,
+    "changed": 85.7
+   },
+   "recall_latency_s": {
+    "p50": 0.03,
+    "p95": 0.042
+   },
+   "ingest_wall_secs": 2.3,
+   "context_chars_median": 44090,
+   "llm_ingest": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_recall": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_reader": {
+    "calls": 43,
+    "errors": 0,
+    "prompt_tokens": 700966,
+    "output_tokens": 11103,
+    "usd_api_equiv": 0.1421
+   },
+   "monthly_usd_api_equiv": {
+    "chat_only": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    },
+    "chat_plus_kanban": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    }
+   }
+  },
+  "sessionsearch-real": {
+   "name": "Hermes session_search, limit 8, full, store as a real install has it (Kanban sessions hidden, no notes)",
+   "score_pct": 37.8,
+   "fully_right_pct": 21.6,
+   "abstain": "5/5",
+   "wrong": 3,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 14,
+   "by_category_pct": {
+    "policy": 40.0,
+    "decision": 78.6,
+    "kanban": 19.2,
+    "changed": 28.6
+   },
+   "recall_latency_s": {
+    "p50": 0.044,
+    "p95": 0.054
+   },
+   "ingest_wall_secs": 1.8,
+   "context_chars_median": 74509,
+   "llm_ingest": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_recall": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_reader": {
+    "calls": 42,
+    "errors": 0,
+    "prompt_tokens": 923538,
+    "output_tokens": 15887,
+    "usd_api_equiv": 0.1923
+   },
+   "monthly_usd_api_equiv": {
+    "chat_only": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    },
+    "chat_plus_kanban": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    }
+   }
+  },
+  "mnemosyne-default": {
+   "name": "Mnemosyne, default config",
+   "score_pct": 1.4,
+   "fully_right_pct": 0.0,
+   "abstain": "5/5",
+   "wrong": 0,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 36,
+   "by_category_pct": {
+    "policy": 0.0,
+    "decision": 0.0,
+    "kanban": 3.8,
+    "changed": 0.0
+   },
+   "recall_latency_s": {
+    "p50": 0.0235,
+    "p95": 0.04
+   },
+   "ingest_wall_secs": 40.8,
+   "context_chars_median": 185,
+   "llm_ingest": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_recall": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_reader": {
+    "calls": 42,
+    "errors": 0,
+    "prompt_tokens": 34336,
+    "output_tokens": 294,
+    "usd_api_equiv": 0.0067
+   },
+   "monthly_usd_api_equiv": {
+    "chat_only": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    },
+    "chat_plus_kanban": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    }
+   }
+  },
+  "mnemosyne": {
+   "name": "Mnemosyne, cross-session global recall, user+assistant turns",
+   "score_pct": 51.4,
+   "fully_right_pct": 29.7,
+   "abstain": "5/5",
+   "wrong": 3,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 7,
+   "by_category_pct": {
+    "policy": 40.0,
+    "decision": 28.6,
+    "kanban": 69.2,
+    "changed": 57.1
+   },
+   "recall_latency_s": {
+    "p50": 0.0855,
+    "p95": 0.108
+   },
+   "ingest_wall_secs": 70.2,
+   "context_chars_median": 6841,
+   "llm_ingest": {
+    "calls": 0,
+    "errors": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "usd_api_equiv": 0
+   },
+   "llm_recall": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_reader": {
+    "calls": 44,
+    "errors": 0,
+    "prompt_tokens": 165184,
+    "output_tokens": 8261,
+    "usd_api_equiv": 0.0372
+   },
+   "monthly_usd_api_equiv": {
+    "chat_only": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    },
+    "chat_plus_kanban": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    }
+   }
+  },
+  "openviking": {
+   "name": "OpenViking (local server, Personal Agent profile)",
+   "score_pct": 36.5,
+   "fully_right_pct": 24.3,
+   "abstain": "5/5",
+   "wrong": 6,
+   "stale": 1,
+   "made_up": 0,
+   "missed": 12,
+   "by_category_pct": {
+    "policy": 50.0,
+    "decision": 21.4,
+    "kanban": 42.3,
+    "changed": 21.4
+   },
+   "recall_latency_s": {
+    "p50": 0.116,
+    "p95": 0.481
+   },
+   "ingest_wall_secs": 4523.3,
+   "context_chars_median": 12035,
+   "llm_ingest": {
+    "calls": 397,
+    "errors": 0,
+    "prompt_tokens": 5680478,
+    "output_tokens": 1521287,
+    "usd_api_equiv": 1.2906
+   },
+   "llm_recall": {
+    "calls": 0,
+    "errors": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "usd_api_equiv": 0
+   },
+   "llm_reader": {
+    "calls": 42,
+    "errors": 0,
+    "prompt_tokens": 274455,
+    "output_tokens": 6728,
+    "usd_api_equiv": 0.0582
+   },
+   "monthly_usd_api_equiv": {
+    "chat_only": {
+     "ingest": 17.37,
+     "llm_recall_every_turn": 0.0,
+     "total": 17.37
+    },
+    "chat_plus_kanban": {
+     "ingest": 138.95,
+     "llm_recall_every_turn": 0.0,
+     "total": 138.95
+    }
+   }
+  },
+  "mnemoteca": {
+   "name": "Mnemoteca (CLI, default hybrid search)",
+   "score_pct": 62.2,
+   "fully_right_pct": 45.9,
+   "abstain": "5/5",
+   "wrong": 2,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 6,
+   "by_category_pct": {
+    "policy": 70.0,
+    "decision": 35.7,
+    "kanban": 69.2,
+    "changed": 64.3
+   },
+   "recall_latency_s": {
+    "p50": 0.691,
+    "p95": 0.764
+   },
+   "ingest_wall_secs": 918.4,
+   "context_chars_median": 2744,
+   "llm_ingest": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_recall": {
+    "calls": 0,
+    "usd_api_equiv": 0.0
+   },
+   "llm_reader": {
+    "calls": 42,
+    "errors": 0,
+    "prompt_tokens": 87676,
+    "output_tokens": 4856,
+    "usd_api_equiv": 0.02
+   },
+   "monthly_usd_api_equiv": {
+    "chat_only": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    },
+    "chat_plus_kanban": {
+     "ingest": 0.0,
+     "llm_recall_every_turn": 0.0,
+     "total": 0.0
+    }
+   }
+  }
+ }
+}
