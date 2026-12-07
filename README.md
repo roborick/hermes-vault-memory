@@ -8,7 +8,12 @@ session notes with a local full-text index scored **76–78%**. The best memory 
 The folder costs $0, runs no server and answers in milliseconds. Plain files searched with ripgrep scored
 **70%**. No memory at all scored **1%**. Full write-up: **[REPORT.md](REPORT.md)**.
 
-| System | Score | Made-up answers | Recall p50 | $/mo (API prices) | Runs |
+**What it cost us: $0.** Every LLM call in the test (ingest, recall, answering and judging) ran on Claude Haiku
+through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar column
+below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
+Anthropic API instead.
+
+| System | Score | Made-up answers | Recall p50 | API-equivalent $/mo (no subscription) | Runs |
 |---|---|---|---|---|---|
 | Markdown vault + SQLite FTS5/BM25 | 76–78% | 0–1 | 1–3 ms | $0 | nothing |
 | Honcho (representation + search) | 77% | 0 | 5.9 s | $12–92 | 5 containers |
@@ -21,6 +26,17 @@ The folder costs $0, runs no server and answers in milliseconds. Plain files sea
 | No memory | 1% | 0 | – | $0 | – |
 
 ±7 points of noise. One user, 42 questions. See the caveats in the report.
+
+**About the cost column.** We paid $0 extra: all of the roughly 5,100 Haiku calls went through a Claude
+subscription using the Claude Agent SDK runtime (the headless Claude Code CLI), exposed to the memory systems
+as an OpenAI- and Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk_proxy.py)).
+The $/mo figures are what the same memory work would cost at Haiku API list prices *without* a subscription,
+at this user's volume (about 4M tokens a month of chat; the low end of each range) plus 28M of Kanban work
+(the high end). Prices used: $0.10/M input, $0.20/M cache write, $0.01/M cache read and $0.50/M output, as
+billed in the Claude CLI's own cost report. At those prices the whole test would have cost about $12.41.
+The vault, plain files, Memanto, Limbic and no-memory rows are $0 either way: they use no LLM to save or
+recall. If you route background work like this through your own subscription, check its terms and usage
+limits first; a memory system's ingest can make thousands of calls a day.
 
 ## What's in the repo
 
@@ -46,8 +62,8 @@ The plugin does three things:
   also a `vault-memory` skill that tells the agent to search before answering questions about past work, plus
   a `hermes vault-memory` CLI and two automation blueprints.
 
-It uses no LLM and no network, and needs nothing but the Python standard library. It reads Hermes's `state.db`
-read-only.
+It uses no LLM and no network, and needs nothing but the Python standard library, so it costs $0 to run with
+or without a subscription. It reads Hermes's `state.db` read-only.
 
 **It is not a memory provider,** so it works alongside whichever provider you use: Honcho, Mem0, Hindsight,
 the built-in memory, or none. The provider gives the agent ambient context every turn. The vault gives it exact
@@ -96,7 +112,9 @@ If you sync the vault to a phone, consider leaving `Sessions/` out of Sync: it h
 
 The `templates/cron/` prompts are also registered as blueprints (`/blueprint` → `vault-memory:nightly-digest`,
 `vault-memory:morning-brief`). The digest is a short daily note that links to the raw sessions. It does not
-replace them: the report found that summaries drop the exact IDs people ask about.
+replace them: the report found that summaries drop the exact IDs people ask about. These two jobs are the
+only part that uses an LLM: they run on whatever model your Hermes cron jobs use, so they cost nothing extra
+on a subscription and two short agent runs a day on a pay-as-you-go API.
 
 ### Development
 
@@ -114,6 +132,7 @@ See [bakeoff/README.md](bakeoff/README.md). In short:
 ```bash
 BAKEOFF_DRY_RUN=1 python -m bakeoff.build_corpus --sample   # offline plumbing check
 python -m bakeoff.build_corpus --state-db ~/.hermes/state.db # your own history (keep it private)
+python -m bakeoff.sdk_proxy   # optional: serve the LLM calls from your Claude subscription (check its terms)
 ```
 
 ## License

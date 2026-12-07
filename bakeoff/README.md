@@ -23,7 +23,7 @@ mean nothing. CI runs this.
 ## A real run
 
 1. **LLM endpoint.** Use any OpenAI-compatible endpoint. The published run sent everything to Claude Haiku through
-   a local subscription proxy that accounted usage per tag.
+   a Claude subscription with [`sdk_proxy.py`](sdk_proxy.py), so it cost $0 extra (see below).
    ```bash
    export BAKEOFF_LLM_BASE_URL='http://127.0.0.1:8898/{tag}/v1'   # {tag} -> <system>, <system>-reader, judge
    export BAKEOFF_LLM_API_KEY=...                                  # or any string for a local proxy
@@ -44,11 +44,32 @@ mean nothing. CI runs this.
 5. **Grade.** Run `python -m bakeoff.judge <systems...>`, then `python -m bakeoff.analyze`. Hand-check a random
    sample. Put any grade you change in `results/hand_overrides.json`, so it is visible in the scorecard.
 
+## Running on a Claude subscription (`sdk_proxy.py`)
+
+`sdk_proxy.py` is a local endpoint on 127.0.0.1 that speaks the OpenAI chat-completions and Anthropic Messages
+formats and answers each request with one headless Claude Code CLI call (`claude -p`, the runtime the Claude
+Agent SDK drives), signed in to your subscription. It removes any `ANTHROPIC_*` key from the CLI's environment,
+forces one model (`PROXY_MODEL`, default `haiku`), emulates tool calls and JSON-schema output, and writes token
+counts and the CLI's API-list-price cost per call to `$PROXY_LOG_DIR/usage.jsonl` (no prompt or answer text).
+`GET /_status` sums them per tag, which is where the report's API-equivalent costs come from.
+
+```bash
+pip install starlette uvicorn          # and the claude CLI, signed in once with `claude`
+python -m bakeoff.sdk_proxy            # 127.0.0.1:8898
+export BAKEOFF_LLM_BASE_URL='http://127.0.0.1:8898/{tag}/v1' BAKEOFF_LLM_API_KEY=local
+```
+
+Point the products' own LLM settings at the same address (see `stacks/honcho/honcho.env.example`). Embeddings are
+not served; use a local embedder. **Check your subscription's terms and usage limits before routing background
+workloads through it.** Ingest for some systems makes thousands of calls, and they count against the same limits
+as your interactive use.
+
 ## Files
 
 | File | Role |
 |---|---|
 | `common.py` | Paths (`BAKEOFF_DIR`), LLM client, the shared reader prompt, answer logging |
+| `sdk_proxy.py` | Optional local OpenAI/Anthropic-compatible endpoint backed by a Claude subscription |
 | `build_corpus.py` | History → `corpus/episodes.jsonl` (or `--sample`) |
 | `freeze.py` | Freezes questions with the corpus hash |
 | `run_baselines.py` | `nomem`, `grep` (ripgrep or a pure-Python fallback), `vault` (the plugin's index) |

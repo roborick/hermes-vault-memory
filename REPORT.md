@@ -26,10 +26,13 @@ ripgrep. The corpus is private (real client work), so this repo publishes the me
 ## Scorecard
 
 Score = correct + ½ × partial over the 37 answerable questions. Abstain = trick questions correctly refused.
-"$/mo" is what saving memories would cost at paid Haiku API prices for this user's volume (about 4M tokens a
-month of chat, 28M of Kanban work). On a Claude subscription through a local proxy, the actual cost was $0.
+**Cost columns are API-equivalent.** We paid $0 extra: every LLM call ran on Claude Haiku through a Claude
+subscription via the Claude Agent SDK runtime (see [Cost](#cost)). The two $/mo columns show what saving
+memories would cost if you are *not* on a subscription and pay Haiku API list prices, at this user's volume
+(about 4M tokens a month of chat, 28M of Kanban work). Rows at $0 need no LLM to save or recall, so they cost
+nothing either way.
 
-| System | Score | Fully right | Wrong / made-up | Abstain | Recall p50 | $/mo chat | $/mo chat + Kanban | License | Setup |
+| System | Score | Fully right | Wrong / made-up | Abstain | Recall p50 | API-equiv. $/mo chat (no subscription) | API-equiv. $/mo chat + Kanban (no subscription) | License | Setup |
 |---|---|---|---|---|---|---|---|---|---|
 | **Markdown vault + SQLite FTS5/BM25** (Memex-style stand-in) | **78%** | 59% | 1 / 0 | 5/5 | 0.001 s | $0 | $0 | (stand-in) | Trivial. Nothing runs. |
 | Same, rerun with this repo's plugin index | 76% | 54% | 0 / 1 ¹ | 5/5 | 0.003 s | $0 | $0 | MIT | Trivial |
@@ -97,11 +100,20 @@ By question type:
 - **Noise.** With 37 answerable questions, one question is 2.7 points and the 95% interval is about ±7 points.
   The vault, Honcho, Hindsight, ripgrep and Memanto are statistically tied. Mem0 is a step behind. ByteRover,
   Limbic and Honcho's chat answer are clearly behind.
-- **Cost.** Every LLM call (ingest, reader and judge) used Haiku through a Claude subscription via a local
-  OpenAI-compatible proxy. The whole test made 4,879 calls: 89.6M prompt tokens and 8.0M output tokens. At API
-  list prices that is about $12.41; on the subscription it was $0. The two controls and the plugin rerun added
-  about 250 more calls. The monthly figures above use API prices, because that is what you pay without a
-  subscription.
+- **Cost.** <a id="cost"></a>Every LLM call (ingest, recall, the reader and the judge) used Claude Haiku
+  through a Claude subscription, via the **Claude Agent SDK** runtime: the headless Claude Code CLI (`claude -p`)
+  behind a small local proxy, [`bakeoff/sdk_proxy.py`](bakeoff/sdk_proxy.py). The proxy listens on 127.0.0.1
+  and speaks both the OpenAI chat-completions and the Anthropic Messages formats, so Honcho, Mem0, Hindsight
+  and the judge could point at it like any API. It turns each request into one CLI call signed in to the
+  subscription, strips any API key from the CLI's environment, and logs token counts (never text) per system.
+  Our actual extra spend was **$0**. The whole test made 4,879 calls: 89.6M prompt tokens and 8.0M output
+  tokens. At API list prices that would be about **$12.41**. The two controls and the plugin rerun added about
+  250 more calls. All dollar figures in this report are these **API-equivalent** costs: what you would pay
+  without a subscription. Prices used, as billed in the Claude CLI's own cost report (`total_cost_usd`) and
+  fitted exactly from 2,800 logged calls: **$0.10/M input, $0.20/M cache write, $0.01/M cache read, $0.50/M
+  output.** Check current prices before reusing them. Before routing background work like a memory system's
+  ingest through your own subscription, check the subscription's terms and usage limits: ingest can make
+  thousands of calls a day, and they count against the same limits as your interactive use.
 
 ## Caveats
 
@@ -172,7 +184,7 @@ Missed answers fell from 4 to 0.
 |---|---|---|---|
 | Score here | 76–78% | 77% | not separately scored |
 | Recall | on demand: the agent calls `vault_search` | automatic: injected every turn | both |
-| Cost | $0 | $0 on a subscription; ~$12–92/mo on API | as Honcho |
+| Cost | $0 | $0 on a subscription; ~$12–92/mo API-equivalent without one | as Honcho |
 | Runs | nothing | 5 containers | 5 containers |
 | You can read and fix it | yes | no (API only) | the vault part, yes |
 | Knows about you (style, preferences) | only if written down | yes, a user model | yes |
