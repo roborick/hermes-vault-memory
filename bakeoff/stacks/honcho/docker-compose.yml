@@ -1,0 +1,78 @@
+# bakeoff-honcho: fully local Honcho stack (image pinned to the revision the bake-off ran).
+# LLM -> any OpenAI-compatible endpoint (honcho.env); embeddings -> Ollama nomic-embed-text (768d).
+# Copy honcho.env.example to honcho.env and set the LLM endpoint first.
+name: bakeoff-honcho
+x-honcho-env: &henv
+  env_file: [honcho.env]
+  environment:
+    - DB_CONNECTION_URI=postgresql+psycopg://postgres:postgres@database:5432/postgres
+    - CACHE_URL=redis://redis:6379/0?suppress=true
+    - CACHE_ENABLED=true
+  extra_hosts: ["host.docker.internal:host-gateway"]
+services:
+  api:
+    image: ghcr.io/plastic-labs/honcho@sha256:cb0a6ddee32e185eb5df00d46401db0ab190993f15304071fafedbf71fda1e05  # Honcho rev 5a6e523
+    <<: *henv
+    entrypoint: ["sh", "-c", "python scripts/provision_db.py && python scripts/configure_embeddings.py --yes && exec fastapi run --host 0.0.0.0 --workers 1 src/main.py"]
+    depends_on:
+      database: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      ollama: {condition: service_started}
+    ports: ["127.0.0.1:8010:8000"]
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2).read()"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+  deriver:
+    image: ghcr.io/plastic-labs/honcho@sha256:cb0a6ddee32e185eb5df00d46401db0ab190993f15304071fafedbf71fda1e05
+    <<: *henv
+    entrypoint: ["/app/.venv/bin/python", "-m", "src.deriver"]
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+  database:
+    image: pgvector/pgvector:pg15
+    restart: unless-stopped
+    command: ["postgres", "-c", "max_connections=200"]
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    configs: [{source: initsql, target: /docker-entrypoint-initdb.d/init.sql}]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:8.2
+    restart: unless-stopped
+    volumes: ["redis:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports: ["127.0.0.1:11435:11434"]
+    volumes: ["ollama:/root/.ollama"]
+
+# Named volumes: with colima/Docker Desktop, host bind mounts outside shared folders are not host-backed.
+volumes:
+  pgdata: {}
+  redis: {}
+  ollama: {}
+configs:
+  initsql:
+    content: |
+      CREATE EXTENSION IF NOT EXISTS vector;
+      CREATE EXTENSION IF NOT EXISTS pg_trgm;
+      CREATE EXTENSION IF NOT EXISTS btree_gin;

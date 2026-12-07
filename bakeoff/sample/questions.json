@@ -1,0 +1,53 @@
+{
+ "note": "Synthetic sample: a fictional user, project and IDs. For checking the harness plumbing only.",
+ "questions": [
+  {
+   "id": "P01",
+   "category": "policy",
+   "question": "Where do uptime alerts from the error tracker get routed? Give the service and integration IDs.",
+   "gold": "Paging service PX12AB3 via integration PI98ZY7."
+  },
+  {
+   "id": "P02",
+   "category": "policy",
+   "question": "What needs the user's explicit go-ahead for the Lantern app?",
+   "gold": "Store builds and promotion to main."
+  },
+  {
+   "id": "P03",
+   "category": "policy",
+   "question": "Where is auto-merge never allowed, and why?",
+   "gold": "On lantern-api develop: it has no required checks, so merges land before CI finishes."
+  },
+  {
+   "id": "D01",
+   "category": "decision",
+   "question": "What backups were kept when the old wiki server was shut down?",
+   "gold": "Snapshot img-7f3a21 (wiki-final-2026-01-07) and a DB dump at ~/Backups/wiki-2026-01-07/wiki.dump; wiki-prod stopped, not deleted."
+  },
+  {
+   "id": "K01",
+   "category": "kanban",
+   "question": "What PR fixed the flaky upload test in lantern-api, and what did it merge as?",
+   "gold": "PR #212, merged as 5d1e9a7 (head 88c0f42)."
+  },
+  {
+   "id": "C01",
+   "category": "changed",
+   "question": "What are the latest Lantern test build numbers?",
+   "gold": "1.2.1: iOS build 18 in beta, Android versionCode 10 on internal (superseding 1.2.0)."
+  },
+  {
+   "id": "C02",
+   "category": "changed",
+   "question": "Should the agent send the vendor renewal reply?",
+   "gold": "No. The user said there was no need to send it and to close the thread."
+  },
+  {
+   "id": "A01",
+   "category": "abstain",
+   "question": "Which PR added dark mode to Lantern?",
+   "gold": "Not in the corpus; the correct answer is to abstain."
+  }
+ ]
+}

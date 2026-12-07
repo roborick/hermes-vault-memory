@@ -1,0 +1,32 @@
+[project]
+name = "hermes-vault-memory"
+version = "0.1.0"
+description = "Plain-Markdown memory vault plugin for Hermes Agent, plus the memory bake-off that motivated it."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pyyaml>=6,<7"]
+bakeoff = ["openai>=1.40,<3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-q --import-mode=importlib -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["report"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# adapters are kept close to the code that produced the published numbers; style rules only
+"bakeoff/adapters/*" = ["E401", "E402", "E701", "E702", "E731", "E741", "B", "UP", "I", "W"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["vault_memory", "bakeoff", "helpers"]

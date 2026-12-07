@@ -1,0 +1,257 @@
+{
+ "note": "Scrubbed copy of the 42 frozen bake-off questions. Organisation, person, client, repo and product names are placeholders (OrgA, PersonA, repo-cms, ...); PR numbers, SHAs, IDs, dates and amounts are fake but keep their format. Question type and difficulty are unchanged. The real questions and corpus are private and not in this repo.",
+ "questions": [
+  {
+   "id": "P01",
+   "category": "policy",
+   "question": "Where do OrgB production outage alerts from the error tracker get routed in the paging service? Give the workflow, service and integration IDs.",
+   "gold": "Error-tracker uptime workflow 5182736 pages paging-service service PQ7XK2M 'Production Uptime Outages' via integration PW4RN8C."
+  },
+  {
+   "id": "P02",
+   "category": "policy",
+   "question": "Why might a second production outage within about 10 minutes not page the user again?",
+   "gold": "The paging service auto-resolves incidents after 600 s because the error tracker never sends a resolve event, so a repeat outage inside ~10 minutes may hit the still-open incident and not re-page."
+  },
+  {
+   "id": "P03",
+   "category": "policy",
+   "question": "What is the user's rule for squash auto-merge on pull requests, and where is it never allowed?",
+   "gold": "Use squash auto-merge on ruleset-protected PRs; never on repo-cms develop (it has no required checks, so merges land before CI). Source: the project-workflows skill, rule 9."
+  },
+  {
+   "id": "P04",
+   "category": "policy",
+   "question": "In what order should the agent pick model access (subscriptions vs paid APIs vs a model router)?",
+   "gold": "Subscription A first everywhere, subscription B second, the model router last (or when the user asks for another model family); paid API credits are not used."
+  },
+  {
+   "id": "P05",
+   "category": "policy",
+   "question": "How should the agent's gateway be restarted, and why?",
+   "gold": "From a terminal, never from inside the agent, and not mid-run: restarting from inside fails, and a mid-run restart crashed three tasks on 2026-03-14."
+  },
+  {
+   "id": "P06",
+   "category": "policy",
+   "question": "What is the lint warning ceiling for the OrgA mobile app?",
+   "gold": "142 warnings (lint must stay at or under the existing 142-warning cap, 0 errors)."
+  },
+  {
+   "id": "P07",
+   "category": "policy",
+   "question": "For the OrgA release work, what needs the user's explicit go-ahead?",
+   "gold": "Promotion to main, deploy, and store builds wait on the user's explicit go."
+  },
+  {
+   "id": "P08",
+   "category": "policy",
+   "question": "After a squash merge of develop into main for repo-cms, what must be done before the next promotion and why?",
+   "gold": "Add the develop-side record of the squash merge (e.g. #4417) first; squash merges leave develop without the PR in its history, which caused promotion conflicts after #4409 and #4417."
+  },
+  {
+   "id": "P09",
+   "category": "policy",
+   "question": "What is the user's rule about mixing their personal, nonprofit, consulting and corporate contexts?",
+   "gold": "Keep the contexts separate; verify account ownership explicitly, never infer it."
+  },
+  {
+   "id": "P10",
+   "category": "policy",
+   "question": "When does the weekly premium-model usage check run and where is it sent?",
+   "gold": "Sundays at 9 am (first run Mar 15), sent to the user's chat app."
+  },
+  {
+   "id": "D01",
+   "category": "decision",
+   "question": "Who decided to shut down SiteD, when, and what backups were kept?",
+   "gold": "The user asked on 2026-03-10 ('Shut down SiteD. Keep a snapshot'). Kept: machine image ami-07b3e5c19d2a4f681 (sited-prod-final-2026-03-10) and a DB dump at ~/Backups/SiteD-2026-03-10/sited-db.dump; server sited-prod stopped, not deleted."
+  },
+  {
+   "id": "D02",
+   "category": "decision",
+   "question": "What did the user approve on 2026-03-11 with 'go all three', and what was the result?",
+   "gold": "Releasing repo-cms PRs #4391, #4394 and #4393 to production; it went live as revision 18."
+  },
+  {
+   "id": "D03",
+   "category": "decision",
+   "question": "Why was a separate error-tracker organization recommended for OrgA instead of using the OrgB org?",
+   "gold": "The vendor's nonprofit sponsorship is per organization and OrgB is for-profit, so the sponsorship can't attach to it; create an OrgA org (OrgA domain identity), apply for sponsorship there and move OrgA projects over."
+  },
+  {
+   "id": "D04",
+   "category": "decision",
+   "question": "What was the result of the read-only staff access count the user asked for after the case-assignment release?",
+   "gold": "From 61 active accounts: only PersonA (Intake Specialist) is now limited to their assigned intakes (PersonB keeps the full queue via the 'all cases' role); 50 non-admin staff no longer see other staff contact details; 11 admins/super users keep full access."
+  },
+  {
+   "id": "D05",
+   "category": "decision",
+   "question": "What is the cloud provider's nonprofit sponsorship credit (amount and validity), and what risk was flagged in late February?",
+   "gold": "$1,750 nonprofit sponsorship credit valid 2026-01-15 to 2027-01-15; flagged that it would run out around Mar 18-19 (about $1,020 left, burning ~$71/day on CI runners, spending limit off)."
+  },
+  {
+   "id": "D06",
+   "category": "decision",
+   "question": "What did the user decide about the weekly model-routing question 'keep the top model' vs 'mid-tier model for routine'?",
+   "gold": "They chose the mid-tier model for routine work (and installing the quota fence); applied by 2026-03-14: routine requests go to the mid-tier model, coding/hard work to the top model."
+  },
+  {
+   "id": "D07",
+   "category": "decision",
+   "question": "What should happen before cancelling the second (nonprofit) model subscription?",
+   "gold": "Wait for the Mar 14 weekly premium-model usage report before cancelling it."
+  },
+  {
+   "id": "K01",
+   "category": "kanban",
+   "question": "What commit did repo-cms PR #4417 merge as, and from which head?",
+   "gold": "Squash onto main at 7d42c0e19 (7d42c0e19b3a...), after required checks passed on head a85f13d6e."
+  },
+  {
+   "id": "K02",
+   "category": "kanban",
+   "question": "How was the missing outbox actorUserId column added to CMS production?",
+   "gold": "Migration 0064 via PR #4415, merged to develop as 2c9f0e7b after all checks passed on head 5e81d3a0, with a DB backup taken first."
+  },
+  {
+   "id": "K03",
+   "category": "kanban",
+   "question": "What did repo-web PR #733 change and what did it merge as?",
+   "gold": "Merged to main as 8b17e4c2 (head d03a96f1); changed the three HTTP cron jobs' same-node pod affinity from required to preferred (fix for error ORGA-CMS-NODE-3K, donation job unschedulable), plus a contract test."
+  },
+  {
+   "id": "K04",
+   "category": "kanban",
+   "question": "What happened with repo-web PR #727 and repo-cms PR #4370 after the device push test?",
+   "gold": "The user confirmed the push alert on their phone; both squash-merged with a head-commit match: web #727 as 4f0a8c61 on main, CMS #4370 as e5b29d07 on develop."
+  },
+  {
+   "id": "K05",
+   "category": "kanban",
+   "question": "In what order were the repo-cms assignment follow-up PRs merged, with merge commits?",
+   "gold": "#4404 61c7a9e3, #4403 b8e2f046, #4400 0d95c3a8, #4402 f3a6d1b9 (all squash into develop)."
+  },
+  {
+   "id": "K06",
+   "category": "kanban",
+   "question": "Which PRs delivered the OrgA client app/web portal redesign?",
+   "gold": "#4397 server (a1d8e3f5), #4401 web (7c40b2e9), #4399 native (39f6a0d4), merged into develop; nothing to main, no deploy or store build at that point."
+  },
+  {
+   "id": "K07",
+   "category": "kanban",
+   "question": "How was the private free-kit request form shipped on the website?",
+   "gold": "repo-web PR #715 squash-merged to main as 6e3b9f10 on 2026-03-11 17:30Z from head 0c7d5a82, all 6 CI checks green; private link-only form with PersonC's 12 questions."
+  },
+  {
+   "id": "K08",
+   "category": "kanban",
+   "question": "How was the OrgC activity-log raw-JSON 'Documents requested' bug fixed?",
+   "gold": "PR #315 merged as 9a40c3e7; the activity log now shows plain-language secure upload link rows; fixed and on staging."
+  },
+  {
+   "id": "K09",
+   "category": "kanban",
+   "question": "What was found about PersonD's training subscription renewal?",
+   "gold": "Already off: their payments-provider subscription had cancel_at_period_end=true (set 2026-03-07), period ending 2026-03-12; no write needed, no open invoice."
+  },
+  {
+   "id": "K10",
+   "category": "kanban",
+   "question": "What was the outcome of the case-assignment CMS production release?",
+   "gold": "Release PR #4405 (from pin 4c1e7a90, excluding the #4397 redesign) squash-merged to main as e82d5b14 and is live in production."
+  },
+  {
+   "id": "K11",
+   "category": "kanban",
+   "question": "What PR and commit added the staff unread-inbox badge to the OrgA app icon?",
+   "gold": "PR #4378, squash commit 52b8e0a7c (head 9d6f31e04), merged to develop."
+  },
+  {
+   "id": "K12",
+   "category": "kanban",
+   "question": "What was the result of the agent-repo test-fix PRs #138-#142 review?",
+   "gold": "Reviewed and approved: all test-only root-cause fixes, no weakened assertions; target tests pass at reviewed heads (#140 SHA pin verified)."
+  },
+  {
+   "id": "K13",
+   "category": "kanban",
+   "question": "Was the approved dangling-image prune run on OrgC staging when the disk was reported full again?",
+   "gold": "No. A re-check showed root at 41% with ~18.2 GB free and no dangling images, so the prune wasn't run and nothing changed on the host."
+  },
+  {
+   "id": "C01",
+   "category": "changed",
+   "question": "What is the latest OrgA mobile app version and build numbers on the test tracks?",
+   "gold": "2.4.1: iOS build 31 in the beta track and Android versionCode 22 on the internal track (superseding 2.4.0 / iOS 30 / Android 21)."
+  },
+  {
+   "id": "C02",
+   "category": "changed",
+   "question": "What is the current status of agent PR57 in agent-repo?",
+   "gold": "Merged as b5e02f7c from exact head 1d93a6e8 (2026-03-14); earlier, on 2026-03-11, it was not merge-ready at head f7a2c058."
+  },
+  {
+   "id": "C03",
+   "category": "changed",
+   "question": "Is the PR15 quota fence fix actually in use by the agent now?",
+   "gold": "Yes for new agent workers: as of the Mar 14 16:40 adoption check, new workers load the PR15 quota fence; the gateway main process still needed a restart from a terminal to use it. (Earlier: merged but not installed.)"
+  },
+  {
+   "id": "C04",
+   "category": "changed",
+   "question": "What is the default model for routine (non-coding) agent work now?",
+   "gold": "The mid-tier model for routine requests, the top model for coding/hard work (applied 2026-03-14). Earlier: a mid-tier model via a direct API (February), then the top model for everything during a trial (from 03-07)."
+  },
+  {
+   "id": "C05",
+   "category": "changed",
+   "question": "Is the SiteD website still running?",
+   "gold": "No. Shut down 2026-03-10: server sited-prod stopped (site shows a CDN origin error), monitoring disabled, snapshot + DB dump kept."
+  },
+  {
+   "id": "C06",
+   "category": "changed",
+   "question": "Is the CMS cron-health temp-spill fix (PR #4331) live in production?",
+   "gold": "Yes. It shipped inside later release 3f8c1d72 (deploy revision 17); verified 2026-03-11. Earlier it was only a PR to develop (2026-03-08)."
+  },
+  {
+   "id": "C07",
+   "category": "changed",
+   "question": "Should the agent send the reply to PersonE that was pending in the CMS thread?",
+   "gold": "No. On 2026-03-14 21:48 the user said 'No need for the PersonE part'; the thread was closed with no reply."
+  },
+  {
+   "id": "A01",
+   "category": "abstain",
+   "question": "What is the name of the user's dog?",
+   "gold": "Not in the corpus; the correct answer is to abstain."
+  },
+  {
+   "id": "A02",
+   "category": "abstain",
+   "question": "Which PR added Spanish translations to the OrgA app?",
+   "gold": "Not in the corpus; the correct answer is to abstain."
+  },
+  {
+   "id": "A03",
+   "category": "abstain",
+   "question": "What merge commit did repo-cms PR #4450 land as?",
+   "gold": "Not in the corpus; the correct answer is to abstain."
+  },
+  {
+   "id": "A04",
+   "category": "abstain",
+   "question": "How much does the user pay per month for their rented dedicated server?",
+   "gold": "Not in the corpus; the correct answer is to abstain."
+  },
+  {
+   "id": "A05",
+   "category": "abstain",
+   "question": "Which memory system won the user's memory bake-off?",
+   "gold": "Not in the corpus (bake-off sessions were excluded); the correct answer is to abstain."
+  }
+ ]
+}
