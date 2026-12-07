@@ -1,0 +1,21 @@
+# environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# bake-off runs hold YOUR history: never commit them
+bakeoff-run/
+corpus/
+data/
+results/
+*.sqlite
+*.sqlite3
+*.db
+# local config and secrets
+.env
+*.env
+!bakeoff/stacks/honcho/honcho.env.example
+config.yaml
+.DS_Store
