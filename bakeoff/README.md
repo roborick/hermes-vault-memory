@@ -37,7 +37,8 @@ mean nothing. CI runs this.
    exists). See `../report/questions_scrubbed.json` for the shape. Then **freeze them before running anything**:
    `python -m bakeoff.freeze my_questions.json`.
 4. **Systems.** Run `python -m bakeoff.run_baselines ingest|ask nomem|grep|vault` for the three no-server systems.
-   The six products are in `adapters/`, as run in the published test. Each needs that product installed:
+   The adapters for the ten systems in the published tests (six in round 1, four in round 2) are in
+   `adapters/`. Each needs that system installed:
    `honcho` and `memanto` use the Docker stacks in `stacks/`, `hindsight` uses `stacks/hindsight_daemon.sh`,
    `limbic` needs `LIMBIC_SRC` and `HERMES_AGENT_DIR`, and `byterover` needs the `brv` CLI. Each file's docstring
    gives its usage (`python -m bakeoff.adapters.<name> ...`).
@@ -73,7 +74,8 @@ as your interactive use.
 | `build_corpus.py` | History → `corpus/episodes.jsonl` (or `--sample`) |
 | `freeze.py` | Freezes questions with the corpus hash |
 | `run_baselines.py` | `nomem`, `grep` (ripgrep or a pure-Python fallback), `vault` (the plugin's index) |
-| `adapters/` | Honcho, Hindsight, Memanto, Mem0, Limbic, ByteRover |
+| `adapters/` | Round 1: Honcho, Hindsight, Memanto, Mem0, Limbic, ByteRover. Round 2: Hermes `session_search`, Mnemosyne, OpenViking, Mnemoteca |
+| `parallel.py` | Runs recall serially (clean latency) and the reader 3 at a time; used by the round-2 adapters |
 | `stacks/` | Docker Compose and daemon scripts for the server-based systems |
 | `judge.py`, `analyze.py` | Grading and the scorecard |
 | `sample/` | A synthetic corpus (fictional user, project and IDs) and 8 questions |

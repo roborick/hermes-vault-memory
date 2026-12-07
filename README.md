@@ -19,13 +19,23 @@ Anthropic API instead.
 | Honcho (representation + search) | 77% | 0 | 5.9 s | $12–92 | 5 containers |
 | Hindsight | 70–77% | 0–1 | 3.9 s | $78–624 | daemon + Postgres |
 | Plain .md + ripgrep | 70% | 0 | 0.18 s | $0 | nothing |
+| Hermes built-in `session_search` (round 2) | 62–70% ¹ | 0 | 14–30 ms | $0 | nothing (built in) |
 | Memanto | 69% | 0 | 0.07 s | $0 | 2 containers |
+| Mnemoteca (round 2) | 62% | 0 | 0.69 s | $0 | CLI + local model |
 | Mem0 | 60% | 0 | 0.16 s | $10–77 | library |
+| Mnemosyne (round 2) | 51% ² | 0 | 0.09 s | $0 | plugin + local model |
+| OpenViking (round 2) | 37% | 0 | 0.12 s | $17–139 | Python server |
 | Limbic | 24% | 0 | 0.04 s | $0 | plugin + models |
 | ByteRover | 23% | 0 | 1.3 s | $75–596 | Node daemon |
 | No memory | 1% | 0 | – | $0 | – |
 
 ±7 points of noise. One user, 42 questions. See the caveats in the report.
+
+**Round 2** ([report/ROUND2.md](report/ROUND2.md)) added four systems on the same corpus and questions, and
+reran the vault as a control (82%, inside the noise of round 1's 76–78%).
+¹ 62% with the tool's defaults (3 sessions per call), 70% asking for 8. Stored the way a real install stores
+it, where Kanban worker sessions are hidden from it, it scored 38%. ² 1% with its default config, which only
+recalls within the current session; 51% with cross-session recall turned on.
 
 **About the cost column.** We paid $0 extra: all of the roughly 5,100 Haiku calls went through a Claude
 subscription using the Claude Agent SDK runtime (the headless Claude Code CLI), exposed to the memory systems
@@ -33,7 +43,8 @@ as an OpenAI- and Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_prox
 The $/mo figures are what the same memory work would cost at Haiku API list prices *without* a subscription,
 at this user's volume (about 4M tokens a month of chat; the low end of each range) plus 28M of Kanban work
 (the high end). Prices used: $0.10/M input, $0.20/M cache write, $0.01/M cache read and $0.50/M output, as
-billed in the Claude CLI's own cost report. At those prices the whole test would have cost about $12.41.
+billed in the Claude CLI's own cost report. At those prices the whole test would have cost about $12.41
+(round 2 added 1,078 more calls, about $1.99).
 The vault, plain files, Memanto, Limbic and no-memory rows are $0 either way: they use no LLM to save or
 recall. If you route background work like this through your own subscription, check its terms and usage
 limits first; a memory system's ingest can make thousands of calls a day.
@@ -43,7 +54,7 @@ limits first; a memory system's ingest can make thousands of calls a day.
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md) write-up, grades and scorecard |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |
