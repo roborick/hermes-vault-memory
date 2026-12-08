@@ -77,5 +77,8 @@ as your interactive use.
 | `adapters/` | Round 1: Honcho, Hindsight, Memanto, Mem0, Limbic, ByteRover. Round 2: Hermes `session_search`, Mnemosyne, OpenViking, Mnemoteca |
 | `parallel.py` | Runs recall serially (clean latency) and the reader 3 at a time; used by the round-2 adapters |
 | `stacks/` | Docker Compose and daemon scripts for the server-based systems |
+| `replay_items.py` | Round 3: corpus → `corpus/replay_items.json` (sessions as turns, oldest first) |
+| `replay.py` | Round 3: replays every turn through a memory provider's Hermes hooks via Hermes' `MemoryManager` (isolated `HERMES_HOME`), then asks each question as a fresh chat (auto-recall, `--tool`, `--native`) |
+| `replay_store.py`, `replay_md.py`, `replay_mnemoteca.py` | Round 3: the same replay into a Hermes session store (`session_search`, vault-memory), a Markdown log (ripgrep), and Mnemoteca's AGENTS.md workflow |
 | `judge.py`, `analyze.py` | Grading and the scorecard |
 | `sample/` | A synthetic corpus (fictional user, project and IDs) and 8 questions |

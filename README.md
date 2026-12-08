@@ -3,58 +3,71 @@
 A memory bake-off for the [Hermes agent](https://github.com/NousResearch/hermes-agent), and the plugin that came
 out of it.
 
-**The finding:** on 42 frozen questions about one user's real month of agent work, a folder of Markdown
-session notes with a local full-text index scored **76–78%**. The best memory product, Honcho, scored **77%**.
-The folder costs $0, runs no server and answers in milliseconds. Plain files searched with ripgrep scored
-**70%**. No memory at all scored **1%**. Full write-up: **[REPORT.md](REPORT.md)**.
+**The finding (round 3):** on 42 frozen questions about one user's real month of agent work, a folder of
+Markdown session notes with a local full-text index scored **78%**. The best memory product, Hindsight, scored
+**73%** with its own `reflect` answer, after its background consolidation had finished completely. The folder
+costs $0, runs no server and answers in milliseconds. No memory at all scored 0%.
 
-**What it cost us: $0.** Every LLM call in the test (ingest, recall, answering and judging) ran on Claude Haiku
-through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar column
-below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
+Round 3 ([report/ROUND3.md](report/ROUND3.md)) answers two criticisms of the earlier rounds:
+- **How memory was fed.** Every chat was replayed turn by turn through each system's real Hermes plugin hooks,
+  instead of saving whole sessions at once.
+- **Unfinished processing.** Every system finished its background processing before any question was asked.
+  Hindsight was graded at 100% consolidated, not 6%.
+
+Earlier write-ups: [round 1](REPORT.md) and [round 2](report/ROUND2.md).
+
+**What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
+Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar
+column below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
 Anthropic API instead.
 
-| System | Score | Made-up answers | Recall p50 | API-equivalent $/mo (no subscription) | Runs |
-|---|---|---|---|---|---|
-| Markdown vault + SQLite FTS5/BM25 | 76–78% | 0–1 | 1–3 ms | $0 | nothing |
-| Honcho (representation + search) | 77% | 0 | 5.9 s | $12–92 | 5 containers |
-| Hindsight | 70–77% | 0–1 | 3.9 s | $78–624 | daemon + Postgres |
-| Plain .md + ripgrep | 70% | 0 | 0.18 s | $0 | nothing |
-| Hermes built-in `session_search` (round 2) | 62–70% ¹ | 0 | 14–30 ms | $0 | nothing (built in) |
-| Memanto | 69% | 0 | 0.07 s | $0 | 2 containers |
-| Mnemoteca (round 2) | 62% | 0 | 0.69 s | $0 | CLI + local model |
-| Mem0 | 60% | 0 | 0.16 s | $10–77 | library |
-| Mnemosyne (round 2) | 51% ² | 0 | 0.09 s | $0 | plugin + local model |
-| OpenViking (round 2) | 37% | 0 | 0.12 s | $17–139 | Python server |
-| Limbic | 24% | 0 | 0.04 s | $0 | plugin + models |
-| ByteRover | 23% | 0 | 1.3 s | $75–596 | Node daemon |
-| No memory | 1% | 0 | – | $0 | – |
+| System (round 3, best arm) | Score | Made-up answers | Recall p50 | API-equivalent $/mo (no subscription) | Round 1 | Runs |
+|---|---|---|---|---|---|---|
+| Markdown vault + SQLite FTS5/BM25 | 78% | 0 | 3 ms | $0 | 76–78% | nothing |
+| Hindsight (`reflect`, fully consolidated) | 73% | 0 | 43 s | $116–932 | 77% | daemon + Postgres |
+| Hermes built-in `session_search` | 66–72% ¹ | 0 | 14–32 ms | $0 | 62–70% (r2) | nothing (built in) |
+| vault-memory plugin (`vault_search` defaults) | 69% | 0 | 5 ms | $0 | – | plugin |
+| Plain .md + ripgrep | 68% | 0 | 0.18 s | $0 | 70% | nothing |
+| Memanto (own answer) | 58% | 0 | 4.1 s | $0 | 69% | 2 containers |
+| Mnemoteca (agent chooses what to save) | 53% | 0 | 0.73 s | $11–87 | 62% (r2) | CLI + local model |
+| OpenViking (+ `viking_search`) | 53% | 0 | 0.54 s | $12–93 | 37% (r2) | Python server |
+| Mnemosyne (configured, + tool) | 51% ² | 0 | 0.11 s | $8–63 | 51% (r2) | plugin + local model |
+| Honcho (+ `honcho_search`) | 47% ³ | 0 | 2.2 s | $18–147 | 77% | 5 containers |
+| Mem0 (+ `mem0_search`) | 39% | 0 | 0.15 s | $13–103 | 60% | library |
+| ByteRover (+ `brv_query`) | 19% | 0 | 2.5 s | $160–1,280 | 23% | Node daemon |
+| Limbic (+ tool) | 18% | 0 | 0.78 s | $0 | 24% | plugin + models |
+| No memory | 0% | 0 | – | $0 | 1% | – |
 
-±7 points of noise. One user, 42 questions. See the caveats in the report.
+±7 points of noise. One user, 42 questions. Every row refused all 5 trick questions. See the caveats in each
+report.
 
-**Round 2** ([report/ROUND2.md](report/ROUND2.md)) added four systems on the same corpus and questions, and
-reran the vault as a control (82%, inside the noise of round 1's 76–78%).
-¹ 62% with the tool's defaults (3 sessions per call), 70% asking for 8. Stored the way a real install stores
-it, where Kanban worker sessions are hidden from it, it scored 38%. ² 1% with its default config, which only
-recalls within the current session; 51% with cross-session recall turned on.
+¹ 66% at the tool's defaults, 72% asking for 8 full sessions. Stored the way a real install stores it (Kanban
+sessions hidden, no old memory notes), it scored 27%.
+² 0% with its default config, which only recalls within the current session.
+³ Honcho's out-of-the-box auto-recall injected nothing on the first turn of a new chat: the plugin waits 2 s and
+the dialectic took 5.7 s. Hindsight's default auto-recall hit the same kind of cap (3 s), scoring 11%, or 55% with
+`recall_sync: true`. Details are in ROUND3.md.
 
-**About the cost column.** We paid $0 extra: all of the roughly 5,100 Haiku calls went through a Claude
-subscription using the Claude Agent SDK runtime (the headless Claude Code CLI), exposed to the memory systems
-as an OpenAI- and Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk_proxy.py)).
-The $/mo figures are what the same memory work would cost at Haiku API list prices *without* a subscription,
-at this user's volume (about 4M tokens a month of chat; the low end of each range) plus 28M of Kanban work
-(the high end). Prices used: $0.10/M input, $0.20/M cache write, $0.01/M cache read and $0.50/M output, as
-billed in the Claude CLI's own cost report. At those prices the whole test would have cost about $12.41
-(round 2 added 1,078 more calls, about $1.99).
-The vault, plain files, Memanto, Limbic and no-memory rows are $0 either way: they use no LLM to save or
-recall. If you route background work like this through your own subscription, check its terms and usage
-limits first; a memory system's ingest can make thousands of calls a day.
+**About the cost column.** We paid $0 extra. Round 3 made 14,244 Haiku calls, which would have cost about $30 at
+API list prices. Rounds 1 and 2 made about 5,100, about $14. All of them went through a Claude subscription using
+the Claude Agent SDK runtime (the headless Claude Code CLI), exposed to the memory systems as an OpenAI- and
+Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk_proxy.py)).
+- **What the $/mo figures mean.** They are what saving and consolidating would cost at Haiku API list prices
+  *without* a subscription, at this user's volume: about 4M tokens a month of chat (the low end of each range) plus
+  28M of Kanban work (the high end).
+- **Prices used:** $0.10/M input, $0.20/M cache write, $0.01/M cache read and $0.50/M output, as billed in the
+  Claude CLI's own cost report.
+- **$0 either way:** the vault, plain files, Memanto (except its own-answer feature), Limbic and no memory use no
+  LLM to save.
+- **Check your terms first.** If you route background work like this through your own subscription, check its
+  terms and usage limits. A memory system's ingest can make thousands of calls a day.
 
 ## What's in the repo
 
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md) write-up, grades and scorecard |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md) and [round 3](report/ROUND3.md) write-ups, grades and scorecards |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |
