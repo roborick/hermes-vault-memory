@@ -9,11 +9,13 @@
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-sys.path.insert(0, __file__.rsplit("/", 1)[0])
+from bakeoff import common
+from bakeoff.judge import grade
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "round6"))  # round 6's r6_read.py, unchanged
 import r6_read  # noqa: E402
-from bakeoff import common  # noqa: E402
-from bakeoff.judge import grade  # noqa: E402
 
 
 def main():
@@ -23,8 +25,8 @@ def main():
     nat = r6_read.load(common.DATA / "ctx" / f"{system}@native.jsonl")
     done = set()
     if r6_read.OUT.exists():
-        for l in open(r6_read.OUT):
-            r = json.loads(l)
+        for line in open(r6_read.OUT):
+            r = json.loads(line)
             if r["label"] != "ERROR":
                 done.add((r["arm"], r["qid"]))
     jobs = []
