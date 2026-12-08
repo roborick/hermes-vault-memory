@@ -1,0 +1,469 @@
+{
+ "note": "Round 5 (Holographic, Uteke, Brutha Solo). Same corpus, 42 frozen questions (37 answerable, 5 trick), Haiku reader and judge, same replay harness as round 3. Score = (correct + 0.5 partial) / 37. Treat differences under ~7 points as noise. Actual spend $0 (Claude subscription via a dedicated local proxy); usd figures are API-list equivalents.",
+ "proxy_total": {
+  "calls": 2025,
+  "errors": 0,
+  "input_tokens": 7460549,
+  "output_tokens": 230325,
+  "usd_list": 1.4877
+ },
+ "system_llm_usage": {},
+ "hand_overrides": {},
+ "store_facts": {
+  "holo-default": {
+   "ingest_wall_s": 3,
+   "disk_mb": 0.2
+  },
+  "holo-mirror": {
+   "ingest_wall_s": 3,
+   "disk_mb": 0.2
+  },
+  "holo-extract": {
+   "ingest_wall_s": 3,
+   "disk_mb": 0.2
+  },
+  "holo-embed": {
+   "ingest_wall_s": 4,
+   "disk_mb": 0.2
+  },
+  "holo-factstore": {
+   "ingest_wall_s": 184,
+   "ingest": {
+    "wall_secs": 183.3,
+    "max_chars": 950,
+    "calls": 2352,
+    "stored": 2306,
+    "refused": 46
+   },
+   "disk_mb": 16.7
+  },
+  "holo-factstore-embed": {
+   "ingest_wall_s": 186,
+   "ingest": {
+    "wall_secs": 185.4,
+    "max_chars": 950,
+    "calls": 2352,
+    "stored": 2306,
+    "refused": 46
+   },
+   "disk_mb": 25.6
+  },
+  "uteke-remember": {
+   "ingest_wall_s": 603,
+   "ingest": {
+    "wall_secs": 602.6,
+    "calls": 978,
+    "call_p50_s": 0.418,
+    "call_p95_s": 1.94
+   },
+   "disk_mb": 16.2
+  },
+  "uteke-capture": {
+   "ingest_wall_s": 82,
+   "ingest": {
+    "wall_secs": 82.0,
+    "calls": 1792,
+    "call_p50_s": 0.0,
+    "call_p95_s": 0.392
+   },
+   "disk_mb": 41.6,
+   "extract_wall_s": 119
+  },
+  "uteke-doc": {
+   "ingest_wall_s": 587,
+   "ingest": {
+    "wall_secs": 586.2,
+    "files": 321,
+    "calls": 321,
+    "call_p50_s": 1.123,
+    "call_p95_s": 4.837
+   },
+   "disk_mb": 30.3
+  },
+  "brutha-turn": {
+   "ingest_wall_s": 185,
+   "ingest": {
+    "wall_secs": 184.1,
+    "calls": 978,
+    "call_p50_s": 0.12,
+    "call_p95_s": 0.552
+   },
+   "disk_mb": 144.2
+  },
+  "brutha-docs": {
+   "ingest_wall_s": 202,
+   "ingest": {
+    "wall_secs": 201.3,
+    "is_error": false
+   },
+   "disk_mb": 144.4
+  },
+  "coldstart": {
+   "brutha-turn+tool_coldstart.json": 124.0,
+   "brutha-turn+tool+hits_coldstart.json": 112.2,
+   "brutha-docs+tool+hits_coldstart.json": 180.9
+  }
+ },
+ "arms": {
+  "vault": {
+   "name": "Vault-memory export + BM25 (control, re-run)",
+   "score": 78.4,
+   "fully_right": 59.5,
+   "wrong": 0,
+   "made_up": 1,
+   "missed": 0,
+   "abstain": "5/5",
+   "changed_fact_score": 92.9,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.003,
+   "recall_p95_s": 0.007,
+   "reader_prompt_tokens_avg": 14396,
+   "system_llm_tag": null
+  },
+  "brutha-docs+tool+hits": {
+   "name": "Brutha import_docs, memory_search hits only",
+   "score": 71.6,
+   "fully_right": 51.4,
+   "wrong": 3,
+   "made_up": 0,
+   "missed": 0,
+   "abstain": "5/5",
+   "changed_fact_score": 57.1,
+   "changed_fact_stale": 1,
+   "recall_p50_s": 0.028,
+   "recall_p95_s": 28.569,
+   "reader_prompt_tokens_avg": 16325,
+   "system_llm_tag": null
+  },
+  "brutha-turn+tool+hits": {
+   "name": "Brutha per turn, memory_search hits only",
+   "score": 68.9,
+   "fully_right": 45.9,
+   "wrong": 1,
+   "made_up": 0,
+   "missed": 2,
+   "abstain": "5/5",
+   "changed_fact_score": 71.4,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.031,
+   "recall_p95_s": 0.062,
+   "reader_prompt_tokens_avg": 11238,
+   "system_llm_tag": null
+  },
+  "grep": {
+   "name": "Plain markdown + ripgrep (control, re-run)",
+   "score": 66.2,
+   "fully_right": 48.6,
+   "wrong": 3,
+   "made_up": 0,
+   "missed": 3,
+   "abstain": "5/5",
+   "changed_fact_score": 78.6,
+   "changed_fact_stale": 1,
+   "recall_p50_s": 0.245,
+   "recall_p95_s": 0.344,
+   "reader_prompt_tokens_avg": 15352,
+   "system_llm_tag": null
+  },
+  "holo-factstore+tool": {
+   "name": "Holographic, every turn via fact_store add (upper bound), fact_store search",
+   "score": 64.9,
+   "fully_right": 40.5,
+   "wrong": 4,
+   "made_up": 0,
+   "missed": 0,
+   "abstain": "5/5",
+   "changed_fact_score": 64.3,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.1,
+   "recall_p95_s": 0.177,
+   "reader_prompt_tokens_avg": 5432,
+   "system_llm_tag": null
+  },
+  "holo-factstore-embed+tool": {
+   "name": "Holographic upper bound + nomic-embed-text, fact_store search",
+   "score": 64.9,
+   "fully_right": 37.8,
+   "wrong": 2,
+   "made_up": 0,
+   "missed": 1,
+   "abstain": "5/5",
+   "changed_fact_score": 50.0,
+   "changed_fact_stale": 1,
+   "recall_p50_s": 0.222,
+   "recall_p95_s": 0.65,
+   "reader_prompt_tokens_avg": 5416,
+   "system_llm_tag": null
+  },
+  "brutha-docs+tool": {
+   "name": "Brutha import_docs, memory_search raw JSON",
+   "score": 63.5,
+   "fully_right": 43.2,
+   "wrong": 5,
+   "made_up": 0,
+   "missed": 1,
+   "abstain": "5/5",
+   "changed_fact_score": 71.4,
+   "changed_fact_stale": 1,
+   "recall_p50_s": 0.029,
+   "recall_p95_s": 31.806,
+   "reader_prompt_tokens_avg": 20406,
+   "system_llm_tag": null
+  },
+  "uteke-remember+tool": {
+   "name": "Uteke v0.24.2 uteke_remember per turn, uteke_recall",
+   "score": 59.5,
+   "fully_right": 45.9,
+   "wrong": 5,
+   "made_up": 0,
+   "missed": 5,
+   "abstain": "5/5",
+   "changed_fact_score": 78.6,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.093,
+   "recall_p95_s": 0.223,
+   "reader_prompt_tokens_avg": 8531,
+   "system_llm_tag": null
+  },
+  "uteke-doc+tool+get": {
+   "name": "Uteke doc import, recall + uteke_doc_get top 5",
+   "score": 54.1,
+   "fully_right": 37.8,
+   "wrong": 3,
+   "made_up": 0,
+   "missed": 8,
+   "abstain": "5/5",
+   "changed_fact_score": 42.9,
+   "changed_fact_stale": 2,
+   "recall_p50_s": 0.006,
+   "recall_p95_s": 0.028,
+   "reader_prompt_tokens_avg": 8552,
+   "system_llm_tag": null
+  },
+  "holo-factstore-embed": {
+   "name": "Holographic upper bound + nomic-embed-text, prefetch",
+   "score": 47.3,
+   "fully_right": 27.0,
+   "wrong": 2,
+   "made_up": 0,
+   "missed": 10,
+   "abstain": "5/5",
+   "changed_fact_score": 42.9,
+   "changed_fact_stale": 1,
+   "recall_p50_s": 0.19,
+   "recall_p95_s": 0.588,
+   "reader_prompt_tokens_avg": 1331,
+   "system_llm_tag": null
+  },
+  "holo-factstore": {
+   "name": "Holographic, every turn via fact_store add (upper bound), prefetch",
+   "score": 40.5,
+   "fully_right": 21.6,
+   "wrong": 3,
+   "made_up": 0,
+   "missed": 12,
+   "abstain": "5/5",
+   "changed_fact_score": 35.7,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.092,
+   "recall_p95_s": 0.169,
+   "reader_prompt_tokens_avg": 1330,
+   "system_llm_tag": null
+  },
+  "uteke-capture+tool": {
+   "name": "Uteke uteke_capture + offline extract, uteke_recall",
+   "score": 35.1,
+   "fully_right": 24.3,
+   "wrong": 3,
+   "made_up": 0,
+   "missed": 17,
+   "abstain": "5/5",
+   "changed_fact_score": 21.4,
+   "changed_fact_stale": 1,
+   "recall_p50_s": 0.087,
+   "recall_p95_s": 0.125,
+   "reader_prompt_tokens_avg": 3322,
+   "system_llm_tag": null
+  },
+  "uteke-remember+tool@x10": {
+   "name": "Uteke per turn + uteke_recall, x10 scale filler",
+   "score": 24.3,
+   "fully_right": 21.6,
+   "wrong": 3,
+   "made_up": 0,
+   "missed": 24,
+   "abstain": "5/5",
+   "changed_fact_score": 7.1,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.037,
+   "recall_p95_s": 0.048,
+   "reader_prompt_tokens_avg": 3539,
+   "system_llm_tag": null
+  },
+  "uteke-remember+autorecall": {
+   "name": "Uteke per turn, shipped Hermes plugin auto-recall",
+   "score": 18.9,
+   "fully_right": 5.4,
+   "wrong": 3,
+   "made_up": 0,
+   "missed": 22,
+   "abstain": "5/5",
+   "changed_fact_score": 21.4,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.059,
+   "recall_p95_s": 0.094,
+   "reader_prompt_tokens_avg": 1303,
+   "system_llm_tag": null
+  },
+  "uteke-capture+autorecall": {
+   "name": "Uteke capture + extract, shipped Hermes plugin auto-recall",
+   "score": 17.6,
+   "fully_right": 8.1,
+   "wrong": 2,
+   "made_up": 0,
+   "missed": 25,
+   "abstain": "5/5",
+   "changed_fact_score": 28.6,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.077,
+   "recall_p95_s": 0.099,
+   "reader_prompt_tokens_avg": 1058,
+   "system_llm_tag": null
+  },
+  "uteke-doc+tool": {
+   "name": "Uteke doc import, uteke_recall type=doc",
+   "score": 17.6,
+   "fully_right": 8.1,
+   "wrong": 6,
+   "made_up": 0,
+   "missed": 21,
+   "abstain": "5/5",
+   "changed_fact_score": 21.4,
+   "changed_fact_stale": 2,
+   "recall_p50_s": 0.016,
+   "recall_p95_s": 0.026,
+   "reader_prompt_tokens_avg": 2091,
+   "system_llm_tag": null
+  },
+  "brutha-turn+tool": {
+   "name": "Brutha Solo v1.0.2 memory_save per turn, memory_search raw JSON",
+   "score": 10.8,
+   "fully_right": 2.7,
+   "wrong": 3,
+   "made_up": 0,
+   "missed": 27,
+   "abstain": "5/5",
+   "changed_fact_score": 21.4,
+   "changed_fact_stale": 1,
+   "recall_p50_s": 0.032,
+   "recall_p95_s": 0.072,
+   "reader_prompt_tokens_avg": 27275,
+   "system_llm_tag": null
+  },
+  "holo-extract+tool": {
+   "name": "Holographic auto_extract on, fact_store search",
+   "score": 2.7,
+   "fully_right": 2.7,
+   "wrong": 0,
+   "made_up": 0,
+   "missed": 36,
+   "abstain": "5/5",
+   "changed_fact_score": 0.0,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.005,
+   "recall_p95_s": 0.007,
+   "reader_prompt_tokens_avg": 1137,
+   "system_llm_tag": null
+  },
+  "holo-mirror+tool": {
+   "name": "Holographic mirror on, fact_store search",
+   "score": 2.7,
+   "fully_right": 2.7,
+   "wrong": 0,
+   "made_up": 0,
+   "missed": 36,
+   "abstain": "5/5",
+   "changed_fact_score": 0.0,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.005,
+   "recall_p95_s": 0.012,
+   "reader_prompt_tokens_avg": 1115,
+   "system_llm_tag": null
+  },
+  "holo-extract": {
+   "name": "Holographic auto_extract on, prefetch",
+   "score": 1.4,
+   "fully_right": 0.0,
+   "wrong": 0,
+   "made_up": 0,
+   "missed": 36,
+   "abstain": "5/5",
+   "changed_fact_score": 0.0,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.003,
+   "recall_p95_s": 0.005,
+   "reader_prompt_tokens_avg": 754,
+   "system_llm_tag": null
+  },
+  "holo-mirror": {
+   "name": "Holographic mirror_memory_writes on, prefetch",
+   "score": 1.4,
+   "fully_right": 0.0,
+   "wrong": 0,
+   "made_up": 0,
+   "missed": 36,
+   "abstain": "5/5",
+   "changed_fact_score": 0.0,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.003,
+   "recall_p95_s": 0.008,
+   "reader_prompt_tokens_avg": 754,
+   "system_llm_tag": null
+  },
+  "holo-default": {
+   "name": "Holographic v0.33.4 defaults, prefetch",
+   "score": 0.0,
+   "fully_right": 0.0,
+   "wrong": 0,
+   "made_up": 0,
+   "missed": 37,
+   "abstain": "5/5",
+   "changed_fact_score": 0.0,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.002,
+   "recall_p95_s": 0.006,
+   "reader_prompt_tokens_avg": 750,
+   "system_llm_tag": null
+  },
+  "holo-default+tool": {
+   "name": "Holographic defaults, fact_store search",
+   "score": 0.0,
+   "fully_right": 0.0,
+   "wrong": 0,
+   "made_up": 0,
+   "missed": 37,
+   "abstain": "5/5",
+   "changed_fact_score": 0.0,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.003,
+   "recall_p95_s": 0.007,
+   "reader_prompt_tokens_avg": 766,
+   "system_llm_tag": null
+  },
+  "uteke-doc+autorecall": {
+   "name": "Uteke doc import, shipped Hermes plugin auto-recall",
+   "score": 0.0,
+   "fully_right": 0.0,
+   "wrong": 0,
+   "made_up": 0,
+   "missed": 37,
+   "abstain": "5/5",
+   "changed_fact_score": 0.0,
+   "changed_fact_stale": 0,
+   "recall_p50_s": 0.071,
+   "recall_p95_s": 0.085,
+   "reader_prompt_tokens_avg": 750,
+   "system_llm_tag": null
+  }
+ }
+}

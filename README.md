@@ -22,6 +22,13 @@ a scale test at about 54× the corpus. Nothing new beat the vault: agentsview (6
 (70%) tied with it. At 54× the vault, ripgrep and agentsview held their scores, but ripgrep slowed to 7 s per query.
 Hindsight on local models could not run in time on a 24 GB Mac.
 
+**Round 5** ([report/ROUND5.md](report/ROUND5.md)) adds Holographic (Hermes's former built-in provider), Uteke and
+Brutha Solo. Nothing beat the vault (78%).
+- **Brutha** came closest: 72% on imported markdown, but only after its tool reply was trimmed to the hits.
+- **Holographic** stored almost nothing from a replay on defaults (0%). With every turn written through its own tool,
+  it reached 65%.
+- **Uteke** scored 60% storing each turn, then fell to 24% once 10× filler was added.
+
 **What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
 Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar
 column below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
@@ -73,7 +80,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md) and [round 4](report/ROUND4.md) write-ups, grades and scorecards |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md) and [round 5](report/ROUND5.md) write-ups, grades and scorecards |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |

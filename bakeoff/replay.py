@@ -206,7 +206,7 @@ class Replayer:
         m.flush_pending(timeout=self.a.turn_timeout)
         _drain_provider_threads(p, self.a.turn_timeout)
         m.shutdown_all()
-        rec = {"tool": name, "args": json.loads(args), "secs": round(time.time() - t0, 1), "result": out[:4000]}
+        rec = {"tool": name, "args": json.loads(args), "secs": round(time.time() - t0, 1), "result": out[: self.a.call_result_chars]}
         with open(self.results / f"{self.a.system}_drain.jsonl", "a") as f:
             f.write(json.dumps(rec) + "\n")
         print(json.dumps(rec)[:2000])
@@ -241,7 +241,9 @@ class Replayer:
             if self.a.tool:
                 name, arg = self.a.tool.split(":", 1)
                 t1 = time.time()
-                out = m.handle_tool_call(name, {arg: q["question"]})
+                targs = dict(json.loads(self.a.tool_args)) if self.a.tool_args else {}  # round 5: e.g. {"action": "search"}
+                targs[arg] = q["question"]
+                out = m.handle_tool_call(name, targs)
                 both = (ctx + "\n\n" if ctx else "") + f"[{name} tool result]\n{out}"
                 common.answer_with_reader(self.a.system + "+tool", q, both, recall + time.time() - t1)
             if self.a.native:
@@ -271,6 +273,8 @@ def main():
     ap.add_argument("--home", required=True)
     ap.add_argument("--notes", default="memory_write", help="memory_write | tool:<tool_name>:<arg_key>")
     ap.add_argument("--tool", default="")
+    ap.add_argument("--tool-args", default="", help='round 5: extra JSON args for --tool, e.g. \'{"action": "search"}\'')
+    ap.add_argument("--call-result-chars", type=int, default=4000, help="call: chars of the tool result kept in _drain.jsonl")
     ap.add_argument("--system-block", action="store_true",
                     help="also score build_system_prompt() + prefetch as <system>+sysblock (round 4, default off)")
     ap.add_argument("--call", default="", help="<tool_name>:<json args> for the call phase")
