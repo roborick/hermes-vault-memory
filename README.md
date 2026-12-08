@@ -40,7 +40,8 @@ Holographic's tool tie it at 73%. The vault's lead over the best few systems is 
 ±11 points, not ±7). On 20 new paraphrased and "what is true now" questions, every system scored 30–58%; Hindsight's
 `reflect` does best on paraphrases. A second judge (GPT) agrees with Haiku on 77% of labels (κ 0.71) and keeps the
 rankings. On the public LongMemEval-S benchmark (500 questions, Haiku reader), the vault approach scored 79.0% QA,
-`session_search` 78.2%.
+`session_search` 78.2%. Brutha was left out by mistake and added in round 6c
+([report/ROUND6C.md](report/ROUND6C.md)): 62% at 8,000 characters and 68% at 33,000, inside the vault's error bars.
 
 **What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
 Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar

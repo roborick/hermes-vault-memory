@@ -1,0 +1,8 @@
+(version 1)
+(allow default)
+; round 5: no outbound network except loopback (DNS is blocked too: it goes out via a unix socket to mDNSResponder)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*"))
+; no file writes outside the sandbox root (plus temp dirs and /dev)
+(deny file-write*)
+(allow file-write* (subpath (param "SANDBOX_ROOT")) (subpath "/private/var/folders") (subpath "/private/tmp") (subpath "/dev"))

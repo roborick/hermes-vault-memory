@@ -27,8 +27,14 @@ original 42 questions are the same as in rounds 3–5b, and the reader and judge
 - **Live Honcho first-chat delay** is no longer a problem: p50 0.30 s and max 0.99 s, against a 2.0 s budget.
   We recommend no change.
 
-Not done, with reasons: **Brutha** was not re-run, because its binary was deleted after round 5 and the
-email-gated download did not arrive in time. **Item 7's** rerun had no older history to use. **LongMemEval** covers
+**Correction (round 6c).** The first version of this report said Brutha was not re-run because "the email-gated
+download did not arrive in time". That was wrong. Its binary had been deleted after round 5, but the owner re-fetched the
+same binary (Brutha Solo v1.0.2, sha256 `1c098299…`) and handed it over at 14:30 ET, more than an hour before this
+round was published at 15:46. We overlooked that handover note. Round 6c has since run Brutha with the same method,
+and its rows, marked ⁶ᶜ, are now in items 1a, 1b and 3a–3c. Details are in [ROUND6C.md](ROUND6C.md). In short: 62.2
+at 8k, 67.6 at 33k and 47.2 on the new questions. None of these is significantly different from the vault.
+
+Not done, with reasons: **Item 7's** rerun had no older history to use. **LongMemEval** covers
 only the four LLM-free systems (reasons in item 6). **Hindsight on local models** (separate AWS task) had not finished
 when this round was published, so it is not included.
 
@@ -55,7 +61,8 @@ when this round was published, so it is not included.
 We captured each system's retrieved context once and cut it to a fixed size, keeping the order the system returned
 it in. For the 33,000-character budget, systems whose default output is shorter were asked for more, using their own
 depth setting and the same ranking: vault and ripgrep top 40 instead of 8, `session_search` limit 40, agentsview 10
-sessions, Hindsight `recall_max_tokens` 16,000, Holographic and Uteke limit 100, MemBukkit `top_k` 50. Two system
+sessions, Hindsight `recall_max_tokens` 16,000, Holographic and Uteke limit 100, MemBukkit `top_k` 50, Brutha
+`limit` 50 (round 6c). Two system
 types could not be padded:
 
 ¹ **Fixed-size auto-recall.** Holographic's prefetch injects about 1,600 characters whatever you ask for. Hindsight's
@@ -70,6 +77,11 @@ what goes in. That gave `top_k` 2 at 8k (median) and `top_k` 8 at 33k.
 Hindsight's own `reflect` answer does not pass through the reader, so a budget does not apply to it. It scored
 **73.0** on these 42 questions in round 3.
 
+⁶ᶜ **Brutha** was added after publication, in round 6c ([ROUND6C.md](ROUND6C.md)). It used the same captures, cuts,
+reader, judges and statistics as everything else here. Its ranking changes with `limit`: the top 10 hits at `limit` 50
+match the top 10 at `limit` 10 for only 4 of 62 questions. So ROUND6C.md also reports its default-depth reply cut to
+8k (60.8), next to the row above, which follows this round's rule.
+
 #### Item 1a: 42 original questions, every system cut to 8,000 characters
 
 | System | Score | 95% CI | Δ vs vault (95% CI) | p (paired bootstrap) | McNemar p | Exact IDs (13) | Decisions (9) | People (8) | Changed (7) | Trick | Context chars p50 | 2nd judge (GPT) |
@@ -78,6 +90,7 @@ Hindsight's own `reflect` answer does not pass through the reader, so a budget d
 | Holographic `fact_store` tool | **63.5** | 52.7–74.3 | -4.1 (-14.9 to +8.1) | 0.537 | 0.549 | 61.5 | 83.3 | 62.5 | 42.9 | 5/5 | 8,000 | 71.6 |
 | Hermes `session_search` | **63.5** | 51.4–74.3 | -4.1 (-14.9 to +6.8) | 0.513 | 1.000 | 73.1 | 66.7 | 50.0 | 57.1 | 5/5 | 8,000 | 68.9 |
 | MemBukkit `memory_search` (largest top_k that fits) | **62.2** | 51.4–71.6 | -5.4 (-18.9 to +8.1) | 0.492 | 0.388 | 57.7 | 77.8 | 43.8 | 71.4 | 5/5 | 6,968 | 74.3 |
+| Brutha `memory_search` (vault notes imported, hits only) ⁶ᶜ | **62.2** | 50.0–74.3 | -5.4 (-17.6 to +6.8) | 0.428 | 1.000 | 69.2 | 83.3 | 43.8 | 42.9 | 4/5 | 8,000 | 71.6 |
 | agentsview (FTS) | **59.5** | 47.3–70.3 | -8.1 (-20.3 to +4.1) | 0.254 | 0.549 | 57.7 | 83.3 | 37.5 | 57.1 | 5/5 | 8,000 | 68.9 |
 | Plain .md + ripgrep | **59.5** | 48.6–70.3 | -8.1 (-18.9 to +4.1) | 0.198 | 0.344 | 73.1 | 61.1 | 43.8 | 50.0 | 5/5 | 8,000 | 68.9 |
 | Uteke `uteke_recall` tool | **54.1** | 41.9–64.9 | -13.5 (-27.0 to +0.0) | 0.062 | 0.210 | 34.6 | 61.1 | 68.8 | 64.3 | 5/5 | 8,000 | 58.1 |
@@ -97,6 +110,7 @@ Hindsight's own `reflect` answer does not pass through the reader, so a budget d
 | agentsview (FTS) | **70.3** | 58.1–81.1 | -6.8 (-18.9 to +4.1) | 0.306 | 0.754 | 80.8 | 83.3 | 43.8 | 64.3 | 5/5 | 33,000 | 78.4 |
 | Hermes `session_search` | **68.9** | 55.4–81.1 | -8.1 (-18.9 to +2.7) | 0.177 | 1.000 | 73.1 | 72.2 | 56.2 | 71.4 | 5/5 | 33,000 | 78.4 |
 | Uteke `uteke_recall` tool | **68.9** | 58.1–78.4 | -8.1 (-18.9 to +1.4) | 0.141 | 0.125 | 46.2 | 88.9 | 68.8 | 85.7 | 5/5 | 33,000 | 74.3 |
+| Brutha `memory_search` (vault notes imported, hits only) ⁶ᶜ | **67.6** | 56.8–77.0 | -9.5 (-20.3 to +1.4) | 0.100 | 0.109 | 73.1 | 72.2 | 62.5 | 57.1 | 5/5 | 33,000 | 78.4 |
 | Plain .md + ripgrep | **63.5** | 51.4–74.3 | -13.5 (-27.0 to -1.4) | 0.041 | 0.146 | 76.9 | 55.6 | 50.0 | 64.3 | 5/5 | 33,000 | 75.7 |
 | Hindsight `hindsight_recall` tool | **54.1** | 43.2–64.9 | -23.0 (-33.8 to -13.5) | <0.001 | 0.002 | 46.2 | 72.2 | 43.8 | 57.1 | 5/5 | 33,000 | 64.9 |
 | Hindsight auto-recall (`recall_sync: true`) | **44.6** | 32.4–56.8 | -32.4 (-45.9 to -18.9) | <0.001 | 0.004 | 38.5 | 55.6 | 31.2 | 57.1 | 5/5 | 33,000 | 51.4 |
@@ -107,7 +121,7 @@ Hindsight's own `reflect` answer does not pass through the reader, so a budget d
 
 **What it shows.** Equal budgets narrow the vault's lead but don't reverse it. At 8k every system loses points,
 and the vault loses about as many as the others: −9.4, against −4 to −15 for the rest (Hindsight's auto-recall stays flat). It stays first at both budgets, but the
-next five or six systems are within its error bars. Only these are significantly behind it: Hindsight's tool and
+next five or six systems are within its error bars (Brutha, added in round 6c, is in that group at both budgets). Only these are significantly behind it: Hindsight's tool and
 auto-recall, Holographic's auto-recall, ripgrep at 33k, and the two degenerate arms. Uteke at 8k is right on the edge. The "vault wins because it reads
 more" critique is half right: the gap over the *best* other systems was never significant to begin with. The second
 judge gives the same order at the top.
@@ -132,6 +146,7 @@ before any system saw them. It was pushed on Dec 8 at 12:16 ET as `8de3071`. For
 | Uteke `uteke_recall` tool | **52.8** | 33.3–72.2 | +5.6 (-16.7 to +27.8) | 0.720 | 0.688 | 35.0 | 75.0 | 2/2 | 21,569 | 44.4 |
 | Hindsight auto-recall (`recall_sync: true`) | **47.2** | 30.6–63.9 | +0.0 (-22.2 to +25.0) | 1.000 | 0.688 | 40.0 | 56.2 | 2/2 | 21,251 | 41.7 |
 | **Vault export + BM25** | **47.2** | 27.8–66.7 | – | – | – | 30.0 | 68.8 | 2/2 | 38,769 | 55.6 |
+| Brutha `memory_search` (vault notes imported, hits only) ⁶ᶜ | **47.2** | 25.0–66.7 | +0.0 (-19.4 to +19.4) | 1.000 | 1.000 | 35.0 | 62.5 | 2/2 | 53,513 | 44.4 |
 | Holographic `fact_store` tool | **44.4** | 25.0–63.9 | -2.8 (-22.2 to +16.7) | 0.891 | 1.000 | 30.0 | 62.5 | 2/2 | 10,838 | 52.8 |
 | Hermes `session_search` | **44.4** | 25.0–63.9 | -2.8 (-22.2 to +16.7) | 0.905 | 1.000 | 40.0 | 50.0 | 2/2 | 60,825 | 27.8 |
 | agentsview (FTS) | **36.1** | 16.7–55.6 | -11.1 (-33.3 to +13.9) | 0.425 | 1.000 | 30.0 | 43.8 | 2/2 | 25,334 | 36.1 |
@@ -151,6 +166,7 @@ before any system saw them. It was pushed on Dec 8 at 12:16 ET as `8de3071`. For
 | Hindsight `hindsight_recall` tool | **33.3** | 19.4–50.0 | +2.8 (-8.3 to +13.9) | 0.810 | 0.500 | 20.0 | 50.0 | 2/2 | 8,000 | 38.9 |
 | Holographic `fact_store` tool | **33.3** | 13.9–55.6 | +2.8 (-16.7 to +22.2) | 0.863 | 1.000 | 25.0 | 43.8 | 2/2 | 8,000 | 41.7 |
 | Hermes `session_search` | **33.3** | 16.7–50.0 | +2.8 (-13.9 to +16.7) | 0.850 | 1.000 | 35.0 | 31.2 | 2/2 | 8,000 | 27.8 |
+| Brutha `memory_search` (vault notes imported, hits only) ⁶ᶜ | **33.3** | 16.7–50.0 | +2.8 (-13.9 to +16.7) | 0.844 | 1.000 | 30.0 | 37.5 | 2/2 | 8,000 | 33.3 |
 | **Vault export + BM25** | **30.6** | 13.9–50.0 | – | – | – | 30.0 | 31.2 | 2/2 | 8,000 | 27.8 |
 | agentsview (FTS) | **22.2** | 8.3–38.9 | -8.3 (-25.0 to +5.6) | 0.380 | 0.500 | 25.0 | 18.8 | 2/2 | 8,000 | 22.2 |
 | Holographic auto-recall (fact store) ¹ | **19.4** | 5.6–36.1 | -11.1 (-36.1 to +11.1) | 0.422 | 0.625 | 10.0 | 31.2 | 2/2 | 1,161 | 13.9 |
@@ -164,6 +180,7 @@ before any system saw them. It was pushed on Dec 8 at 12:16 ET as `8de3071`. For
 | Holographic `fact_store` tool | **58.3** | 38.9–77.8 | +5.6 (-5.6 to +19.4) | 0.569 | 1.000 | 40.0 | 81.2 | 2/2 | 33,000 | 52.8 |
 | Uteke `uteke_recall` tool | **55.6** | 36.1–75.0 | +2.8 (-19.4 to +27.8) | 0.931 | 1.000 | 35.0 | 81.2 | 2/2 | 33,000 | 63.9 |
 | **Vault export + BM25** | **52.8** | 30.6–75.0 | – | – | – | 45.0 | 62.5 | 2/2 | 33,000 | 50.0 |
+| Brutha `memory_search` (vault notes imported, hits only) ⁶ᶜ | **47.2** | 25.0–69.4 | -5.6 (-25.0 to +13.9) | 0.660 | 1.000 | 40.0 | 56.2 | 2/2 | 33,000 | 38.9 |
 | Hindsight `hindsight_recall` tool | **44.4** | 27.8–61.1 | -8.3 (-33.3 to +19.4) | 0.580 | 0.289 | 35.0 | 56.2 | 2/2 | 33,000 | 41.7 |
 | Hindsight auto-recall (`recall_sync: true`) | **41.7** | 25.0–61.1 | -11.1 (-36.1 to +13.9) | 0.472 | 0.219 | 30.0 | 56.2 | 2/2 | 33,000 | 47.2 |
 | Hermes `session_search` | **41.7** | 22.2–61.1 | -11.1 (-30.6 to +5.6) | 0.286 | 0.250 | 30.0 | 56.2 | 2/2 | 33,000 | 47.2 |
@@ -305,8 +322,8 @@ questions these four systems score 84.3–86.3.
 **Systems not run on LongMemEval, and why.** Hindsight, Holographic, Uteke and MemBukkit each need LLM calls to save
 memories. They would have to ingest about 24,000 haystack sessions, 500 questions × ~48, which is one or more Haiku
 calls per session, before a single question is asked. That is too heavy for a subscription rate limit, and a
-consolidating store like Hindsight needs far more than one call per session. Brutha's binary was not available (item
-1). We posted the call estimate before running (four LLM-free systems, about 2,000 Haiku reader calls). The run
+consolidating store like Hindsight needs far more than one call per session. Brutha was added later, in
+round 6c, for items 1 and 3 only ([ROUND6C.md](ROUND6C.md) says why it was not run here). We posted the call estimate before running (four LLM-free systems, about 2,000 Haiku reader calls). The run
 matched it: 2,000 reader calls and 2,000 GPT judge calls.
 
 ## Item 7: longer real history
