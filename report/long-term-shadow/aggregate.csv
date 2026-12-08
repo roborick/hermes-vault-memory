@@ -1,0 +1,6 @@
+set_id,age_weeks,system,n_questions,score,correct,partial,recall_p50_s,recall_max_s
+2026-W49,0,vault,10,85.0,8,1,0.003,0.013
+2026-W49,0,holo+tool,10,85.0,8,1,0.216,0.448
+2026-W49,0,honcho+tool,10,20.0,2,0,2.185,2.345
+2026-W49,0,hindsight-native,10,75.0,7,1,39.776,99.173
+2026-W49,0,brutha+tool,10,85.0,8,1,0.03,0.043
