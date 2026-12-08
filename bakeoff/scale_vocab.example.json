@@ -1,0 +1,70 @@
+{
+ "TECH": [
+  "Postgres",
+  "Redis",
+  "Docker",
+  "Nginx",
+  "SQLite",
+  "S3",
+  "Grafana",
+  "Prometheus",
+  "Helm",
+  "cron",
+  "systemd",
+  "Caddy"
+ ],
+ "VERBS": [
+  "deploy",
+  "migrate",
+  "rotate",
+  "back up",
+  "restore",
+  "rebuild",
+  "upgrade",
+  "pin",
+  "roll back",
+  "audit",
+  "patch",
+  "archive"
+ ],
+ "THINGS": [
+  "the billing worker",
+  "the nightly export",
+  "the staging cluster",
+  "the webhook relay",
+  "the search index",
+  "the session store",
+  "the mail queue",
+  "the auth service",
+  "the backup bucket",
+  "the release branch"
+ ],
+ "REASONS": [
+  "the connection pool kept exhausting at peak",
+  "a schema drift between staging and prod",
+  "p95 latency doubled",
+  "a flaky test masked a real failure",
+  "a retry storm after deploy",
+  "the certificate renewal silently failed"
+ ],
+ "FIXES": [
+  "added a lock with a 10-minute lease",
+  "pinned the client to the previous minor",
+  "split the batch into chunks of 500",
+  "switched to idempotency keys",
+  "rebuilt from the last verified snapshot",
+  "added a canary step before prod"
+ ],
+ "PREFS": [
+  "prefers short status updates",
+  "wants every production restart approved first",
+  "wants backups verified by a restore",
+  "asks for dry runs before any bulk email",
+  "wants weekly cost reports"
+ ],
+ "REGIONS": [
+  "region-a",
+  "region-b",
+  "region-c"
+ ]
+}

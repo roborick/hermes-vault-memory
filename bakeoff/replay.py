@@ -231,6 +231,13 @@ class Replayer:
             ctx = m.prefetch_all(q["question"], session_id=sid) or ""
             recall = time.time() - t0
             common.answer_with_reader(self.a.system, q, ctx or "(no memory available)", recall)
+            if self.a.system_block:
+                # Round 4 opt-in: what the provider adds to the system prompt at session start, plus the turn prefetch.
+                t3 = time.time()
+                blk = m.build_system_prompt() or ""
+                both = "\n\n".join(x for x in (blk, ctx) if x)
+                common.answer_with_reader(self.a.system + "+sysblock", q, both or "(no memory available)",
+                                          recall + time.time() - t3)
             if self.a.tool:
                 name, arg = self.a.tool.split(":", 1)
                 t1 = time.time()
@@ -264,6 +271,8 @@ def main():
     ap.add_argument("--home", required=True)
     ap.add_argument("--notes", default="memory_write", help="memory_write | tool:<tool_name>:<arg_key>")
     ap.add_argument("--tool", default="")
+    ap.add_argument("--system-block", action="store_true",
+                    help="also score build_system_prompt() + prefetch as <system>+sysblock (round 4, default off)")
     ap.add_argument("--call", default="", help="<tool_name>:<json args> for the call phase")
     ap.add_argument("--native", default="")
     ap.add_argument("--user-id", default="")
