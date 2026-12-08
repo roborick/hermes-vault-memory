@@ -43,6 +43,12 @@ rankings. On the public LongMemEval-S benchmark (500 questions, Haiku reader), t
 `session_search` 78.2%. Brutha was left out by mistake and added in round 6c
 ([report/ROUND6C.md](report/ROUND6C.md)): 62% at 8,000 characters and 68% at 33,000, inside the vault's error bars.
 
+**Round 6b** ([report/ROUND6B.md](report/ROUND6B.md)) asks whether the same history as an [OKF](https://github.com/open-knowledge-format/open-knowledge-format)
+(Open Knowledge Format v0.3) bundle beats plain markdown, holding retrieval fixed. Wrapping the notes in OKF frontmatter
+with `index.md`/`log.md` changed nothing (65.5% vs 64.5% at 33k, inside the noise). A Haiku-distilled OKF concept wiki
+scored 60% (61% with the raw sessions added), `log.md` did not help changed facts, and navigating from the root
+`index.md` instead of searching scored 19–32%. okf-agent-memory's own BM25 scored 54–56% on the same bundles.
+
 **What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
 Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar
 column below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
@@ -94,7 +100,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md) and [round 6](report/ROUND6.md) write-ups, grades and scorecards |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md) and [round 6b](report/ROUND6B.md) write-ups, grades and scorecards |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |

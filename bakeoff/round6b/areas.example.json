@@ -1,0 +1,9 @@
+{
+  "client-a": "client a|\\bcms\\b|cms-prod",
+  "nonprofit-b": "nonprofit b",
+  "consulting": "consulting",
+  "hermes": "hermes",
+  "memory-bakeoff": "bake-?off|memory system|mem0|honcho|hindsight",
+  "infrastructure": "kubernetes|\\bk3s\\b|\\bk8s\\b|\\baws\\b|cloudflare|docker",
+  "github": "pull request|\\bpr ?#?\\d+|github"
+}
