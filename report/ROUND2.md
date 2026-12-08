@@ -7,6 +7,9 @@ reader, the same judge prompt and the same scoring. Round-1 results are unchange
 Every grade is in [`round2_grades_by_question.json`](round2_grades_by_question.json) and the aggregates are in
 [`round2_scorecard.json`](round2_scorecard.json). Raw answers are not published (the corpus is private).
 
+
+> **Round 6 note.** "About 7 points" was a rule of thumb. Measured by bootstrap, the 95% interval on one score is about ±11 points; paired gaps against the vault are tighter. Every arm's interval and paired test is in [ROUND6.md](ROUND6.md#item-5-real-error-bars).
+
 ## Findings
 
 1. **The harness still reproduces.** The round-1 vault arm (Markdown + SQLite FTS5/BM25), rerun as a control,

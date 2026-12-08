@@ -97,7 +97,7 @@ By question type:
   had marked complete answers "partial" over a small missing detail. Those three are applied and listed in
   `grades_by_question.json`. A later hand check of the vault found three more of the same kind; they were
   *not* applied, so every system had the same level of checking.
-- **Noise.** With 37 answerable questions, one question is 2.7 points and the 95% interval is about ±7 points.
+- **Noise.** With 37 answerable questions, one question is 2.7 points. (Round 6 measured the 95% interval by bootstrap: about ±11 points on one score; see [report/ROUND6.md](report/ROUND6.md#item-5-real-error-bars). Paired comparisons on the same questions are tighter.)
   The vault, Honcho, Hindsight, ripgrep and Memanto are statistically tied. Mem0 is a step behind. ByteRover,
   Limbic and Honcho's chat answer are clearly behind.
 - **Cost.** <a id="cost"></a>Every LLM call (ingest, recall, the reader and the judge) used Claude Haiku

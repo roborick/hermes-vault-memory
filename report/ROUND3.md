@@ -11,6 +11,9 @@ Round 3 fixes both and reruns every system. The corpus, the 42 frozen questions 
 Haiku reader, the judge prompt and the scoring are the same as rounds 1 and 2. Score = (fully right + ½ × partly
 right) / 37. Treat any gap under about 7 points as noise.
 
+
+> **Round 6 note.** "About 7 points" was a rule of thumb. Measured by bootstrap, the 95% interval on one score is about ±11 points; paired gaps against the vault are tighter. Every arm's interval and paired test is in [ROUND6.md](ROUND6.md#item-5-real-error-bars).
+
 ## Method
 
 ### How memory was fed

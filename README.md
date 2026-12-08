@@ -34,6 +34,14 @@ answer scored 68%, and 6 of 7 on changed facts, against the vault's 73% re-run i
 `memory_search` fed to the shared reader scored 62% on defaults and 73% with the BM25 lane and a longer distiller
 window. Ingest is one Haiku call per session: 321 for this corpus.
 
+**Round 6** ([report/ROUND6.md](report/ROUND6.md)) tests the critics' points. Every system was given the same
+context budget. At 8,000 characters the vault drops from 77% to 68% and is still first; at 33,000 MemBukkit and
+Holographic's tool tie it at 73%. The vault's lead over the best few systems is within the measured error bars (about
+±11 points, not ±7). On 20 new paraphrased and "what is true now" questions, every system scored 30–58%; Hindsight's
+`reflect` does best on paraphrases. A second judge (GPT) agrees with Haiku on 77% of labels (κ 0.71) and keeps the
+rankings. On the public LongMemEval-S benchmark (500 questions, Haiku reader), the vault approach scored 79.0% QA,
+`session_search` 78.2%.
+
 **What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
 Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar
 column below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
@@ -56,7 +64,7 @@ Anthropic API instead.
 | Limbic (+ tool) | 18% | 0 | 0.78 s | $0 | 24% | plugin + models |
 | No memory | 0% | 0 | – | $0 | 1% | – |
 
-±7 points of noise. One user, 42 questions. Every row refused all 5 trick questions. See the caveats in each
+One user, 42 questions. The 95% interval on one score is about ±11 points (bootstrap, [round 6](report/ROUND6.md#item-5-real-error-bars)). Every row refused all 5 trick questions. See the caveats in each
 report.
 
 ¹ 66% at the tool's defaults, 72% asking for 8 full sessions. Stored the way a real install stores it (Kanban
@@ -85,7 +93,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md) and [round 5b](report/ROUND5B.md) write-ups, grades and scorecards |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md) and [round 6](report/ROUND6.md) write-ups, grades and scorecards |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |

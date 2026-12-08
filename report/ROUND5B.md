@@ -11,6 +11,9 @@ Nothing else changed from [round 5](ROUND5.md):
 
 The vault control was re-run in the same sandbox, on the same day.
 
+
+> **Round 6 note.** "About 7 points" was a rule of thumb. Measured by bootstrap, the 95% interval on one score is about ±11 points; paired gaps against the vault are tighter. Every arm's interval and paired test is in [ROUND6.md](ROUND6.md#item-5-real-error-bars).
+
 ## Result
 
 MemBukkit did not beat the vault, though one tuned arm tied it.

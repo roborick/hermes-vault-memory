@@ -46,6 +46,9 @@ moves are inside the noise band, which is a useful reminder of how big that band
 - **One privacy note.** Even inside a sandbox HOME, claude-mem's worker found the real Claude Code CLI and asked the
   macOS keychain for Claude Code's credentials. Nothing was there to read. Details are in its section.
 
+
+> **Round 6 note.** "About 7 points" was a rule of thumb. Measured by bootstrap, the 95% interval on one score is about ±11 points; paired gaps against the vault are tighter. Every arm's interval and paired test is in [ROUND6.md](ROUND6.md#item-5-real-error-bars).
+
 ## Results
 
 Combined table, percent of the 37 answerable questions, sorted by score. Round-4 rows are in bold. Round-3 rows are

@@ -52,6 +52,9 @@ Nothing changed between rounds 4 and 5, yet the vault moved 5.4 points. Gaps of 
   - Uteke's contradiction ledger stayed empty.
   - Brutha logged 4,409 comparisons it labelled "contradicted" in its local telemetry table, but superseded nothing.
 
+
+> **Round 6 note.** "About 7 points" was a rule of thumb. Measured by bootstrap, the 95% interval on one score is about ±11 points; paired gaps against the vault are tighter. Every arm's interval and paired test is in [ROUND6.md](ROUND6.md#item-5-real-error-bars).
+
 ## Changed facts, disk and speed
 
 The 7 changed-fact questions ask for a value that the corpus later superseded. "Stale" means the reader gave the old
