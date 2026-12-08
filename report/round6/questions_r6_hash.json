@@ -1,0 +1,8 @@
+{
+ "file": "questions_r6_frozen.json (private; contains client data)",
+ "sha256": "e1437162536eb4dc942fa018586cd0ed2ad0129e8b765f75d50102788a4f0a2c",
+ "n_questions": 20,
+ "categories": {"paraphrase": 10, "now": 8, "abstain": 2},
+ "corpus_episodes_sha256": "17fe023cdb2887903ec66c6a6e771d95d1e4a703c451410cd96a4abbb68c5f48",
+ "committed_before_any_system_was_scored_on_it": true
+}
