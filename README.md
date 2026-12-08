@@ -29,6 +29,11 @@ Brutha Solo. Nothing beat the vault (78%).
   it reached 65%.
 - **Uteke** scored 60% storing each turn, then fell to 24% once 10× filler was added.
 
+**Round 5b** ([report/ROUND5B.md](report/ROUND5B.md)) adds MemBukkit, which round 5 missed. Its own `memory_ask`
+answer scored 68%, and 6 of 7 on changed facts, against the vault's 73% re-run in the same sandbox. Its
+`memory_search` fed to the shared reader scored 62% on defaults and 73% with the BM25 lane and a longer distiller
+window. Ingest is one Haiku call per session: 321 for this corpus.
+
 **What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
 Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar
 column below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
@@ -80,7 +85,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md) and [round 5](report/ROUND5.md) write-ups, grades and scorecards |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md) and [round 5b](report/ROUND5B.md) write-ups, grades and scorecards |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |

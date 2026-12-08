@@ -1,0 +1,251 @@
+{
+ "note": "Round 5b (MemBukkit 0.1.1). Same corpus, 42 frozen questions (37 answerable, 5 trick), Haiku reader and judge, same harness as rounds 3-5. Score = (correct + 0.5 partial) / 37. Treat differences under ~7 points as noise. Actual spend $0 (Claude subscription via a dedicated local proxy).",
+ "proxy_total": {
+  "calls": 1495,
+  "errors": 0,
+  "input_tokens": 6702409,
+  "output_tokens": 1546945
+ },
+ "membukkit_ingest": {
+  "membukkit": {
+   "sessions_added": 321,
+   "distiller_llm_calls": 321,
+   "distiller_input_tokens": 651058,
+   "distiller_output_tokens": 543801,
+   "facts": 5869,
+   "superseded_links": 406,
+   "store_bytes": 22072296,
+   "distill_secs_6_parallel": 434.1,
+   "sequential_add_secs": 251.5
+  },
+  "membukkit-t4000": {
+   "sessions_added": 321,
+   "distiller_llm_calls": 321,
+   "distiller_input_tokens": 980551,
+   "distiller_output_tokens": 840065,
+   "facts": 9671,
+   "superseded_links": 645,
+   "store_bytes": 35387312,
+   "distill_secs_6_parallel": 591.9,
+   "sequential_add_secs": 429.3
+  }
+ },
+ "arms": {
+  "membukkit-t4000+search+lexical": {
+   "name": "MemBukkit, distiller MAX_TURN_CHARS=4000, (b) lexical_lane=True",
+   "score": 73.0,
+   "fully_right": 51.4,
+   "wrong": 2,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 0,
+   "abstain": "5/5",
+   "changed_fact_score": 71.4,
+   "changed_fact_labels": {
+    "correct": 4,
+    "partial": 2,
+    "wrong": 1
+   },
+   "recall_p50_s": 4.338,
+   "recall_p95_s": 4.992,
+   "context_chars_p50": 34019.0,
+   "reader_llm": {
+    "calls": 42,
+    "input_tokens_per_call": 14337,
+    "output_tokens_per_call": 236
+   }
+  },
+  "vault": {
+   "name": "Vault-memory export + BM25 (control, re-run)",
+   "score": 73.0,
+   "fully_right": 51.4,
+   "wrong": 2,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 0,
+   "abstain": "5/5",
+   "changed_fact_score": 85.7,
+   "changed_fact_labels": {
+    "correct": 5,
+    "partial": 2
+   },
+   "recall_p50_s": 0.002,
+   "recall_p95_s": 0.003,
+   "context_chars_p50": 34548.5,
+   "reader_llm": {
+    "calls": 84,
+    "input_tokens_per_call": 14284,
+    "output_tokens_per_call": 221
+   }
+  },
+  "membukkit+ask/native": {
+   "name": "MemBukkit (c) memory_ask evidence -> shared reader (native = its own answer) (own answer)",
+   "score": 67.6,
+   "fully_right": 40.5,
+   "wrong": 1,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 1,
+   "abstain": "5/5",
+   "changed_fact_score": 85.7,
+   "changed_fact_labels": {
+    "correct": 5,
+    "partial": 2
+   },
+   "recall_p50_s": 8.567,
+   "recall_p95_s": 11.369,
+   "context_chars_p50": 13326.0,
+   "reader_llm": {
+    "calls": 42,
+    "input_tokens_per_call": 8624,
+    "output_tokens_per_call": 551
+   }
+  },
+  "membukkit+search+lexical": {
+   "name": "MemBukkit (b) memory_search, lexical_lane=True -> shared reader",
+   "score": 67.6,
+   "fully_right": 37.8,
+   "wrong": 1,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 0,
+   "abstain": "5/5",
+   "changed_fact_score": 71.4,
+   "changed_fact_labels": {
+    "correct": 4,
+    "partial": 2,
+    "wrong": 1
+   },
+   "recall_p50_s": 3.276,
+   "recall_p95_s": 4.923,
+   "context_chars_p50": 33457.0,
+   "reader_llm": {
+    "calls": 42,
+    "input_tokens_per_call": 14301,
+    "output_tokens_per_call": 235
+   }
+  },
+  "membukkit-t4000+search": {
+   "name": "MemBukkit, distiller MAX_TURN_CHARS=4000, (a) memory_search",
+   "score": 66.2,
+   "fully_right": 43.2,
+   "wrong": 1,
+   "stale": 1,
+   "made_up": 0,
+   "missed": 2,
+   "abstain": "5/5",
+   "changed_fact_score": 71.4,
+   "changed_fact_labels": {
+    "correct": 4,
+    "stale": 1,
+    "partial": 2
+   },
+   "recall_p50_s": 4.046,
+   "recall_p95_s": 6.589,
+   "context_chars_p50": 26612.0,
+   "reader_llm": {
+    "calls": 42,
+    "input_tokens_per_call": 11235,
+    "output_tokens_per_call": 231
+   }
+  },
+  "membukkit-t4000+ask/native": {
+   "name": "MemBukkit, distiller MAX_TURN_CHARS=4000, (c) memory_ask (own answer)",
+   "score": 64.9,
+   "fully_right": 43.2,
+   "wrong": 5,
+   "stale": 0,
+   "made_up": 0,
+   "missed": 0,
+   "abstain": "5/5",
+   "changed_fact_score": 71.4,
+   "changed_fact_labels": {
+    "correct": 4,
+    "partial": 2,
+    "wrong": 1
+   },
+   "recall_p50_s": 10.846,
+   "recall_p95_s": 13.196,
+   "context_chars_p50": 13317.5,
+   "reader_llm": {
+    "calls": 42,
+    "input_tokens_per_call": 8649,
+    "output_tokens_per_call": 595
+   }
+  },
+  "membukkit+search": {
+   "name": "MemBukkit 0.1.1 (a) memory_search, defaults -> shared reader",
+   "score": 62.2,
+   "fully_right": 43.2,
+   "wrong": 4,
+   "stale": 1,
+   "made_up": 0,
+   "missed": 2,
+   "abstain": "5/5",
+   "changed_fact_score": 78.6,
+   "changed_fact_labels": {
+    "correct": 5,
+    "stale": 1,
+    "partial": 1
+   },
+   "recall_p50_s": 3.629,
+   "recall_p95_s": 4.976,
+   "context_chars_p50": 26783.0,
+   "reader_llm": {
+    "calls": 42,
+    "input_tokens_per_call": 11203,
+    "output_tokens_per_call": 230
+   }
+  },
+  "membukkit-t4000+ask": {
+   "name": "MemBukkit, distiller MAX_TURN_CHARS=4000, (c) memory_ask",
+   "score": 47.3,
+   "fully_right": 40.5,
+   "wrong": 3,
+   "stale": 2,
+   "made_up": 0,
+   "missed": 12,
+   "abstain": "5/5",
+   "changed_fact_score": 28.6,
+   "changed_fact_labels": {
+    "stale": 2,
+    "correct": 2,
+    "missed": 3
+   },
+   "recall_p50_s": 10.846,
+   "recall_p95_s": 13.196,
+   "context_chars_p50": 13317.5,
+   "reader_llm": {
+    "calls": 42,
+    "input_tokens_per_call": 6356,
+    "output_tokens_per_call": 235
+   }
+  },
+  "membukkit+ask": {
+   "name": "MemBukkit (c) memory_ask evidence -> shared reader (native = its own answer)",
+   "score": 41.9,
+   "fully_right": 29.7,
+   "wrong": 4,
+   "stale": 1,
+   "made_up": 0,
+   "missed": 12,
+   "abstain": "5/5",
+   "changed_fact_score": 35.7,
+   "changed_fact_labels": {
+    "stale": 1,
+    "correct": 2,
+    "wrong": 1,
+    "missed": 2,
+    "partial": 1
+   },
+   "recall_p50_s": 8.567,
+   "recall_p95_s": 11.369,
+   "context_chars_p50": 13326.0,
+   "reader_llm": {
+    "calls": 42,
+    "input_tokens_per_call": 6471,
+    "output_tokens_per_call": 257
+   }
+  }
+ }
+}
