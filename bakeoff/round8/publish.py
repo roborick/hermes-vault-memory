@@ -54,7 +54,7 @@ def residue(rec):
 def main():
     (r6rows, r6gpt, s6h, s6g, j6, r7ans, r7gpt, r7stg, s7, fdir, ingest, out) = sys.argv[1:13]
     out = Path(out)
-    g6 = {json.loads(l)["key"]: json.loads(l)["label"] for l in open(r6gpt)}
+    g6 = {json.loads(ln)["key"]: json.loads(ln)["label"] for ln in open(r6gpt)}
     sh, sg = json.load(open(s6h)), json.load(open(s6g))
     arms6 = {}
     for k, v in sh.items():
@@ -75,8 +75,8 @@ def main():
     json.dump(sc, open(out / "round8_scorecard.json", "w"), indent=1)
 
     rows = []
-    for l in open(r6rows):
-        r = json.loads(l)
+    for ln in open(r6rows):
+        r = json.loads(ln)
         rows.append({"harness": "round6", "round": r["round"], "system": r["system"], "qid": r["qid"],
                      "category": r["category"], "qtype": r["qtype"], "label": r["label"],
                      "gpt_label": g6.get(key(r["qid"], r["answer"])), "context_chars": r.get("context_chars")})

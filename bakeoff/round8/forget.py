@@ -90,7 +90,7 @@ def mdvault(step):
     if step == "inject":
         f7.provider_inject("mdvault", rp)
         out = {}
-        for key, st, u, a in f7.sessions():
+        for key, st, u, _a in f7.sessions():
             body = u.split(f"{f7.USER}: ", 1)[1]
             out[key] = _tool(rp, "mdvault_remember", {"title": f"r7 forgetting {key}", "content": f"{st}: {body}",
                                                       "tags": ["r7f"]})[:400]
