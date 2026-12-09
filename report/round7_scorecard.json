@@ -1,0 +1,636 @@
+{
+ "note": "Round 7: Hindsight 1.3.1 with local open-weight models (llama.cpp b13069 on one AWS g6e.xlarge, NVIDIA L40S 48 GB, in the repo owner's own AWS account). Same corpus and 42 frozen questions as rounds 3-6 (37 answerable, 5 trick). Ingest, consolidation and Hindsight's own reflect ran on the local models; the shared reader and judge stayed Claude Haiku 4.5 on the Mac via the subscription. Score = (correct + 0.5 partial) / 37. Treat differences under ~7 points as noise.",
+ "round3_haiku_hindsight": {
+  "hindsight-native": {
+   "name": "Hindsight reflect (own answer)",
+   "score": 73.0,
+   "abstain": "5/5",
+   "made_up": 0,
+   "recall_p50_s": 43.427
+  },
+  "hindsight+tool": {
+   "name": "Hindsight auto-recall + `hindsight_recall` tool",
+   "score": 58.1,
+   "abstain": "5/5",
+   "made_up": 0,
+   "recall_p50_s": 6.543
+  },
+  "hindsight_recall_sync": {
+   "name": "Hindsight auto-recall, `recall_sync: true`",
+   "score": 55.4,
+   "abstain": "5/5",
+   "made_up": 0,
+   "recall_p50_s": 3.516
+  },
+  "hindsight": {
+   "name": "Hindsight auto-recall (defaults)",
+   "score": 10.8,
+   "abstain": "5/5",
+   "made_up": 0,
+   "recall_p50_s": 3.122
+  }
+ },
+ "systems": {
+  "vault": {
+   "name": "Control: vault-memory plugin index (FTS5 BM25), top 8 notes -> shared reader, round-4 export",
+   "mode": "reader",
+   "accuracy_pct": 73.0,
+   "strict_correct_pct": 48.6,
+   "abstain_ok": "5/5",
+   "hallucinated": 1,
+   "wrong": 0,
+   "stale": 0,
+   "missed": 0,
+   "labels": {
+    "correct": 18,
+    "partial": 18,
+    "hallucinated": 1,
+    "correct_abstain": 5
+   },
+   "by_category": {
+    "policy": 95.0,
+    "decision": 64.3,
+    "kanban": 65.4,
+    "changed": 64.3,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": 33270.5,
+   "recall_or_reflect_secs_p50": 0.0,
+   "recall_or_reflect_secs_p95": 0.0
+  },
+  "hindsight-aws-g4": {
+   "name": "Gemma 4 E2B: plugin defaults, auto-recall -> shared reader",
+   "mode": "reader",
+   "accuracy_pct": 10.8,
+   "strict_correct_pct": 5.4,
+   "abstain_ok": "5/5",
+   "hallucinated": 0,
+   "wrong": 4,
+   "stale": 1,
+   "missed": 26,
+   "labels": {
+    "missed": 26,
+    "correct": 2,
+    "wrong": 4,
+    "partial": 4,
+    "stale": 1,
+    "correct_abstain": 5
+   },
+   "by_category": {
+    "policy": 30.0,
+    "decision": 14.3,
+    "kanban": 0.0,
+    "changed": 0.0,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": 23339.0,
+   "recall_or_reflect_secs_p50": 0.5,
+   "recall_or_reflect_secs_p95": 0.6
+  },
+  "hindsight-aws-g4+tool": {
+   "name": "Gemma 4 E2B: defaults + hindsight_recall tool -> shared reader",
+   "mode": "reader",
+   "accuracy_pct": 13.5,
+   "strict_correct_pct": 5.4,
+   "abstain_ok": "5/5",
+   "hallucinated": 0,
+   "wrong": 4,
+   "stale": 1,
+   "missed": 24,
+   "labels": {
+    "partial": 6,
+    "correct": 2,
+    "wrong": 4,
+    "missed": 24,
+    "stale": 1,
+    "correct_abstain": 5
+   },
+   "by_category": {
+    "policy": 35.0,
+    "decision": 14.3,
+    "kanban": 3.8,
+    "changed": 0.0,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": 46972.5,
+   "recall_or_reflect_secs_p50": 1.0,
+   "recall_or_reflect_secs_p95": 1.1
+  },
+  "hindsight-aws-g4-alltypes": {
+   "name": "Gemma 4 E2B: recall_types=observation,world,experience, auto-recall -> reader",
+   "mode": "reader",
+   "accuracy_pct": 41.9,
+   "strict_correct_pct": 8.1,
+   "abstain_ok": "5/5",
+   "hallucinated": 0,
+   "wrong": 5,
+   "stale": 0,
+   "missed": 4,
+   "labels": {
+    "correct": 3,
+    "partial": 25,
+    "wrong": 5,
+    "missed": 4,
+    "correct_abstain": 5
+   },
+   "by_category": {
+    "policy": 55.0,
+    "decision": 35.7,
+    "kanban": 38.5,
+    "changed": 35.7,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": 18621.5,
+   "recall_or_reflect_secs_p50": 0.7,
+   "recall_or_reflect_secs_p95": 0.8
+  },
+  "hindsight-aws-g4-alltypes+tool": {
+   "name": "Gemma 4 E2B: all fact types + hindsight_recall tool -> reader",
+   "mode": "reader",
+   "accuracy_pct": 50.0,
+   "strict_correct_pct": 16.2,
+   "abstain_ok": "5/5",
+   "hallucinated": 0,
+   "wrong": 4,
+   "stale": 0,
+   "missed": 2,
+   "labels": {
+    "correct": 6,
+    "partial": 25,
+    "wrong": 4,
+    "missed": 2,
+    "correct_abstain": 5
+   },
+   "by_category": {
+    "policy": 65.0,
+    "decision": 35.7,
+    "kanban": 46.2,
+    "changed": 50.0,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": 37316.5,
+   "recall_or_reflect_secs_p50": 1.4,
+   "recall_or_reflect_secs_p95": 1.6
+  },
+  "hindsight-aws-g4-nativefinal": {
+   "name": "Gemma 4 E2B: Hindsight's own answer (hindsight_reflect)",
+   "mode": "native",
+   "accuracy_pct": 45.9,
+   "strict_correct_pct": 24.3,
+   "abstain_ok": "2/5",
+   "hallucinated": 3,
+   "wrong": 9,
+   "stale": 0,
+   "missed": 3,
+   "labels": {
+    "correct": 9,
+    "partial": 16,
+    "wrong": 9,
+    "missed": 3,
+    "correct_abstain": 2,
+    "hallucinated": 3
+   },
+   "by_category": {
+    "policy": 70.0,
+    "decision": 28.6,
+    "kanban": 46.2,
+    "changed": 28.6,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": null,
+   "recall_or_reflect_secs_p50": 75.3,
+   "recall_or_reflect_secs_p95": 116.3,
+   "reflect_overflow_at_32k_or_64k": {
+    "qids": [
+     "P02",
+     "P03",
+     "P04",
+     "P08",
+     "P09",
+     "P10",
+     "D05",
+     "D06",
+     "D07",
+     "K02",
+     "K09",
+     "K12",
+     "K13",
+     "C01",
+     "C04",
+     "A04",
+     "A05"
+    ],
+    "retried_at_ctx": "65536",
+    "ok_after_retry": [
+     "P02",
+     "P03",
+     "P04",
+     "P08",
+     "P09",
+     "P10",
+     "D05",
+     "D06",
+     "D07",
+     "K02",
+     "K09",
+     "K12",
+     "K13",
+     "C01",
+     "C04",
+     "A04",
+     "A05"
+    ]
+   }
+  },
+  "hindsight-aws-g3": {
+   "name": "Gemma 3 12B: plugin defaults, auto-recall -> shared reader",
+   "mode": "reader",
+   "accuracy_pct": 4.1,
+   "strict_correct_pct": 0.0,
+   "abstain_ok": "4/5",
+   "hallucinated": 1,
+   "wrong": 2,
+   "stale": 1,
+   "missed": 31,
+   "labels": {
+    "missed": 31,
+    "wrong": 2,
+    "partial": 3,
+    "stale": 1,
+    "hallucinated": 1,
+    "correct_abstain": 4
+   },
+   "by_category": {
+    "policy": 10.0,
+    "decision": 7.1,
+    "kanban": 0.0,
+    "changed": 0.0,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": 21548.5,
+   "recall_or_reflect_secs_p50": 0.5,
+   "recall_or_reflect_secs_p95": 0.5
+  },
+  "hindsight-aws-g3+tool": {
+   "name": "Gemma 3 12B: defaults + hindsight_recall tool -> shared reader",
+   "mode": "reader",
+   "accuracy_pct": 6.8,
+   "strict_correct_pct": 0.0,
+   "abstain_ok": "4/5",
+   "hallucinated": 1,
+   "wrong": 2,
+   "stale": 1,
+   "missed": 29,
+   "labels": {
+    "missed": 29,
+    "partial": 5,
+    "wrong": 2,
+    "stale": 1,
+    "hallucinated": 1,
+    "correct_abstain": 4
+   },
+   "by_category": {
+    "policy": 20.0,
+    "decision": 0.0,
+    "kanban": 3.8,
+    "changed": 0.0,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": 43445.0,
+   "recall_or_reflect_secs_p50": 0.9,
+   "recall_or_reflect_secs_p95": 0.9
+  },
+  "hindsight-aws-g3-alltypes": {
+   "name": "Gemma 3 12B: all fact types, auto-recall -> reader",
+   "mode": "reader",
+   "accuracy_pct": 58.1,
+   "strict_correct_pct": 29.7,
+   "abstain_ok": "4/5",
+   "hallucinated": 1,
+   "wrong": 3,
+   "stale": 0,
+   "missed": 2,
+   "labels": {
+    "partial": 21,
+    "correct": 11,
+    "wrong": 3,
+    "missed": 2,
+    "hallucinated": 1,
+    "correct_abstain": 4
+   },
+   "by_category": {
+    "policy": 60.0,
+    "decision": 35.7,
+    "kanban": 61.5,
+    "changed": 71.4,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": 18596.0,
+   "recall_or_reflect_secs_p50": 0.7,
+   "recall_or_reflect_secs_p95": 0.7
+  },
+  "hindsight-aws-g3-alltypes+tool": {
+   "name": "Gemma 3 12B: all fact types + hindsight_recall tool -> reader",
+   "mode": "reader",
+   "accuracy_pct": 64.9,
+   "strict_correct_pct": 37.8,
+   "abstain_ok": "4/5",
+   "hallucinated": 1,
+   "wrong": 1,
+   "stale": 0,
+   "missed": 2,
+   "labels": {
+    "partial": 20,
+    "correct": 14,
+    "missed": 2,
+    "wrong": 1,
+    "hallucinated": 1,
+    "correct_abstain": 4
+   },
+   "by_category": {
+    "policy": 70.0,
+    "decision": 50.0,
+    "kanban": 73.1,
+    "changed": 57.1,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": 37338.0,
+   "recall_or_reflect_secs_p50": 1.3,
+   "recall_or_reflect_secs_p95": 1.4
+  },
+  "hindsight-aws-g3-nativefinal": {
+   "name": "Gemma 3 12B: Hindsight's own answer (hindsight_reflect)",
+   "mode": "native",
+   "accuracy_pct": 41.9,
+   "strict_correct_pct": 13.5,
+   "abstain_ok": "3/5",
+   "hallucinated": 2,
+   "wrong": 11,
+   "stale": 0,
+   "missed": 0,
+   "labels": {
+    "partial": 21,
+    "wrong": 11,
+    "correct": 5,
+    "correct_abstain": 3,
+    "hallucinated": 2
+   },
+   "by_category": {
+    "policy": 40.0,
+    "decision": 28.6,
+    "kanban": 46.2,
+    "changed": 50.0,
+    "abstain": 0.0
+   },
+   "reader_context_chars_median": null,
+   "recall_or_reflect_secs_p50": 33.6,
+   "recall_or_reflect_secs_p95": 44.6,
+   "reflect_overflow_at_32k_or_64k": {
+    "qids": [
+     "D01"
+    ],
+    "retried_at_ctx": "131072 (1 slot)",
+    "ok_after_retry": []
+   }
+  }
+ },
+ "banks_at_ask": {
+  "g3": {
+   "total_documents": 321,
+   "total_nodes": 8857,
+   "total_links": 475877,
+   "total_observations": 822,
+   "pending_consolidation": 7030,
+   "failed_consolidation": 67,
+   "last_consolidated_at": "2026-12-09T04:58:51.573888+00:00",
+   "ingest_wall_h_incl_pauses": 10.2
+  },
+  "g4": {
+   "total_documents": 321,
+   "total_nodes": 4816,
+   "total_links": 181508,
+   "total_observations": 1010,
+   "pending_consolidation": 2786,
+   "failed_consolidation": 0,
+   "last_consolidated_at": "2026-12-09T00:42:15.573350+00:00",
+   "ingest_wall_h_incl_pauses": 5.48,
+   "after_all_asks": {
+    "total_documents": 321,
+    "total_nodes": 5008,
+    "total_links": 181508,
+    "total_observations": 1202,
+    "pending_consolidation": 2556,
+    "failed_consolidation": 0,
+    "last_consolidated_at": "2026-12-09T01:59:57.056808+00:00"
+   }
+  }
+ },
+ "llama_metrics_at_end": {
+  "g3": {
+   "prompt_tokens_total": 4672700.0,
+   "tokens_predicted_total": 1636190.0,
+   "prompt_seconds_total": 1079.81,
+   "tokens_predicted_seconds_total": 56188.5,
+   "n_decode_total": 633441.0,
+   "requests_processing": 1.0
+  },
+  "g4": {
+   "prompt_tokens_total": 1056810.0,
+   "tokens_predicted_total": 127405.0,
+   "prompt_seconds_total": 71.3726,
+   "tokens_predicted_seconds_total": 2157.15,
+   "n_decode_total": 80927.0,
+   "requests_processing": 1.0
+  }
+ },
+ "llama_metrics_note": "counters reset at every llama-server restart; g3 covers 23:07Z-04:59Z (end of ingest), g4 covers the 64k restart after its first ask (01:39Z) to the end of its asks (~02:05Z). Partial windows, not totals.",
+ "recall_types_default": "observation",
+ "lme": {
+  "vault_51": {
+   "system": "vault",
+   "n": 51,
+   "accuracy": 0.7843,
+   "by_type": {
+    "knowledge-update": [
+     1.0,
+     8
+    ],
+    "multi-session": [
+     0.6154,
+     13
+    ],
+    "single-session-assistant": [
+     1.0,
+     6
+    ],
+    "single-session-preference": [
+     0.3333,
+     3
+    ],
+    "single-session-user": [
+     1.0,
+     7
+    ],
+    "temporal-reasoning": [
+     0.7143,
+     14
+    ]
+   },
+   "abstention": [
+    4,
+    4
+   ]
+  },
+  "hindsight_l4_10": {
+   "system": "hindsight",
+   "n": 10,
+   "accuracy": 0.6,
+   "by_type": {
+    "knowledge-update": [
+     1.0,
+     2
+    ],
+    "multi-session": [
+     1.0,
+     2
+    ],
+    "single-session-assistant": [
+     0.0,
+     1
+    ],
+    "single-session-preference": [
+     0.0,
+     1
+    ],
+    "single-session-user": [
+     0.5,
+     2
+    ],
+    "temporal-reasoning": [
+     0.5,
+     2
+    ]
+   },
+   "abstention": [
+    4,
+    4
+   ]
+  },
+  "hindsight_reflect_l4_10": {
+   "system": "hindsight-reflect",
+   "n": 10,
+   "accuracy": 0.8,
+   "by_type": {
+    "knowledge-update": [
+     1.0,
+     2
+    ],
+    "multi-session": [
+     1.0,
+     2
+    ],
+    "single-session-assistant": [
+     1.0,
+     1
+    ],
+    "single-session-preference": [
+     1.0,
+     1
+    ],
+    "single-session-user": [
+     1.0,
+     2
+    ],
+    "temporal-reasoning": [
+     0.0,
+     2
+    ]
+   },
+   "abstention": [
+    3,
+    4
+   ]
+  },
+  "vault_on_same_10": {
+   "correct": 9,
+   "n": 10
+  },
+  "round6_vault_gpt_judge_same_10": {
+   "correct": 9,
+   "n": 10
+  },
+  "round6_vault_gpt_judge_same_51": {
+   "correct": 43,
+   "n": 51
+  },
+  "per_question_10": {
+   "ba61f0b9": {
+    "type": "knowledge-update",
+    "vault": true,
+    "hindsight": true,
+    "hindsight-reflect": true
+   },
+   "f685340e_abs": {
+    "type": "knowledge-update+abstention",
+    "vault": true,
+    "hindsight": true,
+    "hindsight-reflect": true
+   },
+   "3fe836c9": {
+    "type": "multi-session",
+    "vault": true,
+    "hindsight": true,
+    "hindsight-reflect": true
+   },
+   "a96c20ee_abs": {
+    "type": "multi-session+abstention",
+    "vault": true,
+    "hindsight": true,
+    "hindsight-reflect": true
+   },
+   "3e321797": {
+    "type": "single-session-assistant",
+    "vault": true,
+    "hindsight": false,
+    "hindsight-reflect": true
+   },
+   "8a2466db": {
+    "type": "single-session-preference",
+    "vault": true,
+    "hindsight": false,
+    "hindsight-reflect": true
+   },
+   "15745da0": {
+    "type": "single-session-user",
+    "vault": true,
+    "hindsight": false,
+    "hindsight-reflect": true
+   },
+   "bc8a6e93_abs": {
+    "type": "single-session-user+abstention",
+    "vault": true,
+    "hindsight": true,
+    "hindsight-reflect": true
+   },
+   "gpt4_0b2f1d21": {
+    "type": "temporal-reasoning",
+    "vault": false,
+    "hindsight": false,
+    "hindsight-reflect": false
+   },
+   "c8090214_abs": {
+    "type": "temporal-reasoning+abstention",
+    "vault": true,
+    "hindsight": true,
+    "hindsight-reflect": false
+   }
+  }
+ },
+ "proxy_total": {
+  "calls": 982,
+  "errors": 0,
+  "input_tokens": 6740998,
+  "output_tokens": 172969,
+  "api_equivalent_usd": 1.42
+ }
+}
