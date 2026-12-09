@@ -1,9 +1,11 @@
 # Round 6: fairness checks
 
+> **Model label corrected 2026-12-09.** This report first named the reader and judge `claude-haiku-4-5`. That is the model id the local proxy advertises. The proxy forwards every call to the Claude CLI's `haiku` alias, and the CLI's own cost report for every logged call matches Claude Haiku 5.5 list prices, not Haiku 4.5. The model that answered was Haiku 5.5. Scores are unchanged.
+
 Critics of rounds 1–5b raised fair points. The vault gave the reader far more text than most systems. The
 questions were written by someone who knew the vault. One Haiku model was both the reader and the only judge. And
 "±7 points" was a guess, not a measured interval. This round tests each of those points. The corpus, harness and
-original 42 questions are the same as in rounds 3–5b, and the reader and judge are still `claude-haiku-4-5`.
+original 42 questions are the same as in rounds 3–5b, and the reader and judge are still Claude Haiku 5.5.
 
 ## Short version
 
@@ -42,7 +44,7 @@ when this round was published, so it is not included.
 
 - **Corpus and questions.** The same 375-episode corpus and 42 frozen questions as rounds 3–5b, plus 20 new ones (item
   3). The corpus has the same sha256 (`17fe023c…`).
-- **Reader and judge.** `claude-haiku-4-5`, using the same reader and judge prompts as rounds 3–5b. Calls went through
+- **Reader and judge.** Claude Haiku 5.5, using the same reader and judge prompts as rounds 3–5b. Calls went through
   a Claude subscription on a dedicated local proxy (127.0.0.1, not the live one). Score = (correct + ½ partial) /
   answerable questions: 37 for the original set, 18 for the new one. Trick questions are counted separately.
 - **Intervals.** 95% intervals come from 10,000 bootstrap resamples of questions (seed 6). "Δ vs vault" is a paired
@@ -387,7 +389,7 @@ recall to synchronous.
   - Hindsight recall/reflect: 94. 4 of these returned an error, were retried, and all succeeded.
   - Digest writer: 32.
   
-  At Haiku 4.5 API list prices that is about **$64**. It is an upper bound, since cached input bills lower.
+  For all of this round's logged Haiku calls, the Claude CLI's own cost report gives **$9.84** at Haiku 5.5 API list prices. (The first version said about $64, priced as Haiku 4.5, the wrong model.)
 - **GPT second judge (ChatGPT plan):** 3,390 bake-off regrades (1.17 M input / 0.19 M output tokens) plus 2,000
   LongMemEval judge calls.
 - **Actual spend: $0.**

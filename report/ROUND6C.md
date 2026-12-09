@@ -1,5 +1,7 @@
 # Round 6c: Brutha in the equal-context test
 
+> **Model label corrected 2026-12-09.** This report first named the reader and judge `claude-haiku-4-5`. That is the model id the local proxy advertises. The proxy forwards every call to the Claude CLI's `haiku` alias, and the CLI's own cost report for every logged call matches Claude Haiku 5.5 list prices, not Haiku 4.5. The model that answered was Haiku 5.5. Scores are unchanged.
+
 [Round 6](ROUND6.md) left Brutha out and said the reason was that "the email-gated download did not arrive in time".
 That was wrong. Brutha's binary had been deleted at the end of round 5. The owner re-fetched the same binary and handed it
 over on Dec 8 at 14:30 ET. Round 6 ran until 15:46, but its worker overlooked the handover note. This round runs
@@ -54,7 +56,7 @@ Brutha with round 6's item 1 and item 3 method. It also fixes the sentence in RO
     characters, as it does for every system.
 - **Questions.** The 42 original questions and round 6's 20 frozen new ones, whose hash was pushed before any system
   saw them.
-- **Reader and judge.** `claude-haiku-4-5` with the same prompts, on a Claude subscription through a dedicated proxy at
+- **Reader and judge.** Claude Haiku 5.5 with the same prompts, on a Claude subscription through a dedicated proxy at
   127.0.0.1:8894. That is not the live 8898, round 6's 8892, or round 6b's 8893.
 - **Statistics.** Round 6's `r6_stats.py`: 10,000 bootstrap resamples of questions (seed 6), a paired bootstrap and an
   exact McNemar test against the vault, and per-type columns.

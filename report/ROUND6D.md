@@ -1,5 +1,7 @@
 # Round 6d: Hindsight on local models, on a cloud GPU
 
+> **Model label corrected 2026-12-09.** This report first named the reader and judge `claude-haiku-4-5`. That is the model id the local proxy advertises. The proxy forwards every call to the Claude CLI's `haiku` alias, and the CLI's own cost report for every logged call matches Claude Haiku 5.5 list prices, not Haiku 4.5. The model that answered was Haiku 5.5. Scores are unchanged.
+
 > Published on 2026-12-09 as ROUND7.md and renamed to round 6d the same day. The GPU run was planned as part of round 6, and "Round 7" is the separate test of applying memory (corrections, superseded instructions, contradictions, forgetting) promised in the Reddit thread.
 
 Round 4 couldn't run Hindsight on local models. On a 24 GB Mac, the documented models needed an estimated 3 to 11
@@ -72,16 +74,16 @@ round-6d rows come from [round6d_scorecard.json](round6d_scorecard.json), with p
 | System | Round | LLM inside Hindsight | Score | Fully right | Wrong | Made up | Missed | Trick | Recall p50 | Reader input |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Vault-memory export + BM25 (control, re-run) | 7 | none | 73.0 | 48.6 | 0 | 1 | 0 | 5/5 | 2 ms | 33,271 |
-| Hindsight `reflect` (own answer), fully consolidated | 3 | Haiku 4.5 | 73.0 | 51.4 | 2 | 0 | 0 | 5/5 | 43.4 s | — |
+| Hindsight `reflect` (own answer), fully consolidated | 3 | Haiku 5.5 | 73.0 | 51.4 | 2 | 0 | 0 | 5/5 | 43.4 s | — |
 | **Hindsight all types + tool** | 7 | Gemma 3 12B | **64.9** | 37.8 | 1 | 1 | 2 | 4/5 | 1.3 s | 37,338 |
-| Hindsight auto + tool (defaults), fully consolidated | 3 | Haiku 4.5 | 58.1 | 37.8 | 3 | 0 | 4 | 5/5 | 6.5 s | — |
+| Hindsight auto + tool (defaults), fully consolidated | 3 | Haiku 5.5 | 58.1 | 37.8 | 3 | 0 | 4 | 5/5 | 6.5 s | — |
 | **Hindsight all types, auto** | 7 | Gemma 3 12B | **58.1** | 29.7 | 3 | 1 | 2 | 4/5 | 0.7 s | 18,596 |
 | **Hindsight all types + tool** | 7 | Gemma 4 E2B | **50.0** | 16.2 | 4 | 0 | 2 | 5/5 | 1.4 s | 37,317 |
 | **Hindsight `reflect` (own answer)** | 7 | Gemma 4 E2B | **45.9** | 24.3 | 9 | 3 | 3 | 2/5 | 75.3 s | — |
 | **Hindsight all types, auto** | 7 | Gemma 4 E2B | **41.9** | 8.1 | 5 | 0 | 4 | 5/5 | 0.7 s | 18,622 |
 | **Hindsight `reflect` (own answer)** | 7 | Gemma 3 12B | **41.9** | 13.5 | 11 | 2 | 0 | 3/5 | 33.6 s | — |
 | **Hindsight auto + tool (defaults)** | 7 | Gemma 4 E2B | **13.5** | 5.4 | 5 | 0 | 24 | 5/5 | 1.0 s | 46,973 |
-| Hindsight auto (defaults) | 3 | Haiku 4.5 | 10.8 | 5.4 | 0 | 0 | 31 | 5/5 | 3.1 s | — |
+| Hindsight auto (defaults) | 3 | Haiku 5.5 | 10.8 | 5.4 | 0 | 0 | 31 | 5/5 | 3.1 s | — |
 | **Hindsight auto (defaults)** | 7 | Gemma 4 E2B | **10.8** | 5.4 | 5 | 0 | 26 | 5/5 | 0.5 s | 23,339 |
 | **Hindsight auto + tool (defaults)** | 7 | Gemma 3 12B | **6.8** | 0.0 | 3 | 1 | 29 | 4/5 | 0.9 s | 43,445 |
 | **Hindsight auto (defaults)** | 7 | Gemma 3 12B | **4.1** | 0.0 | 3 | 1 | 31 | 4/5 | 0.5 s | 21,549 |
@@ -251,8 +253,9 @@ Teardown was done and checked with `describe-*` calls in the account and region:
 | **Total** | **≈ $23.20** |
 
 - **Haiku calls.** The Mac-side proxy made 982 Haiku calls: reader, judge and LongMemEval. All went through the
-  Claude subscription, so the actual spend was $0. API-equivalent: about $1.42 at Haiku 4.5 list prices ($1 per
-  million input tokens, $5 per million output, cache writes and reads at the list multipliers).
+  Claude subscription, so the actual spend was $0. API-equivalent: about $1.42 at Haiku 5.5 list prices ($0.10 per
+  million input tokens, $0.50 per million output, cache writes and reads at the list multipliers), as reported by the
+  Claude CLI.
 - **Hindsight's own LLM calls** (retain, consolidation, `reflect`) all ran on the GPU instance. That is the GPU cost
   above.
 

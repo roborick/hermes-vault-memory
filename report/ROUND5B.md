@@ -1,5 +1,7 @@
 # Round 5b: MemBukkit
 
+> **Model label corrected 2026-12-09.** This report first named the reader and judge `claude-haiku-4-5`. That is the model id the local proxy advertises. The proxy forwards every call to the Claude CLI's `haiku` alias, and the CLI's own cost report for every logged call matches Claude Haiku 5.5 list prices, not Haiku 4.5. The model that answered was Haiku 5.5. Scores are unchanged.
+
 MemBukkit's author asked for this in the round-5 Reddit thread. It was added to the round-5 brief partway through the
 run and then missed, so this is a short add-on.
 
@@ -139,8 +141,10 @@ That is the noise floor this report means by "under about 7 points".
   both MemBukkit ingests, every reader and judge call, the discarded vault run and smoke tests.
 - **Spend.** Actual spend $0, on the Claude subscription via a dedicated local proxy on 127.0.0.1, separate from the
   live one. **Errors.** 0.
-- **API-list equivalent for MemBukkit ingest** on Haiku 4.5: about $3.4 for this corpus with the shipped settings
-  ($1/M in, $5/M out), and about $5.2 with the tuned distiller.
+- **API-list equivalent for MemBukkit ingest** on Haiku 5.5, the model that actually ran: about $0.34 for this corpus
+  with the shipped settings ($0.10/M in, $0.50/M out), and about $0.52 with the tuned distiller. The first version
+  priced it as Haiku 4.5 ($3.4 and $5.2), ten times higher. `--llm compat:claude-haiku-4-5` below is the proxy's
+  model id; the proxy sent every call to Haiku 5.5.
 
 ## Sandbox and cleanup
 

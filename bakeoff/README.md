@@ -27,7 +27,7 @@ mean nothing. CI runs this.
    ```bash
    export BAKEOFF_LLM_BASE_URL='http://127.0.0.1:8898/{tag}/v1'   # {tag} -> <system>, <system>-reader, judge
    export BAKEOFF_LLM_API_KEY=...                                  # or any string for a local proxy
-   export BAKEOFF_MODEL=claude-haiku-4-5
+   export BAKEOFF_MODEL=claude-haiku-4-5   # model id the proxy advertises; it runs the CLI's `haiku` alias (Haiku 5.5 as of Dec 2026)
    pip install openai
    ```
 2. **Corpus.** `python -m bakeoff.build_corpus --state-db ~/.hermes/state.db --days 30 [--notes-dir <md folder>]`.

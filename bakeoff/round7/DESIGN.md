@@ -33,7 +33,7 @@ replay) inside an isolated directory outside `~/.hermes`.
 Each system is asked at its own default depth (`@native`, context uncut, as in round 6) and at the 33k budget
 (`@33k`: padded-depth capture cut to the first 33,000 characters). The no-memory control gets an empty context.
 
-Reader: Claude Haiku 4.5 through a dedicated local proxy (not port 8898). Judge: the same Haiku, prompts in
+Reader: Claude Haiku 5.5 (the CLI `haiku` alias) through a dedicated local proxy (not port 8898). Judge: the same Haiku, prompts in
 `prompts.py`; second judge: GPT (same model and route as round 6) on categories 1-3; agreement reported.
 Bootstrap 95% CIs over scenarios (10,000 resamples), as in round 6.
 

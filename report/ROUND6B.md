@@ -1,5 +1,7 @@
 # Round 6b: plain markdown vault vs the same history as an OKF bundle
 
+> **Model label corrected 2026-12-09.** This report first named the reader and judge `claude-haiku-4-5`. That is the model id the local proxy advertises. The proxy forwards every call to the Claude CLI's `haiku` alias, and the CLI's own cost report for every logged call matches Claude Haiku 5.5 list prices, not Haiku 4.5. The model that answered was Haiku 5.5. Scores are unchanged.
+
 A Reddit reader asked: does **markdown with OKF** ([Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md),
 v0.3, spec pinned at commit `527e81a`, SPEC.md sha256 `a1fcc51b…f3c6`) beat plain markdown? A format is not a retriever,
 so this round holds the retriever, the reader, the judge and the questions fixed and changes only what is on disk.
@@ -9,7 +11,7 @@ Everything else is the same as [round 6](ROUND6.md):
 - **Questions:** 62, the original 42 plus round 6's frozen 20 (N01–N20). 55 are answerable and 7 test abstention.
 - **Retrieval:** vault BM25 (SQLite FTS5, title ×4, top 40 notes, best 6,000-char window each).
 - **Reader budgets:** 8,000 and 33,000 characters.
-- **Reader and judge:** `claude-haiku-4-5`, with the same prompts.
+- **Reader and judge:** Claude Haiku 5.5, with the same prompts.
 - **Statistics:** bootstrap over questions (10,000 reps, seed 6), plus paired bootstrap and exact McNemar against the control at the same budget.
 
 ## Short version

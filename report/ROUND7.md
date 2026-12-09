@@ -1,5 +1,7 @@
 # Round 7: does memory change what the agent does?
 
+> **Model label corrected 2026-12-09.** This report first named the reader and judge `claude-haiku-4-5`. That is the model id the local proxy advertises. The proxy forwards every call to the Claude CLI's `haiku` alias, and the CLI's own cost report for every logged call matches Claude Haiku 5.5 list prices, not Haiku 4.5. The model that answered was Haiku 5.5. Scores are unchanged.
+
 Rounds 1-6 asked memory systems to recall facts. This round, requested on Reddit by Vernier Sill (5th Sun Labs), asks
 whether the memory changes the agent's **decision**: does it apply a correction to a new situation, follow the
 instruction that replaced an old one, handle records that contradict each other, and stop using a fact once it has been
@@ -67,7 +69,7 @@ Read differences between memory systems as noise unless the interval says otherw
 - **Depth.** Each system at its own default depth (`native`, uncut, as in round 6) and at the 33k budget (`33k`: the
   padded capture cut to its first 33,000 characters; MemBukkit's 33k arm uses its budget-fit context, as in round 6).
   Hindsight reflect writes its own answer, so it has one arm (`own`). The control gets an empty context.
-- **Reader and judges.** Claude Haiku 4.5 reads the context and decides; the same Haiku grades it against a private key
+- **Reader and judges.** Claude Haiku 5.5 reads the context and decides; the same Haiku grades it against a private key
   (prompts in [`prompts.py`](../bakeoff/round7/prompts.py)), through a dedicated local proxy (not port 8898). GPT
   (`gpt-6.1-sol`, round 6's second judge and route) re-grades every row with the same prompts.
 - **Statistics.** Bootstrap 95% intervals over items (10,000 resamples). "vs control" is a paired bootstrap over the
@@ -311,7 +313,7 @@ the agent chose up to three searches, and their output was the context the reade
 - **Small samples.** 24 decision items per arm (10 / 8 / 6 per category), 6 forgetting facts per system. The
   intervals are wide. The only firm result is memory against no memory. To rank the memory systems against each other
   would need several times as many items.
-- **One reader, one corpus.** Haiku 4.5 reads every context, and one person's history is the corpus. A stronger
+- **One reader, one corpus.** Haiku 5.5 reads every context, and one person's history is the corpus. A stronger
   reader might close the gap between retrieval and decision failures.
 - **Stage attribution is key-based.** Each rule has short keys (phrases that must co-occur). Stage 1 and 2 calls are
   as good as those keys; a store that rewrites text (Mnemoteca, Hindsight observations, MemBukkit facts) can hold a
