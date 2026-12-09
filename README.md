@@ -3,79 +3,127 @@
 A memory bake-off for the [Hermes agent](https://github.com/NousResearch/hermes-agent), and the plugin that came
 out of it.
 
-**The finding (round 3):** on 42 frozen questions about one user's real month of agent work, a folder of
-Markdown session notes with a local full-text index scored **78%**. The best memory product, Hindsight, scored
-**73%** with its own `reflect` answer, after its background consolidation had finished completely. The folder
-costs $0, runs no server and answers in milliseconds. No memory at all scored 0%.
+**Where things stand (after round 7, December 2026):**
 
-Round 3 ([report/ROUND3.md](report/ROUND3.md)) answers two criticisms of the earlier rounds:
-- **How memory was fed.** Every chat was replayed turn by turn through each system's real Hermes plugin hooks,
-  instead of saving whole sessions at once.
-- **Unfinished processing.** Every system finished its background processing before any question was asked.
-  Hindsight was graded at 100% consolidated, not 6%.
+- **Nothing beat a plain folder of notes, but the best systems tied it.** The folder is one Markdown note per
+  session, searched with a local full-text index (SQLite FTS5/BM25). Across seven rounds and about 20 systems, no
+  system scored significantly above it in the same round. At an equal 33,000-character context budget it scored
+  77%, with MemBukkit and Holographic's fact tool at 73% and four more systems within the error bars (about ±11
+  points). Treat the top group as a tie, not a ranking.
+- **It costs $0, runs no server and answers in milliseconds.** It stores no AI-written summaries, so it never
+  loses an exact ID, and storing uses zero LLM calls. Mnemoteca spent 971 Haiku calls building its store for the
+  same history.
+- **Its weak spot is reworded questions.** On 20 new questions that share no wording with the notes, every system
+  scored 30–58%. The vault scored 47% overall and 30% on the paraphrased half. Hindsight's own `reflect` answer
+  did best there, at 65%. Keyword search needs the words to match.
+- **Its other weak spot is facts that changed.** At about 54× the history, its score on changed-fact questions fell
+  from 93% to 64%, though it held its overall score and stayed at about 22 ms per search.
+- **Memory changes what the agent does, not just what it recalls.** In round 7, with no memory the agent got 42%
+  of 24 decision questions right: applying past corrections, following the instruction that replaced an old one,
+  and handling contradictions. Every memory system scored 73–96%. All of them are clearly above no memory, and
+  they tie with each other at this sample size.
+- **Deleting is leakier than it looks.** No deleted fact came back in an answer, but most systems leave the text on
+  disk until a vacuum. Deleting a vault note does not remove it from Hermes's own session database, so
+  `session_search` can still find it (see [privacy note](#privacy-note)).
+- **On a public benchmark the result holds.** On LongMemEval-S (all 500 questions, Haiku reader) the vault approach
+  scored 79.0%, Hermes's `session_search` 78.2%, ripgrep 73.2% and agentsview 71.2%.
 
-Earlier write-ups: [round 1](REPORT.md) and [round 2](report/ROUND2.md).
+One user, one month of real agent work. Each report lists its caveats.
 
-**Round 4** ([report/ROUND4.md](report/ROUND4.md)) adds the systems readers asked for: agentsview, agentmemory,
-claude-mem, graphify, YantrikDB, OpenViking with local retrieval models, and Hindsight on local models. It also adds
-a scale test at about 54× the corpus. Nothing new beat the vault: agentsview (66%) and graphify stacked on the vault
-(70%) tied with it. At 54× the vault, ripgrep and agentsview held their scores, but ripgrep slowed to 7 s per query.
-Hindsight on local models could not run in time on a 24 GB Mac.
+### Best result per system
 
-**Round 5** ([report/ROUND5.md](report/ROUND5.md)) adds Holographic (Hermes's former built-in provider), Uteke and
-Brutha Solo. Nothing beat the vault (78%).
-- **Brutha** came closest: 72% on imported markdown, but only after its tool reply was trimmed to the hits.
-- **Holographic** stored almost nothing from a replay on defaults (0%). With every turn written through its own tool,
-  it reached 65%.
-- **Uteke** scored 60% storing each turn, then fell to 24% once 10× filler was added.
+The highest score each system reached on the 42 original questions, with the same Haiku reader and judge as the
+vault. Most rows come from round 6's equal-context test, where every system's search results were cut or padded
+to 33,000 characters. That is the fairest comparison, because it removes "the vault wins because it reads more".
 
-**Round 5b** ([report/ROUND5B.md](report/ROUND5B.md)) adds MemBukkit, which round 5 missed. Its own `memory_ask`
-answer scored 68%, and 6 of 7 on changed facts, against the vault's 73% re-run in the same sandbox. Its
-`memory_search` fed to the shared reader scored 62% on defaults and 73% with the BM25 lane and a longer distiller
-window. Ingest is one Haiku call per session: 321 for this corpus.
+| System | Best score | Arm | Round |
+|---|---|---|---|
+| Markdown vault + SQLite FTS5/BM25 | 77% | 33k context | [6](report/ROUND6.md) |
+| Hindsight (`reflect`, Haiku, fully consolidated) | 73% | own answer | [3](report/ROUND3.md) |
+| MemBukkit | 73% | `memory_search`, largest top_k that fits | [6](report/ROUND6.md) |
+| Holographic | 73% | `fact_store` tool | [6](report/ROUND6.md) |
+| agentsview | 70% | 33k context | [6](report/ROUND6.md) |
+| Hermes built-in `session_search` | 69% | 33k context | [6](report/ROUND6.md) |
+| Uteke | 69% | `uteke_recall` tool | [6](report/ROUND6.md) |
+| Brutha Solo | 68% | `memory_search`, hits only | [6c](report/ROUND6C.md) |
+| Hindsight (local Gemma 3 12B, partly consolidated) | 65% | recall tool, raw facts | [6d](report/ROUND6D.md) |
+| Plain .md + ripgrep | 64% | 33k context | [6](report/ROUND6.md) |
+| Memanto | 58% | own answer | [3](report/ROUND3.md) |
+| agentmemory | 53% | its tools | [4](report/ROUND4.md) |
+| Mnemoteca | 53% | agent chooses what to save | [3](report/ROUND3.md) |
+| OpenViking | 53% | `viking_search` | [3](report/ROUND3.md) |
+| Mnemosyne | 51% | configured, + tool | [3](report/ROUND3.md) |
+| Honcho | 47% | `honcho_search` | [3](report/ROUND3.md) |
+| YantrikDB | 43% | recall tool, newer engine | [4](report/ROUND4.md) |
+| Mem0 | 39% | `mem0_search` | [3](report/ROUND3.md) |
+| claude-mem | 24–28% | – | [4](report/ROUND4.md) |
+| ByteRover | 19% | `brv_query` | [3](report/ROUND3.md) |
+| Limbic | 18% | + tool | [3](report/ROUND3.md) |
+| No memory | 0% | – | [3](report/ROUND3.md) |
 
-**Round 6** ([report/ROUND6.md](report/ROUND6.md)) tests the critics' points. Every system was given the same
-context budget. At 8,000 characters the vault drops from 77% to 68% and is still first; at 33,000 MemBukkit and
-Holographic's tool tie it at 73%. The vault's lead over the best few systems is within the measured error bars (about
-±11 points, not ±7). On 20 new paraphrased and "what is true now" questions, every system scored 30–58%; Hindsight's
-`reflect` does best on paraphrases. A second judge (GPT) agrees with Haiku on 77% of labels (κ 0.71) and keeps the
-rankings. On the public LongMemEval-S benchmark (500 questions, Haiku reader), the vault approach scored 79.0% QA,
-`session_search` 78.2%. Brutha was left out by mistake and added in round 6c
-([report/ROUND6C.md](report/ROUND6C.md)): 62% at 8,000 characters and 68% at 33,000, inside the vault's error bars.
+Rows from round 3 to 5 used each system's own context size, not the 33k cut. Every system refused all 5 trick
+questions except Brutha at 8,000 characters (4 of 5). Many systems score far lower on their defaults: Hindsight
+and Honcho auto-recall injected nothing on a new chat's first turn, Holographic stored almost nothing from a
+replay, and Mnemosyne only recalls within the current session. The round reports give the default scores.
 
-**Round 6b** ([report/ROUND6B.md](report/ROUND6B.md)) asks whether the same history as an [OKF](https://github.com/open-knowledge-format/open-knowledge-format)
-(Open Knowledge Format v0.3) bundle beats plain markdown, holding retrieval fixed. Wrapping the notes in OKF frontmatter
-with `index.md`/`log.md` changed nothing (65.5% vs 64.5% at 33k, inside the noise). A Haiku-distilled OKF concept wiki
-scored 60% (61% with the raw sessions added), `log.md` did not help changed facts, and navigating from the root
-`index.md` instead of searching scored 19–32%. okf-agent-memory's own BM25 scored 54–56% on the same bundles.
+**Hindsight on local models is being re-run.** The first run ([round 6d](report/ROUND6D.md)) asked its questions
+while 2,786 and 7,030 facts were still waiting to be consolidated, so its 42–46% `reflect` scores are not final. A
+full rerun to 100% consolidation is in progress on the same rented GPU setup, and round 6d will be updated with
+both results.
 
-**Round 6d** ([report/ROUND6D.md](report/ROUND6D.md)) runs Hindsight on local models (Gemma 3 12B and Gemma 4 E2B,
-llama.cpp) on one rented cloud GPU, in the repo owner's own AWS account. Round 4 couldn't run this on a Mac.
+### Why the live setup pairs Honcho with the vault
 
-- **Consolidation didn't finish within budget.** Hindsight 1.3.1 consolidates one operation at a time per bank, and
-  2,786 and 7,030 facts were still waiting when the questions were asked.
-- **`reflect` scored lower.** It scored 46% and 42%, against 73% on Haiku in round 3, with more made-up answers.
-- **The plugin's observation-only default found almost nothing.** It scored 4–14%.
-- **Recalling raw facts closed most of the gap.** With `recall_types` set to `observation,world,experience`, Gemma 3
-  12B plus the recall tool scored 65%, inside the vault's error bars. The vault control re-ran at 73%.
-- **Cost.** The GPU cost about $23 (estimated). The Haiku reader and judge still ran on the subscription.
+The repo owner runs Honcho as the Hermes memory provider plus this plugin, and is assessing that pairing on live
+use. They do different jobs. Honcho injects a short profile of the user and recent context on every turn without
+being asked. The vault finds exact past details (PR numbers, commands, decisions) when the agent searches. Honcho
+scored 47% here because the test asks for exact details, which is the vault's job. The pairing itself has not been
+tested as a unit yet.
 
-**Round 7** ([report/ROUND7.md](report/ROUND7.md)) asks whether memory changes what the agent *does*: applying real
-corrections to new situations, following the instruction that replaced an old one, handling contradictory records, and
-forgetting on request. The questions were frozen and hashed before any run.
+### The rounds
 
-- **Memory changes decisions.** With no memory the reader scored 42% on 24 decision items. Every memory system scored
-  73–96%, and every paired interval excludes zero. The memory systems tie with each other at this sample size.
-- **Misses came from retrieval or decision, almost never storage.** Stale actions were at most 2 of 8 per arm.
-- **Every memory system has a delete API, and no deleted fact leaked into an answer.** But only Holographic and
-  MemBukkit left no bytes on disk. Uteke's forget is soft. A vault-note delete leaves the fact in the Hermes session
-  DB.
-- **Mnemoteca in agent mode** scored 88%, at a saving cost of 971 Haiku calls and 4.5M tokens, against the vault's zero.
+- **Round 1** ([REPORT.md](REPORT.md)) and **round 2** ([report/ROUND2.md](report/ROUND2.md)): first comparison,
+  then the systems readers suggested.
+- **Round 3** ([report/ROUND3.md](report/ROUND3.md)) answers two criticisms: every chat was replayed turn by turn
+  through each system's real Hermes plugin hooks, and every system finished its background processing before any
+  question was asked (Hindsight at 100% consolidated, not 6%). Vault 78%, Hindsight `reflect` 73%.
+- **Round 4** ([report/ROUND4.md](report/ROUND4.md)) adds agentsview, agentmemory, claude-mem, graphify,
+  YantrikDB and tuned OpenViking, plus a scale test. With the history grown to about 54×, the vault, ripgrep and
+  agentsview held their overall scores. The vault stayed at 22 ms per search, but ripgrep slowed from 0.19 s to
+  7.2 s, and the vault's changed-fact score fell from 93% to 64%. graphify stacked on the vault tied it (70%);
+  graphify alone scored 12%.
+- **Round 5** ([report/ROUND5.md](report/ROUND5.md)) adds Holographic (Hermes's former built-in provider), Uteke
+  and Brutha Solo. Nothing beat the vault (78%). Brutha came closest at 72%, on imported markdown with its tool
+  reply trimmed to the hits. Holographic stored almost nothing on defaults (0%) and reached 65% when every turn
+  went through its own tool. Uteke scored 60%, then 24% once 10× filler was added.
+- **Round 5b** ([report/ROUND5B.md](report/ROUND5B.md)) adds MemBukkit, which round 5 missed. Tuned, it tied the
+  vault at 73% in the same sandbox. Its own `memory_ask` answer scored 68%, and 6 of 7 on changed facts.
+- **Round 6** ([report/ROUND6.md](report/ROUND6.md)) tests the critics' points: equal context budgets, 20 new
+  frozen questions, a second judge (GPT agreed with Haiku on 77% of labels, κ 0.71, and kept the rankings), real
+  error bars and LongMemEval-S. Dated "current decision" notes did not fix changed facts, because search rarely
+  picked them.
+- **Round 6b** ([report/ROUND6B.md](report/ROUND6B.md)) asks whether the same history as an
+  [OKF](https://github.com/open-knowledge-format/open-knowledge-format) bundle beats plain markdown. Wrapping the
+  notes in OKF changed nothing (65.5% vs 64.5%). A Haiku-written concept wiki scored 60% and lost exact details.
+  Navigating from `index.md` instead of searching scored 19–32%.
+- **Round 6c** ([report/ROUND6C.md](report/ROUND6C.md)) adds Brutha to round 6, which had left it out by mistake:
+  62% at 8,000 characters and 68% at 33,000, inside the vault's error bars.
+- **Round 6d** ([report/ROUND6D.md](report/ROUND6D.md)) runs Hindsight on local models (Gemma 3 12B and Gemma 4
+  E2B on llama.cpp) on one rented GPU in the repo owner's own AWS account. Consolidation had not finished when
+  the questions were asked. `reflect` scored 46% and 42% with more made-up answers, against 73% on Haiku. With
+  raw facts recalled through the tool, Gemma 3 12B reached 65%. The GPU cost about $23. A full rerun is in
+  progress (see above).
+- **Round 7** ([report/ROUND7.md](report/ROUND7.md)) tests applying memory: corrections carried to new
+  situations, superseded instructions, contradictions and deliberate forgetting. The scenarios were hashed before
+  any run. No memory 42%, every system 73–96%. Misses came from retrieval, or from the answer stating the right
+  rule and then acting against it, almost never from storage. Mnemoteca in its intended agent mode scored 88%.
+- **Long-term shadow test** ([report/long-term-shadow/](report/long-term-shadow/)) has been running since
+  2026-12-08. Five systems ingest each night's real sessions and are asked frozen weekly questions at 0, 1, 4
+  and 12 weeks. It publishes numbers only, and one week of 10 questions swings about ±25 points, so read the trend.
 
 **What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
 Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar
 column below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
-Anthropic API instead.
+Anthropic API instead. The table is round 3's, the last round that measured cost and latency for every system.
 
 | System (round 3, best arm) | Score | Made-up answers | Recall p50 | API-equivalent $/mo (no subscription) | Round 1 | Runs |
 |---|---|---|---|---|---|---|
@@ -112,7 +160,9 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
   *without* a subscription, at this user's volume: about 4M tokens a month of chat (the low end of each range) plus
   28M of Kanban work (the high end).
 - **Prices used:** $0.10/M input, $0.20/M cache write, $0.01/M cache read and $0.50/M output, as billed in the
-  Claude CLI's own cost report.
+  Claude CLI's own cost report. Those costs match Claude Haiku 5.5's list prices exactly, so the
+  CLI's `haiku` alias was running Haiku 5.5. Reports that name `claude-haiku-4-5` are quoting the model id the
+  proxy advertises, not the model that answered. Haiku 4.5 lists at $1/M input and $5/M output, about 10× more.
 - **$0 either way:** the vault, plain files, Memanto (except its own-answer feature), Limbic and no memory use no
   LLM to save.
 - **Check your terms first.** If you route background work like this through your own subscription, check its
@@ -123,7 +173,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6d](report/ROUND6D.md) and [round 7](report/ROUND7.md) write-ups, grades and scorecards |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md) and [round 7](report/ROUND7.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |
@@ -148,6 +198,13 @@ or without a subscription. It reads Hermes's `state.db` read-only.
 **It is not a memory provider,** so it works alongside whichever provider you use: Honcho, Mem0, Hindsight,
 the built-in memory, or none. The provider gives the agent ambient context every turn. The vault gives it exact
 recall when it asks. The report explains why that pairing works.
+
+### Privacy note
+
+Exporting sessions copies full transcripts into the vault folder. Deleting a note removes it from `vault_search`
+but not from Hermes's own `state.db`, which `session_search` reads. To forget something, delete it in both places.
+The scrubber removes things that look like credentials, but it can't catch everything, so don't sync `Sessions/`
+anywhere you wouldn't keep the raw chats.
 
 ### Install
 
