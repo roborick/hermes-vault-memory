@@ -29,8 +29,8 @@ ignore = ["E501", "B008"]
 "bakeoff/adapters/*" = ["E401", "E402", "E701", "E702", "E731", "E741", "B", "UP", "I", "W"]
 # round-6 scripts are published as run (see bakeoff/round6/README.md); style rules only
 "bakeoff/round6/*" = ["E401", "E402", "E701", "E702", "E731", "E741", "B", "UP", "I", "W"]
-# round-7 scripts (Hindsight on local models, AWS GPU) are published as run (see bakeoff/round7/README.md); style rules only
-"bakeoff/round7/*" = ["E401", "E402", "E701", "E702", "E731", "E741", "B", "UP", "I", "W"]
+# round-6d scripts (Hindsight on local models, AWS GPU) are published as run (see bakeoff/round6d/README.md); style rules only
+"bakeoff/round6d/*" = ["E401", "E402", "E701", "E702", "E731", "E741", "B", "UP", "I", "W"]
 # round-6b scripts (OKF arms) are published as run (see bakeoff/round6b/README.md); style rules only
 "bakeoff/round6b/*" = ["E401", "E402", "E701", "E702", "E731", "E741", "B", "UP", "I", "W"]
 

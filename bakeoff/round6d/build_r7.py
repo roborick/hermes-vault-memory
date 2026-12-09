@@ -1,4 +1,4 @@
-"""Round 7: build report/round7_scorecard.json + round7_grades_by_question.json from the saved result files.
+"""Round 6d: build report/round6d_scorecard.json + round6d_grades_by_question.json from the saved result files.
 
 usage: python3 -I build_r7.py <R7 dir> <repo dir>
 Everything printed and written here is read from files; nothing is typed in by hand.
@@ -46,7 +46,7 @@ def metrics(text):
 
 judged = [r for r in jl(RES / "judged.jsonl") if r["system"] in SYSTEMS]
 sc = json.load(open(RES / "scorecard.json"))["systems"]
-card = {"note": ("Round 7: Hindsight 1.3.1 with local open-weight models (llama.cpp b13069 on one AWS g6e.xlarge, "
+card = {"note": ("Round 6d: Hindsight 1.3.1 with local open-weight models (llama.cpp b13069 on one AWS g6e.xlarge, "
                  "NVIDIA L40S 48 GB, in the repo owner's own AWS account). Same corpus and 42 frozen questions as rounds "
                  "3-6 (37 answerable, 5 trick). Ingest, consolidation and Hindsight's own reflect ran on the local "
                  "models; the shared reader and judge stayed Claude Haiku 4.5 on the Mac via the subscription. "
@@ -129,15 +129,15 @@ for arm in ("hindsight", "hindsight-reflect"):
         if r["question_id"] in card["lme"]["per_question_10"]:
             card["lme"]["per_question_10"][r["question_id"]][arm] = lab(r)
 
-grades = {"labels": "correct | partial | wrong | stale | missed | correct_abstain | hallucinated (made-up). Round 7.",
+grades = {"labels": "correct | partial | wrong | stale | missed | correct_abstain | hallucinated (made-up). Round 6d.",
           "systems": {}}
 for s, name in SYSTEMS.items():
     g = {r["qid"]: r["label"] for r in judged if r["system"] == s}
     grades["systems"][s] = {"name": name, "grades": dict(sorted(g.items()))}
     assert len(g) == 42, (s, len(g))
 
-(REPO / "report/round7_scorecard.json").write_text(json.dumps(card, indent=1) + "\n")
-(REPO / "report/round7_grades_by_question.json").write_text(json.dumps(grades, indent=1) + "\n")
+(REPO / "report/round6d_scorecard.json").write_text(json.dumps(card, indent=1) + "\n")
+(REPO / "report/round6d_grades_by_question.json").write_text(json.dumps(grades, indent=1) + "\n")
 print(json.dumps({s: (v["accuracy_pct"], v["abstain_ok"], v["hallucinated"], v["reader_context_chars_median"],
                       v["recall_or_reflect_secs_p50"]) for s, v in card["systems"].items()}, indent=0))
 print(json.dumps(card["banks_at_ask"], indent=0))

@@ -1,4 +1,6 @@
-# Round 7: Hindsight on local models, on a cloud GPU
+# Round 6d: Hindsight on local models, on a cloud GPU
+
+> Published on 2026-12-09 as ROUND7.md and renamed to round 6d the same day. The GPU run was planned as part of round 6, and "Round 7" is the separate test of applying memory (corrections, superseded instructions, contradictions, forgetting) promised in the Reddit thread.
 
 Round 4 couldn't run Hindsight on local models. On a 24 GB Mac, the documented models needed an estimated 3 to 11
 days to process the corpus. This round rents one GPU and tries again:
@@ -55,8 +57,8 @@ reproduces.
 ## Results: the 42 frozen questions
 
 Percent of the 37 answerable questions. Round-3 rows are copied from [round3_scorecard.json](round3_scorecard.json);
-round-7 rows come from [round7_scorecard.json](round7_scorecard.json), with per-question labels in
-[round7_grades_by_question.json](round7_grades_by_question.json).
+round-6d rows come from [round6d_scorecard.json](round6d_scorecard.json), with per-question labels in
+[round6d_grades_by_question.json](round6d_grades_by_question.json).
 
 - **"auto"** is what the plugin injects on its own before the model answers (auto-recall).
 - **"+tool"** adds the plugin's `hindsight_recall` tool, called once with the question.
@@ -166,7 +168,7 @@ GPT judge). Hindsight on a local model is far too slow for that.
 - **Per-question cost.** Each question has its own haystack of about 48 sessions. One haystack took about 50 minutes
   to retain on Gemma 3 12B, with consolidation still running.
 - **What was run instead.** A **fixed 10-question subset**, one question from each of the 10 type strata (6 types,
-  4 of them with an abstention variant). It was built by a seeded script ([lme.py](../bakeoff/round7/lme.py)
+  4 of them with an abstention variant). It was built by a seeded script ([lme.py](../bakeoff/round6d/lme.py)
   `subset`; the subset file's sha256 is `368f4691…`). The model was Gemma 4 E2B only.
 - **What was held fixed.** The official `longmemeval_s_cleaned.json` data, the official reader prompt and the
   official `get_anscheck_prompt` judge prompts.
@@ -196,7 +198,7 @@ GPT judge). Hindsight on a local model is far too slow for that.
     Mac's IP changed, a small keeper script moved that single rule.
   - **Tagging.** Every resource was tagged `Project=memory-bakeoff`.
 - **Dead-man switch.** `shutdown -h +1440` on the instance, plus instance-initiated shutdown set to *terminate*.
-- **Software** (checksums in [setup.sh](../bakeoff/round7/setup.sh)):
+- **Software** (checksums in [setup.sh](../bakeoff/round6d/setup.sh)):
   - llama.cpp b13069 (CUDA 12.8 build).
   - `gemma-3-12b-it-Q4_K_M.gguf` from ggml-org and `google_gemma-4-E2B-it-Q4_K_M.gguf` from bartowski, both
     pinned by commit and sha256.
@@ -210,7 +212,7 @@ GPT judge). Hindsight on a local model is far too slow for that.
     and judge used a dedicated local proxy to subscription Haiku.
   - **What went back to the Mac.** Hindsight's retrieved context and `reflect` answers. No Claude credentials ever
     went to the instance.
-- **Scripts.** Everything that produced these numbers is in [bakeoff/round7/](../bakeoff/round7/), published as run.
+- **Scripts.** Everything that produced these numbers is in [bakeoff/round6d/](../bakeoff/round6d/), published as run.
 
 **Disclosures:**
 

@@ -44,7 +44,7 @@ chit-chat, tool noise and anything that is only true for a minute. Never include
 
 Reply with JSON only:
 {{"summary": "<one sentence: what this session was about and its outcome>",
- "facts": [{{"entity": "<short canonical name of the thing the fact is about, e.g. 'Acme CMS', 'acme-cms PR #1310', 'Dana', 'PagerDuty outage routing'>",
+ "facts": [{{"entity": "<short canonical name of the thing the fact is about, e.g. 'Acme CMS', 'acme-cms PR #123', 'Dana', 'outage alert routing'>",
             "type": "project|decision|person|pr|rule|system",
             "fact": "<one self-contained sentence, exact identifiers verbatim, the value as of this session>",
             "change": "<if this replaces or updates an earlier value, what it replaced; otherwise empty>"}}]}}

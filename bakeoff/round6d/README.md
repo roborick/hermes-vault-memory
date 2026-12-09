@@ -1,6 +1,6 @@
-# Round 7 scripts
+# Round 6d scripts
 
-These scripts produced [report/ROUND7.md](../../report/ROUND7.md). They expect the round-3 to round-6 harness in
+These scripts produced [report/ROUND6D.md](../../report/ROUND6D.md). They expect the round-3 to round-6 harness in
 `bakeoff/`, a private corpus and an AWS account, so read them rather than run them as they are.
 
 **Environment variables:**
@@ -23,4 +23,4 @@ Local paths and account identifiers were replaced with these variables for publi
 | `retry_native.sh` | Mac | Re-runs `hindsight_reflect` once for questions whose first answer was a context-overflow error |
 | `snap.sh`, `lme_snap.py` | Mac | Periodic bank stats: documents, nodes, observations and pending consolidation |
 | `lme.py` | Mac | LongMemEval-S: stratified fixed subset, per-question banks, ask (recall → Haiku reader with the official prompt, and `reflect`), and the official `get_anscheck_prompt` judge prompts with a Haiku judge |
-| `build_r7.py` | Mac | Builds `round7_scorecard.json` and `round7_grades_by_question.json` from the saved result files |
+| `build_r7.py` | Mac | Builds `round6d_scorecard.json` and `round6d_grades_by_question.json` from the saved result files |

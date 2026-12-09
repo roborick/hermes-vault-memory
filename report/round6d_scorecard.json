@@ -1,5 +1,5 @@
 {
- "note": "Round 7: Hindsight 1.3.1 with local open-weight models (llama.cpp b13069 on one AWS g6e.xlarge, NVIDIA L40S 48 GB, in the repo owner's own AWS account). Same corpus and 42 frozen questions as rounds 3-6 (37 answerable, 5 trick). Ingest, consolidation and Hindsight's own reflect ran on the local models; the shared reader and judge stayed Claude Haiku 4.5 on the Mac via the subscription. Score = (correct + 0.5 partial) / 37. Treat differences under ~7 points as noise.",
+ "note": "Round 6d: Hindsight 1.3.1 with local open-weight models (llama.cpp b13069 on one AWS g6e.xlarge, NVIDIA L40S 48 GB, in the repo owner's own AWS account). Same corpus and 42 frozen questions as rounds 3-6 (37 answerable, 5 trick). Ingest, consolidation and Hindsight's own reflect ran on the local models; the shared reader and judge stayed Claude Haiku 4.5 on the Mac via the subscription. Score = (correct + 0.5 partial) / 37. Treat differences under ~7 points as noise.",
  "round3_haiku_hindsight": {
   "hindsight-native": {
    "name": "Hindsight reflect (own answer)",

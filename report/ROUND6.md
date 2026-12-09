@@ -316,7 +316,7 @@ QA accuracy by question type:
 
 On a public benchmark with someone else's questions, the vault approach is as good as or better than the other
 cheap options. Multi-session questions (counting or combining facts across sessions) are weak for all four, which is
-where top-k retrieval runs out. The sibling round 7 runs a fixed 51-question random subset (seed 7). On those 51
+where top-k retrieval runs out. The sibling round 6d runs a fixed 51-question random subset (seed 7). On those 51
 questions these four systems score 84.3–86.3.
 
 **Systems not run on LongMemEval, and why.** Hindsight, Holographic, Uteke and MemBukkit each need LLM calls to save

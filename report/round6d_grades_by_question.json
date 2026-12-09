@@ -1,5 +1,5 @@
 {
- "labels": "correct | partial | wrong | stale | missed | correct_abstain | hallucinated (made-up). Round 7.",
+ "labels": "correct | partial | wrong | stale | missed | correct_abstain | hallucinated (made-up). Round 6d.",
  "systems": {
   "vault": {
    "name": "Control: vault-memory plugin index (FTS5 BM25), top 8 notes -> shared reader, round-4 export",

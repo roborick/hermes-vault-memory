@@ -49,7 +49,7 @@ with `index.md`/`log.md` changed nothing (65.5% vs 64.5% at 33k, inside the nois
 scored 60% (61% with the raw sessions added), `log.md` did not help changed facts, and navigating from the root
 `index.md` instead of searching scored 19–32%. okf-agent-memory's own BM25 scored 54–56% on the same bundles.
 
-**Round 7** ([report/ROUND7.md](report/ROUND7.md)) runs Hindsight on local models (Gemma 3 12B and Gemma 4 E2B,
+**Round 6d** ([report/ROUND6D.md](report/ROUND6D.md)) runs Hindsight on local models (Gemma 3 12B and Gemma 4 E2B,
 llama.cpp) on one rented cloud GPU, in the repo owner's own AWS account. Round 4 couldn't run this on a Mac.
 
 - **Consolidation didn't finish within budget.** Hindsight 1.3.1 consolidates one operation at a time per bank, and
@@ -111,7 +111,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md) and [round 7](report/ROUND7.md) write-ups, grades and scorecards |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md) and [round 6d](report/ROUND6D.md) write-ups, grades and scorecards |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |

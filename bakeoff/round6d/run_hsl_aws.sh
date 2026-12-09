@@ -1,6 +1,6 @@
 #!/bin/zsh
 # run_hsl_aws.sh <g3|g4> ingest|drain|status|ask
-# Round 7: Hindsight with local open-weight models on the repo owner's own AWS account (us-east-1).
+# Round 6d: Hindsight with local open-weight models on the repo owner's own AWS account (us-east-1).
 # hindsight-api 1.3.1 + llama.cpp b13069 (CUDA) + the round-4 GGUFs run on the instance; this Mac runs the same
 # Hermes plugin (round-3 pin) in local_external mode against an SSH tunnel (19301 -> g3, 19302 -> g4).
 # Replay, gate, drain and ask are the round-3/4 commands unchanged. Reader/judge: Haiku via the r7 proxy on this Mac.

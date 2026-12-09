@@ -1,4 +1,4 @@
-"""Round 7 LongMemEval-S driver (official data, official reader/judge prompts; judge model = Haiku, see report).
+"""Round 6d LongMemEval-S driver (official data, official reader/judge prompts; judge model = Haiku, see report).
 
   subset  N            -> lme/subset.json  (stratified by question_type incl. _abs, seed 7, fixed before any run)
   ingest  QID...|all   -> Hindsight-local bank lme-<qid> on the AWS instance (tunnel 127.0.0.1:19303)
