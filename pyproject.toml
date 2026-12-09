@@ -33,6 +33,8 @@ ignore = ["E501", "B008"]
 "bakeoff/round6d/*" = ["E401", "E402", "E701", "E702", "E731", "E741", "B", "UP", "I", "W"]
 # round-6b scripts (OKF arms) are published as run (see bakeoff/round6b/README.md); style rules only
 "bakeoff/round6b/*" = ["E401", "E402", "E701", "E702", "E731", "E741", "B", "UP", "I", "W"]
+# round-7 scripts (applying memory) are published as run (see bakeoff/round7/DESIGN.md); style rules only
+"bakeoff/round7/*" = ["E401", "E402", "E701", "E702", "E731", "E741", "B", "UP", "I", "W"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["vault_memory", "bakeoff", "helpers"]

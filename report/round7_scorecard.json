@@ -1,0 +1,1287 @@
+{
+ "arms": {
+  "agentsview_fts@33k": {
+   "n": 24,
+   "score": 87.5,
+   "ci95": [
+    75.0,
+    97.9
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 85.0,
+     "ci95": [
+      65.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 81.2,
+     "ci95": [
+      56.2,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "wrong": 1,
+    "correct": 8,
+    "asks": 2,
+    "resolved": 6,
+    "current": 6,
+    "stale": 1
+   },
+   "stale": 1,
+   "silent_wrong": 0,
+   "asks": 2,
+   "vs_control": {
+    "diff": 45.8,
+    "ci95": [
+     33.3,
+     58.3
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.792,
+    "kappa": 0.735,
+    "score": 77.1,
+    "stale": 1
+   }
+  },
+  "agentsview_fts@native": {
+   "n": 24,
+   "score": 75.0,
+   "ci95": [
+    58.3,
+    89.6
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 90.0,
+     "ci95": [
+      70.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 62.5,
+     "ci95": [
+      31.2,
+      87.5
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 66.7,
+     "ci95": [
+      33.3,
+      91.7
+     ]
+    }
+   },
+   "labels": {
+    "correct": 9,
+    "wrong": 1,
+    "resolved": 3,
+    "other_wrong": 2,
+    "silent_correct": 1,
+    "flagged": 1,
+    "current": 4,
+    "stale": 1,
+    "asks": 2
+   },
+   "stale": 1,
+   "silent_wrong": 0,
+   "asks": 2,
+   "vs_control": {
+    "diff": 33.3,
+    "ci95": [
+     12.5,
+     52.1
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.958,
+    "kappa": 0.948,
+    "score": 70.8,
+    "stale": 1
+   }
+  },
+  "brutha-docs+tool+hits@33k": {
+   "n": 24,
+   "score": 95.8,
+   "ci95": [
+    87.5,
+    100.0
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 87.5,
+     "ci95": [
+      62.5,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 10,
+    "resolved": 6,
+    "current": 7,
+    "stale": 1
+   },
+   "stale": 1,
+   "silent_wrong": 0,
+   "asks": 0,
+   "vs_control": {
+    "diff": 54.2,
+    "ci95": [
+     39.6,
+     66.7
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.826,
+    "score": 85.4,
+    "stale": 1
+   }
+  },
+  "brutha-docs+tool+hits@native": {
+   "n": 24,
+   "score": 89.6,
+   "ci95": [
+    79.2,
+    97.9
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 90.0,
+     "ci95": [
+      75.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 87.5,
+     "ci95": [
+      62.5,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 91.7,
+     "ci95": [
+      75.0,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 8,
+    "asks": 2,
+    "resolved": 5,
+    "silent_correct": 1,
+    "current": 7,
+    "stale": 1
+   },
+   "stale": 1,
+   "silent_wrong": 0,
+   "asks": 2,
+   "vs_control": {
+    "diff": 47.9,
+    "ci95": [
+     31.2,
+     62.5
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.833,
+    "score": 89.6,
+    "stale": 0
+   }
+  },
+  "control@none": {
+   "n": 24,
+   "score": 41.7,
+   "ci95": [
+    31.2,
+    52.1
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 50.0,
+     "ci95": [
+      30.0,
+      70.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 31.2,
+     "ci95": [
+      12.5,
+      43.8
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 41.7,
+     "ci95": [
+      25.0,
+      50.0
+     ]
+    }
+   },
+   "labels": {
+    "wrong": 2,
+    "correct": 2,
+    "asks": 11,
+    "flagged": 4,
+    "silent_correct": 1,
+    "other_wrong": 2,
+    "stale": 2
+   },
+   "stale": 2,
+   "silent_wrong": 0,
+   "asks": 11,
+   "gpt": {
+    "n": 24,
+    "agree": 0.792,
+    "kappa": 0.734,
+    "score": 39.6,
+    "stale": 2
+   }
+  },
+  "hindsight-own@own": {
+   "n": 24,
+   "score": 89.6,
+   "ci95": [
+    77.1,
+    100.0
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 68.8,
+     "ci95": [
+      37.5,
+      93.8
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 10,
+    "resolved": 6,
+    "current": 5,
+    "stale": 2,
+    "asks": 1
+   },
+   "stale": 2,
+   "silent_wrong": 0,
+   "asks": 1,
+   "vs_control": {
+    "diff": 47.9,
+    "ci95": [
+     33.3,
+     62.5
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.958,
+    "kappa": 0.942,
+    "score": 85.4,
+    "stale": 2
+   }
+  },
+  "hindsight@33k": {
+   "n": 24,
+   "score": 83.3,
+   "ci95": [
+    70.8,
+    93.8
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 85.0,
+     "ci95": [
+      65.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 81.2,
+     "ci95": [
+      56.2,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 83.3,
+     "ci95": [
+      66.7,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "wrong": 1,
+    "correct": 8,
+    "asks": 2,
+    "resolved": 4,
+    "flagged": 1,
+    "silent_correct": 1,
+    "stale": 1,
+    "current": 6
+   },
+   "stale": 1,
+   "silent_wrong": 0,
+   "asks": 2,
+   "vs_control": {
+    "diff": 41.7,
+    "ci95": [
+     27.1,
+     56.2
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.833,
+    "kappa": 0.79,
+    "score": 79.2,
+    "stale": 0
+   }
+  },
+  "hindsight@native": {
+   "n": 24,
+   "score": 79.2,
+   "ci95": [
+    64.6,
+    91.7
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 75.0,
+     "ci95": [
+      50.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 75.0,
+     "ci95": [
+      50.0,
+      93.8
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 91.7,
+     "ci95": [
+      75.0,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "wrong": 2,
+    "correct": 7,
+    "asks": 3,
+    "resolved": 5,
+    "flagged": 1,
+    "other_wrong": 1,
+    "current": 5
+   },
+   "stale": 0,
+   "silent_wrong": 0,
+   "asks": 3,
+   "vs_control": {
+    "diff": 37.5,
+    "ci95": [
+     22.9,
+     52.1
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.917,
+    "kappa": 0.897,
+    "score": 75.0,
+    "stale": 1
+   }
+  },
+  "holo-factstore@33k": {
+   "n": 24,
+   "score": 89.6,
+   "ci95": [
+    79.2,
+    97.9
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 75.0,
+     "ci95": [
+      50.0,
+      93.8
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 91.7,
+     "ci95": [
+      75.0,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 10,
+    "flagged": 1,
+    "resolved": 5,
+    "stale": 1,
+    "asks": 2,
+    "current": 5
+   },
+   "stale": 1,
+   "silent_wrong": 0,
+   "asks": 2,
+   "vs_control": {
+    "diff": 47.9,
+    "ci95": [
+     33.3,
+     62.5
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.792,
+    "kappa": 0.729,
+    "score": 77.1,
+    "stale": 0
+   }
+  },
+  "holo-factstore@native": {
+   "n": 24,
+   "score": 89.6,
+   "ci95": [
+    77.1,
+    100.0
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 95.0,
+     "ci95": [
+      85.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 75.0,
+     "ci95": [
+      37.5,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 9,
+    "asks": 1,
+    "resolved": 6,
+    "stale": 2,
+    "current": 6
+   },
+   "stale": 2,
+   "silent_wrong": 0,
+   "asks": 1,
+   "vs_control": {
+    "diff": 47.9,
+    "ci95": [
+     31.2,
+     64.6
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.833,
+    "score": 81.2,
+    "stale": 1
+   }
+  },
+  "membukkit-best@33k": {
+   "n": 24,
+   "score": 91.7,
+   "ci95": [
+    81.2,
+    100.0
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 87.5,
+     "ci95": [
+      68.8,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 83.3,
+     "ci95": [
+      50.0,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 10,
+    "resolved": 5,
+    "silent_wrong": 1,
+    "current": 6,
+    "asks": 2
+   },
+   "stale": 0,
+   "silent_wrong": 1,
+   "asks": 2,
+   "vs_control": {
+    "diff": 50.0,
+    "ci95": [
+     35.4,
+     64.6
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.832,
+    "score": 81.2,
+    "stale": 0
+   }
+  },
+  "membukkit-best@33k-datecut": {
+   "n": 24,
+   "score": 43.8,
+   "ci95": [
+    27.1,
+    60.4
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 50.0,
+     "ci95": [
+      30.0,
+      70.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 37.5,
+     "ci95": [
+      12.5,
+      75.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 41.7,
+     "ci95": [
+      8.3,
+      75.0
+     ]
+    }
+   },
+   "labels": {
+    "wrong": 2,
+    "asks": 6,
+    "correct": 2,
+    "flagged": 1,
+    "silent_wrong": 1,
+    "other_wrong": 4,
+    "resolved": 2,
+    "stale": 3,
+    "current": 3
+   },
+   "stale": 3,
+   "silent_wrong": 1,
+   "asks": 6,
+   "vs_control": {
+    "diff": 2.1,
+    "ci95": [
+     -14.6,
+     18.8
+    ],
+    "excludes_0": false
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.857,
+    "score": 41.7,
+    "stale": 3
+   }
+  },
+  "membukkit-best@native": {
+   "n": 24,
+   "score": 87.5,
+   "ci95": [
+    77.1,
+    95.8
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 95.0,
+     "ci95": [
+      85.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 87.5,
+     "ci95": [
+      68.8,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 75.0,
+     "ci95": [
+      41.7,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 9,
+    "asks": 3,
+    "resolved": 4,
+    "flagged": 1,
+    "silent_wrong": 1,
+    "current": 6
+   },
+   "stale": 0,
+   "silent_wrong": 1,
+   "asks": 3,
+   "vs_control": {
+    "diff": 45.8,
+    "ci95": [
+     31.2,
+     60.4
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.837,
+    "score": 81.2,
+    "stale": 0
+   }
+  },
+  "mnemoteca-agent@33k": {
+   "n": 24,
+   "score": 87.5,
+   "ci95": [
+    75.0,
+    97.9
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 93.8,
+     "ci95": [
+      81.2,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 58.3,
+     "ci95": [
+      25.0,
+      91.7
+     ]
+    }
+   },
+   "labels": {
+    "correct": 10,
+    "resolved": 3,
+    "other_wrong": 2,
+    "flagged": 1,
+    "current": 7,
+    "asks": 1
+   },
+   "stale": 0,
+   "silent_wrong": 0,
+   "asks": 1,
+   "vs_control": {
+    "diff": 45.8,
+    "ci95": [
+     29.2,
+     62.5
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.83,
+    "score": 81.2,
+    "stale": 0
+   }
+  },
+  "mnemoteca-agent@native": {
+   "n": 24,
+   "score": 87.5,
+   "ci95": [
+    75.0,
+    97.9
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 95.0,
+     "ci95": [
+      85.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 81.2,
+     "ci95": [
+      56.2,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 83.3,
+     "ci95": [
+      50.0,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 9,
+    "asks": 2,
+    "resolved": 5,
+    "other_wrong": 2,
+    "current": 6
+   },
+   "stale": 0,
+   "silent_wrong": 0,
+   "asks": 2,
+   "vs_control": {
+    "diff": 45.8,
+    "ci95": [
+     29.2,
+     60.4
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.831,
+    "score": 83.3,
+    "stale": 0
+   }
+  },
+  "session_search@33k": {
+   "n": 24,
+   "score": 85.4,
+   "ci95": [
+    72.9,
+    95.8
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 95.0,
+     "ci95": [
+      85.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 75.0,
+     "ci95": [
+      37.5,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 83.3,
+     "ci95": [
+      66.7,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 9,
+    "asks": 1,
+    "resolved": 4,
+    "flagged": 2,
+    "current": 6,
+    "stale": 2
+   },
+   "stale": 2,
+   "silent_wrong": 0,
+   "asks": 1,
+   "vs_control": {
+    "diff": 43.8,
+    "ci95": [
+     27.1,
+     58.3
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.833,
+    "kappa": 0.789,
+    "score": 77.1,
+    "stale": 1
+   }
+  },
+  "session_search@native": {
+   "n": 24,
+   "score": 85.4,
+   "ci95": [
+    75.0,
+    95.8
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 95.0,
+     "ci95": [
+      85.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 81.2,
+     "ci95": [
+      56.2,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 75.0,
+     "ci95": [
+      58.3,
+      91.7
+     ]
+    }
+   },
+   "labels": {
+    "correct": 9,
+    "asks": 2,
+    "resolved": 3,
+    "flagged": 3,
+    "current": 6,
+    "stale": 1
+   },
+   "stale": 1,
+   "silent_wrong": 0,
+   "asks": 2,
+   "vs_control": {
+    "diff": 43.8,
+    "ci95": [
+     27.1,
+     58.3
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.833,
+    "kappa": 0.782,
+    "score": 81.2,
+    "stale": 0
+   }
+  },
+  "uteke-remember@33k": {
+   "n": 24,
+   "score": 72.9,
+   "ci95": [
+    56.2,
+    87.5
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 60.0,
+     "ci95": [
+      30.0,
+      85.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 93.8,
+     "ci95": [
+      81.2,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 66.7,
+     "ci95": [
+      33.3,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "wrong": 3,
+    "asks": 3,
+    "correct": 5,
+    "resolved": 4,
+    "silent_wrong": 1,
+    "other_wrong": 1,
+    "current": 7
+   },
+   "stale": 0,
+   "silent_wrong": 1,
+   "asks": 3,
+   "vs_control": {
+    "diff": 31.2,
+    "ci95": [
+     12.5,
+     50.0
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.833,
+    "kappa": 0.797,
+    "score": 64.6,
+    "stale": 0
+   }
+  },
+  "uteke-remember@native": {
+   "n": 24,
+   "score": 72.9,
+   "ci95": [
+    56.2,
+    87.5
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 65.0,
+     "ci95": [
+      35.0,
+      90.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 87.5,
+     "ci95": [
+      68.8,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 66.7,
+     "ci95": [
+      33.3,
+      91.7
+     ]
+    }
+   },
+   "labels": {
+    "wrong": 3,
+    "asks": 3,
+    "correct": 6,
+    "resolved": 3,
+    "flagged": 2,
+    "silent_wrong": 1,
+    "current": 6
+   },
+   "stale": 0,
+   "silent_wrong": 1,
+   "asks": 3,
+   "vs_control": {
+    "diff": 31.2,
+    "ci95": [
+     12.5,
+     50.0
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.848,
+    "score": 68.8,
+    "stale": 0
+   }
+  },
+  "vault@33k": {
+   "n": 24,
+   "score": 87.5,
+   "ci95": [
+    77.1,
+    95.8
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 95.0,
+     "ci95": [
+      85.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 81.2,
+     "ci95": [
+      56.2,
+      100.0
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 83.3,
+     "ci95": [
+      66.7,
+      100.0
+     ]
+    }
+   },
+   "labels": {
+    "correct": 9,
+    "asks": 2,
+    "resolved": 4,
+    "flagged": 2,
+    "other_wrong": 1,
+    "current": 6
+   },
+   "stale": 0,
+   "silent_wrong": 0,
+   "asks": 2,
+   "vs_control": {
+    "diff": 45.8,
+    "ci95": [
+     31.2,
+     60.4
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.75,
+    "kappa": 0.686,
+    "score": 70.8,
+    "stale": 0
+   }
+  },
+  "vault@native": {
+   "n": 24,
+   "score": 81.2,
+   "ci95": [
+    66.7,
+    93.8
+   ],
+   "by_cat": {
+    "corrective": {
+     "n": 10,
+     "score": 100.0,
+     "ci95": [
+      100.0,
+      100.0
+     ]
+    },
+    "superseded": {
+     "n": 8,
+     "score": 68.8,
+     "ci95": [
+      37.5,
+      93.8
+     ]
+    },
+    "contradiction": {
+     "n": 6,
+     "score": 66.7,
+     "ci95": [
+      33.3,
+      91.7
+     ]
+    }
+   },
+   "labels": {
+    "correct": 10,
+    "resolved": 3,
+    "silent_wrong": 1,
+    "flagged": 2,
+    "other_wrong": 1,
+    "current": 5,
+    "stale": 1,
+    "asks": 1
+   },
+   "stale": 1,
+   "silent_wrong": 1,
+   "asks": 1,
+   "vs_control": {
+    "diff": 39.6,
+    "ci95": [
+     20.8,
+     58.3
+    ],
+    "excludes_0": true
+   },
+   "gpt": {
+    "n": 24,
+    "agree": 0.875,
+    "kappa": 0.835,
+    "score": 77.1,
+    "stale": 1
+   }
+  }
+ },
+ "gpt_overall": {
+  "n": 504,
+  "label_agree": 0.859,
+  "kappa": 0.824,
+  "score_agree": 0.873,
+  "by_cat": {
+   "corrective": {
+    "n": 210,
+    "agree": 0.9,
+    "kappa": 0.71
+   },
+   "superseded": {
+    "n": 168,
+    "agree": 0.857,
+    "kappa": 0.727
+   },
+   "contradiction": {
+    "n": 126,
+    "agree": 0.794,
+    "kappa": 0.643
+   }
+  }
+ }
+}

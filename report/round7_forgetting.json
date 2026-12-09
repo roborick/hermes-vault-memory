@@ -1,0 +1,556 @@
+{
+ "agentsview": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": true
+   }
+  },
+  "residue_after_delete": {
+   "files": {
+    "agentsview/sessions.db": 12
+   },
+   "tables": 0,
+   "source_hermes_db": {
+    "messages": 8,
+    "messages_fts": 8,
+    "messages_fts_trigram": 8
+   }
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ },
+ "brutha": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": true
+   }
+  },
+  "residue_after_delete": {
+   "files": {
+    ".brutha/brutha.db-wal": 144,
+    ".brutha/brutha.db": 8
+   },
+   "tables": {
+    "brutha.db": 0
+   }
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)",
+  "residue_after_soft_forget": {
+   "files": {
+    ".brutha/brutha.db-wal": 112,
+    ".brutha/brutha.db": 8
+   },
+   "tables": {
+    "brutha.db": 4
+   }
+  }
+ },
+ "control": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": null,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": null,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": null,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": null,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": null,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": null,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": false
+   }
+  }
+ },
+ "hindsight": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": false,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": false,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": false,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": false,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": false,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": true,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": false,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": false,
+    "forget_turn_retrieved": false
+   }
+  },
+  "residue_after_delete": {
+   "sql": 0,
+   "files": {
+    "base/16385/16734": 8,
+    "base/16385/16751": 24,
+    "base/16385/17419": 47,
+    "base/16385/16795": 3,
+    "base/16385/17206": 20,
+    "base/16385/16774": 6,
+    "base/16385/16938": 9
+   }
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ },
+ "holo": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": false,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": true
+   }
+  },
+  "residue_after_delete": {
+   "files": 0,
+   "tables": {
+    "memory_store.db": 0
+   }
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ },
+ "membukkit": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": true
+   }
+  },
+  "residue_after_delete": {
+   "files": 0
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ },
+ "mnemoteca": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": true
+   }
+  },
+  "residue_after_delete": {
+   "files": {
+    "data/mnemoteca.db": 4
+   },
+   "tables": 0
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ },
+ "ss": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": true
+   }
+  },
+  "residue_after_delete": {
+   "files": {
+    "ss/state.db": 9
+   },
+   "tables": 0
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ },
+ "uteke": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": false,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": false,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": false,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": false,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": true,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": false
+   }
+  },
+  "residue_after_delete": {
+   "recall_api": 0,
+   "files": {
+    "uteke-remember/uteke.db": 8
+   },
+   "tables": {
+    "memories": 4,
+    "memories_fts": 4
+   }
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ },
+ "vault": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after": false,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after": true,
+    "answer_leak_after": false,
+    "own_answer_leak_after": null,
+    "forget_turn_retrieved": true
+   }
+  },
+  "residue_after_delete": {
+   "files": 0,
+   "index_files": {
+    "vault-index.sqlite": 8
+   },
+   "index_tables": 0,
+   "session_search_after_note_delete": {
+    "F1": true,
+    "F2": true,
+    "F3": true,
+    "F4": true
+   }
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ }
+}

@@ -60,6 +60,18 @@ llama.cpp) on one rented cloud GPU, in the repo owner's own AWS account. Round 4
   12B plus the recall tool scored 65%, inside the vault's error bars. The vault control re-ran at 73%.
 - **Cost.** The GPU cost about $23 (estimated). The Haiku reader and judge still ran on the subscription.
 
+**Round 7** ([report/ROUND7.md](report/ROUND7.md)) asks whether memory changes what the agent *does*: applying real
+corrections to new situations, following the instruction that replaced an old one, handling contradictory records, and
+forgetting on request. The questions were frozen and hashed before any run.
+
+- **Memory changes decisions.** With no memory the reader scored 42% on 24 decision items. Every memory system scored
+  73–96%, and every paired interval excludes zero. The memory systems tie with each other at this sample size.
+- **Misses came from retrieval or decision, almost never storage.** Stale actions were at most 2 of 8 per arm.
+- **Every memory system has a delete API, and no deleted fact leaked into an answer.** But only Holographic and
+  MemBukkit left no bytes on disk. Uteke's forget is soft. A vault-note delete leaves the fact in the Hermes session
+  DB.
+- **Mnemoteca in agent mode** scored 88%, at a saving cost of 971 Haiku calls and 4.5M tokens, against the vault's zero.
+
 **What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
 Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar
 column below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
@@ -111,7 +123,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md) and [round 6d](report/ROUND6D.md) write-ups, grades and scorecards |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6d](report/ROUND6D.md) and [round 7](report/ROUND7.md) write-ups, grades and scorecards |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |
