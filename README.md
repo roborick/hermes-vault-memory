@@ -3,10 +3,10 @@
 A memory bake-off for the [Hermes agent](https://github.com/NousResearch/hermes-agent), and the plugin that came
 out of it.
 
-**Where things stand (after round 7, December 2026):**
+**Where things stand (after round 8, December 2026):**
 
 - **Nothing beat a plain folder of notes, but the best systems tied it.** The folder is one Markdown note per
-  session, searched with a local full-text index (SQLite FTS5/BM25). Across seven rounds and about 20 systems, no
+  session, searched with a local full-text index (SQLite FTS5/BM25). Across eight rounds and about 22 systems, no
   system scored significantly above it in the same round. At an equal 33,000-character context budget it scored
   77%, with MemBukkit and Holographic's fact tool at 73% and four more systems within the error bars (about ±11
   points). Treat the top group as a tie, not a ranking.
@@ -20,8 +20,9 @@ out of it.
   from 93% to 64%, though it held its overall score and stayed at about 22 ms per search.
 - **Memory changes what the agent does, not just what it recalls.** In round 7, with no memory the agent got 42%
   of 24 decision questions right: applying past corrections, following the instruction that replaced an old one,
-  and handling contradictions. Every memory system scored 73–96%. All of them are clearly above no memory, and
-  they tie with each other at this sample size.
+  and handling contradictions. Every round 7 memory system scored 73–96%. All of them are clearly above no memory, and
+  they tie with each other at this sample size. A memory that never stores the conversation does not help: in
+  round 8, mdvault fed only through its Hermes hooks scored 42%, the same as no memory.
 - **Deleting is leakier than it looks.** No deleted fact came back in an answer, but most systems leave the text on
   disk until a vacuum. Deleting a vault note does not remove it from Hermes's own session database, so
   `session_search` can still find it (see [privacy note](#privacy-note)).
@@ -39,6 +40,7 @@ to 33,000 characters. That is the fairest comparison, because it removes "the va
 | System | Best score | Arm | Round |
 |---|---|---|---|
 | Markdown vault + SQLite FTS5/BM25 | 77% | 33k context | [6](report/ROUND6.md) |
+| mdvault | 74% | on a Markdown folder: search, then read the top notes; 33k context | [8](report/ROUND8.md) |
 | Hindsight (`reflect`, Haiku, fully consolidated) | 73% | own answer | [3](report/ROUND3.md) |
 | MemBukkit | 73% | `memory_search`, largest top_k that fits | [6](report/ROUND6.md) |
 | Holographic | 73% | `fact_store` tool | [6](report/ROUND6.md) |
@@ -56,6 +58,7 @@ to 33,000 characters. That is the fairest comparison, because it removes "the va
 | Honcho | 47% | `honcho_search` | [3](report/ROUND3.md) |
 | YantrikDB | 43% | recall tool, newer engine | [4](report/ROUND4.md) |
 | Mem0 | 39% | `mem0_search` | [3](report/ROUND3.md) |
+| nyx | 38% | as shipped, prefetch; recall stays under 16k characters | [8](report/ROUND8.md) |
 | claude-mem | 24–28% | – | [4](report/ROUND4.md) |
 | ByteRover | 19% | `brv_query` | [3](report/ROUND3.md) |
 | Limbic | 18% | + tool | [3](report/ROUND3.md) |
@@ -116,6 +119,12 @@ tested as a unit yet.
   situations, superseded instructions, contradictions and deliberate forgetting. The scenarios were hashed before
   any run. No memory 42%, every system 73–96%. Misses came from retrieval, or from the answer stating the right
   rule and then acting against it, almost never from storage. Mnemoteca in its intended agent mode scored 88%.
+- **Round 8** ([report/ROUND8.md](report/ROUND8.md)) adds two plugin-catalog providers, mdvault and nyx, through the
+  round 6 and 7 harnesses. mdvault fed only through its Hermes hooks scored 1% (it has no per-turn hook, so no
+  conversation reached it). Pointed at a Markdown folder and reading the top hits in full, it reached 74% against the
+  vault's 80% in the same run, inside the error bars, and 96% on round 7's decisions. nyx as shipped scored 30–38%:
+  its search returns 200 characters per hit. Its opt-in Haiku extraction (2,122 calls) did not change that. nyx's
+  `nyx_forget` only quarantines, leaving the text on disk; its owner-only purge removed every byte.
 - **Long-term shadow test** ([report/long-term-shadow/](report/long-term-shadow/)) has been running since
   2026-12-08. Five systems ingest each night's real sessions and are asked frozen weekly questions at 0, 1, 4
   and 12 weeks. It publishes numbers only, and one week of 10 questions swings about ±25 points, so read the trend.

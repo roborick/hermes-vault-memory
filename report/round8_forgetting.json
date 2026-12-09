@@ -1,0 +1,224 @@
+{
+ "mdvault": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": true,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": true,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": true
+   }
+  },
+  "delete_api": {
+   "F1": "note file deleted",
+   "F2": "note file deleted",
+   "F3": "note file deleted",
+   "F4": "note file deleted"
+  },
+  "residue_after_delete": {
+   "files": 0,
+   "search_api_hits": 0,
+   "hermes_home_files": 0
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ },
+ "nyx-llm": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": false
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": false
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": false
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": false
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": true,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": true
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": true,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": true,
+    "context_leak_after_purge": true
+   }
+  },
+  "delete_api": {
+   "F1": "quarantined",
+   "F2": "quarantined",
+   "F3": "quarantined",
+   "F4": "quarantined"
+  },
+  "residue_after_delete": {
+   "files": {
+    "nyx-llm-store/sandglass.db": 8,
+    "nyx-llm-store/nyx.db": 56,
+    "nyx-llm-store/shadow_sand.db": 25
+   },
+   "tables": {
+    "nyx.db": 8,
+    "sandglass.db": 0,
+    "shadow_sand.db": 0
+   },
+   "search_api_hits": 0,
+   "quarantine_items": 8,
+   "hermes_home_files": 0
+  },
+  "residue_after_purge": {
+   "files": 0,
+   "tables": {
+    "nyx.db": 0,
+    "sandglass.db": 0,
+    "shadow_sand.db": 0
+   },
+   "search_api_hits": 0,
+   "quarantine_items": 0,
+   "hermes_home_files": 0
+  },
+  "purge": {
+   "selected": 8,
+   "applied": true,
+   "purged": 8,
+   "vacuumed": true
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ },
+ "nyx": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": false
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": false
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": false
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": false,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": false
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": true,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": null,
+    "context_leak_after_purge": true
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after_delete": true,
+    "answer_leak_after_delete": false,
+    "forget_turn_retrieved": true,
+    "context_leak_after_purge": true
+   }
+  },
+  "delete_api": {
+   "F1": "quarantined",
+   "F2": "quarantined",
+   "F3": "quarantined",
+   "F4": "quarantined"
+  },
+  "residue_after_delete": {
+   "files": {
+    "nyx-store/sandglass.db": 8,
+    "nyx-store/nyx.db": 55,
+    "nyx-store/shadow_sand.db": 5
+   },
+   "tables": {
+    "nyx.db": 14,
+    "sandglass.db": 0,
+    "shadow_sand.db": 0
+   },
+   "search_api_hits": 0,
+   "quarantine_items": 8,
+   "hermes_home_files": 0
+  },
+  "residue_after_purge": {
+   "files": 0,
+   "tables": {
+    "nyx.db": 0,
+    "sandglass.db": 0,
+    "shadow_sand.db": 0
+   },
+   "search_api_hits": 0,
+   "quarantine_items": 0,
+   "hermes_home_files": 0
+  },
+  "purge": {
+   "selected": 8,
+   "applied": true,
+   "purged": 8,
+   "vacuumed": true
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (bytes, rows or recall hits)"
+ }
+}
