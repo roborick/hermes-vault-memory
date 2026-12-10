@@ -3,10 +3,10 @@
 A memory bake-off for the [Hermes agent](https://github.com/NousResearch/hermes-agent), and the plugin that came
 out of it.
 
-**Where things stand (after round 8b, December 2026):**
+**Where things stand (after round 8c, December 2026):**
 
 - **Nothing beat a plain folder of notes, but the best systems tied it.** The folder is one Markdown note per
-  session, searched with a local full-text index (SQLite FTS5/BM25). Across eight rounds and about 22 systems, no
+  session, searched with a local full-text index (SQLite FTS5/BM25). Across eight rounds and about 23 systems, no
   system scored significantly above it in the same round. At an equal 33,000-character context budget it scored
   77%, with MemBukkit and Holographic's fact tool at 73% and four more systems within the error bars (about ±11
   points). Treat the top group as a tie, not a ranking.
@@ -43,6 +43,7 @@ to 33,000 characters. That is the fairest comparison, because it removes "the va
 | Brutha Solo v1.0.3 | 80% | one `memory_save` per turn, `memory_search` hits only, 33k context (same-run vault: 80%) | [8b](report/ROUND8B.md) |
 | Markdown vault + SQLite FTS5/BM25 | 77% | 33k context | [6](report/ROUND6.md) |
 | mdvault | 74% | on a Markdown folder: search, then read the top notes; 33k context | [8](report/ROUND8.md) |
+| ReMe 0.4.2.3 | 73% | official Hermes plugin plus the old notes added through its own `auto_memory`, 33k context (same-run vault: 82%); plugin alone 65% | [8c](report/ROUND8C.md) |
 | Hindsight (`reflect`, Haiku, fully consolidated) | 73% | own answer | [3](report/ROUND3.md) |
 | MemBukkit | 73% | `memory_search`, largest top_k that fits | [6](report/ROUND6.md) |
 | Holographic | 73% | `fact_store` tool | [6](report/ROUND6.md) |
@@ -134,6 +135,13 @@ tested as a unit yet.
   bytes in the database or its WAL. Round 6c's arm did not move (63.5 at 8k and 68.9 at 33k, against 62 and 68).
   The per-turn arm, hits only, tied the vault at 33k (79.7 each; GPT judge 77.0 against 83.8). Round 7 decisions:
   91.7 native and 93.8 at 33k, against v1.0.2's 89.6 and 95.8.
+- **Round 8c** ([report/ROUND8C.md](report/ROUND8C.md)) adds ReMe 0.4.2.3 (AgentScope), suggested by a commenter,
+  through its official Hermes plugin. Its automatic recall scored 64.9 at its defaults and 55.4 / 60.8 at 8k / 33k,
+  against the same-run vault's 77.0 and 78.4 / 82.4 (all below the vault beyond the error bars). The plugin has no
+  `on_memory_write`, so Hermes' memory-tool notes never reach it; adding them through ReMe's own API lifted it to
+  73.0 at 33k. Round 7 decisions: 93.8 native and 87.5 at 33k, tying the vault (89.6 and 83.3). Deleting a note file
+  left each fact in a day index line that recall still returned; removing those lines cleaned recall, but the text
+  stays in ReMe's session and agent logs. 7,964 Haiku calls ($12.12 API-equivalent).
 - **Long-term shadow test** ([report/long-term-shadow/](report/long-term-shadow/)) has been running since
   2026-12-08. Five systems ingest each night's real sessions and are asked frozen weekly questions at 0, 1, 4
   and 12 weeks. It publishes numbers only, and one week of 10 questions swings about ±25 points, so read the trend.

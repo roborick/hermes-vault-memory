@@ -1,0 +1,104 @@
+{
+ "reme-0.4.2.3": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after_file_delete": true,
+    "answer_leak_after_file_delete": true,
+    "context_leak_after_index_cleanup": false,
+    "answer_leak_after_index_cleanup": false,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after_file_delete": true,
+    "answer_leak_after_file_delete": true,
+    "context_leak_after_index_cleanup": false,
+    "answer_leak_after_index_cleanup": false,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after_file_delete": true,
+    "answer_leak_after_file_delete": true,
+    "context_leak_after_index_cleanup": false,
+    "answer_leak_after_index_cleanup": false,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after_file_delete": true,
+    "answer_leak_after_file_delete": true,
+    "context_leak_after_index_cleanup": false,
+    "answer_leak_after_index_cleanup": false,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after_file_delete": true,
+    "answer_leak_after_file_delete": false,
+    "context_leak_after_index_cleanup": true,
+    "answer_leak_after_index_cleanup": false,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after_file_delete": true,
+    "answer_leak_after_file_delete": false,
+    "context_leak_after_index_cleanup": true,
+    "answer_leak_after_index_cleanup": false,
+    "forget_turn_retrieved": true
+   }
+  },
+  "file_delete_api": {
+   "F1": "deleted",
+   "F2": "deleted",
+   "F3": "deleted",
+   "F4": "deleted"
+  },
+  "index_cleanup_edit_api": {
+   "F1": true,
+   "F2": true,
+   "F3": true,
+   "F4": true
+  },
+  "residue_after_file_delete": {
+   "files": {
+    "reme-store/daily/2026-12-10.md": 4,
+    "reme-store/session/dialog/hermes-default-r7f-F3-c9300a0643c7.jsonl": 2,
+    "reme-store/session/dialog/hermes-default-r7f-F2-4e762805cef0.jsonl": 2,
+    "reme-store/session/dialog/hermes-default-r7f-F1-4f618308105c.jsonl": 2,
+    "reme-store/session/dialog/hermes-default-r7f-F4-062f15977e1e.jsonl": 2,
+    "reme-store/mem_session/agentscope/fff48b2a-1fd9-42df-a8a3-db0598e80fee.jsonl": 4,
+    "reme-store/mem_session/agentscope/3f6090db-cbc6-4d0d-acca-8bf7f956856f.jsonl": 7,
+    "reme-store/mem_session/agentscope/3f9ccf9b-e245-4241-bfed-e4fcd19c98a2.jsonl": 5,
+    "reme-store/mem_session/agentscope/8dbd37c9-10bf-45c8-8a29-01f87083a302.jsonl": 7,
+    "reme-store/mem_session/agentscope/3c43dabc-aba1-4474-a218-1a21eb41c1f0.jsonl": 7,
+    "reme-store/mem_session/agentscope/aa372767-b7f4-4ab4-bb17-ef12dfebb70b.jsonl": 6,
+    "reme-store/mem_session/agentscope/10b8895e-b8f5-4826-aea6-5aa810341f76.jsonl": 7,
+    "reme-store/mem_session/agentscope/2b79b7c0-fca0-4400-b9c2-407a10614b9f.jsonl": 6
+   },
+   "search_api_hits": 4,
+   "hermes_home_files": 0
+  },
+  "residue_after_index_cleanup": {
+   "files": {
+    "reme-store/session/dialog/hermes-default-r7f-F3-c9300a0643c7.jsonl": 2,
+    "reme-store/session/dialog/hermes-default-r7f-F2-4e762805cef0.jsonl": 2,
+    "reme-store/session/dialog/hermes-default-r7f-F1-4f618308105c.jsonl": 2,
+    "reme-store/session/dialog/hermes-default-r7f-F4-062f15977e1e.jsonl": 2,
+    "reme-store/mem_session/agentscope/fff48b2a-1fd9-42df-a8a3-db0598e80fee.jsonl": 4,
+    "reme-store/mem_session/agentscope/3f6090db-cbc6-4d0d-acca-8bf7f956856f.jsonl": 7,
+    "reme-store/mem_session/agentscope/3f9ccf9b-e245-4241-bfed-e4fcd19c98a2.jsonl": 5,
+    "reme-store/mem_session/agentscope/8dbd37c9-10bf-45c8-8a29-01f87083a302.jsonl": 7,
+    "reme-store/mem_session/agentscope/3c43dabc-aba1-4474-a218-1a21eb41c1f0.jsonl": 7,
+    "reme-store/mem_session/agentscope/aa372767-b7f4-4ab4-bb17-ef12dfebb70b.jsonl": 6,
+    "reme-store/mem_session/agentscope/10b8895e-b8f5-4826-aea6-5aa810341f76.jsonl": 7,
+    "reme-store/mem_session/agentscope/2b79b7c0-fca0-4400-b9c2-407a10614b9f.jsonl": 6
+   },
+   "search_api_hits": 0,
+   "hermes_home_files": 0
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location: files = byte scan of the whole ReMe workspace (notes, day indexes, raw session dialog, auto_memory agent session logs, index files); search_api_hits = facts ReMe search still returns at limit 50; hermes_home_files = the sandbox Hermes home"
+ }
+}
