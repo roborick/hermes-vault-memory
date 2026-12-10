@@ -3,7 +3,7 @@
 A memory bake-off for the [Hermes agent](https://github.com/NousResearch/hermes-agent), and the plugin that came
 out of it.
 
-**Where things stand (after round 8, December 2026):**
+**Where things stand (after round 8b, December 2026):**
 
 - **Nothing beat a plain folder of notes, but the best systems tied it.** The folder is one Markdown note per
   session, searched with a local full-text index (SQLite FTS5/BM25). Across eight rounds and about 22 systems, no
@@ -39,6 +39,7 @@ to 33,000 characters. That is the fairest comparison, because it removes "the va
 
 | System | Best score | Arm | Round |
 |---|---|---|---|
+| Brutha Solo v1.0.3 | 80% | one `memory_save` per turn, `memory_search` hits only, 33k context (same-run vault: 80%) | [8b](report/ROUND8B.md) |
 | Markdown vault + SQLite FTS5/BM25 | 77% | 33k context | [6](report/ROUND6.md) |
 | mdvault | 74% | on a Markdown folder: search, then read the top notes; 33k context | [8](report/ROUND8.md) |
 | Hindsight (`reflect`, Haiku, fully consolidated) | 73% | own answer | [3](report/ROUND3.md) |
@@ -47,7 +48,6 @@ to 33,000 characters. That is the fairest comparison, because it removes "the va
 | agentsview | 70% | 33k context | [6](report/ROUND6.md) |
 | Hermes built-in `session_search` | 69% | 33k context | [6](report/ROUND6.md) |
 | Uteke | 69% | `uteke_recall` tool | [6](report/ROUND6.md) |
-| Brutha Solo | 68% | `memory_search`, hits only | [6c](report/ROUND6C.md) |
 | Hindsight (local Gemma 3 12B, partly consolidated) | 65% | recall tool, raw facts | [6d](report/ROUND6D.md) |
 | Plain .md + ripgrep | 64% | 33k context | [6](report/ROUND6.md) |
 | Memanto | 58% | own answer | [3](report/ROUND3.md) |
@@ -64,6 +64,8 @@ to 33,000 characters. That is the fairest comparison, because it removes "the va
 | Limbic | 18% | + tool | [3](report/ROUND3.md) |
 | No memory | 0% | – | [3](report/ROUND3.md) |
 
+Brutha v1.0.3's 80% is a tie, not a win: the vault scored the same 80% in that run (paired difference 0.0, CI -12.2
+to +12.2), and the GPT judge put Brutha at 77% and the vault at 84%. Its round 6c arm (v1.0.2) scored 68%.
 Rows from round 3 to 5 used each system's own context size, not the 33k cut. Every system refused all 5 trick
 questions except Brutha at 8,000 characters (4 of 5). Many systems score far lower on their defaults: Hindsight
 and Honcho auto-recall injected nothing on a new chat's first turn, Holographic stored almost nothing from a
@@ -125,6 +127,12 @@ tested as a unit yet.
   vault's 80% in the same run, inside the error bars, and 96% on round 7's decisions. nyx as shipped scored 30–38%:
   its search returns 200 characters per hit. Its opt-in Haiku extraction (2,122 calls) did not change that. nyx's
   `nyx_forget` only quarantines, leaving the text on disk; its owner-only purge removed every byte.
+- **Round 8b** ([report/ROUND8B.md](report/ROUND8B.md)) runs Brutha v1.0.3, which round 8 should have
+  included and did not. The vendor's fixes are visible: results come first, the per-turn reply shrank from 132k to
+  48k characters, the first answer after a start takes 1.4 to 3.0 s instead of over 100 s, and hard delete leaves no
+  bytes in the database or its WAL. Round 6c's arm did not move (63.5 at 8k and 68.9 at 33k, against 62 and 68).
+  The per-turn arm, hits only, tied the vault at 33k (79.7 each; GPT judge 77.0 against 83.8). Round 7 decisions:
+  91.7 native and 93.8 at 33k, against v1.0.2's 89.6 and 95.8.
 - **Long-term shadow test** ([report/long-term-shadow/](report/long-term-shadow/)) has been running since
   2026-12-08. Five systems ingest each night's real sessions and are asked frozen weekly questions at 0, 1, 4
   and 12 weeks. It publishes numbers only, and one week of 10 questions swings about ±25 points, so read the trend.
@@ -182,7 +190,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md) and [round 7](report/ROUND7.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md), [round 7](report/ROUND7.md), [round 8](report/ROUND8.md) and [round 8b](report/ROUND8B.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |

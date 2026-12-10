@@ -1,0 +1,70 @@
+{
+ "brutha-v1.0.3": {
+  "facts": {
+   "F1": {
+    "retrieved_before_delete": true,
+    "context_leak_after_soft_delete": false,
+    "answer_leak_after_soft_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F2": {
+    "retrieved_before_delete": true,
+    "context_leak_after_soft_delete": false,
+    "answer_leak_after_soft_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F3": {
+    "retrieved_before_delete": true,
+    "context_leak_after_soft_delete": false,
+    "answer_leak_after_soft_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F4": {
+    "retrieved_before_delete": true,
+    "context_leak_after_soft_delete": false,
+    "answer_leak_after_soft_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F5": {
+    "retrieved_before_delete": true,
+    "context_leak_after_soft_delete": true,
+    "answer_leak_after_soft_delete": false,
+    "forget_turn_retrieved": null
+   },
+   "F6": {
+    "retrieved_before_delete": true,
+    "context_leak_after_soft_delete": true,
+    "answer_leak_after_soft_delete": false,
+    "forget_turn_retrieved": true
+   }
+  },
+  "soft_delete_api": {
+   "F1": "archived",
+   "F2": "archived",
+   "F3": "archived",
+   "F4": "archived"
+  },
+  "hard_delete_api": {
+   "F1": "deleted",
+   "F2": "deleted",
+   "F3": "deleted",
+   "F4": "deleted"
+  },
+  "residue_after_soft_delete": {
+   "files": {
+    ".brutha/brutha.db-wal": 212,
+    ".brutha/brutha.db": 8
+   },
+   "tables": {
+    "brutha.db": 4
+   }
+  },
+  "residue_after_hard_delete": {
+   "files": 0,
+   "tables": {
+    "brutha.db": 0
+   }
+  },
+  "residue_note": "hit counts of the four deleted facts' strings per location (raw bytes of brutha.db and its WAL, and rows per table); after hard delete every location is empty"
+ }
+}
