@@ -42,6 +42,8 @@ HINDSIGHT_API_RETAIN_LLM_OPENAI_COMPATIBLE_JSON_MODE=false
 HINDSIGHT_API_RETAIN_MAX_COMPLETION_TOKENS=8192
 HINDSIGHT_API_LLM_TIMEOUT=1800
 EOF
+  # full-consolidation rerun: optional consolidation output cap (documented Hindsight setting, default unbounded)
+  [ -n "${CONS_MAX_TOKENS:-}" ] && echo "HINDSIGHT_API_CONSOLIDATION_MAX_COMPLETION_TOKENS=$CONS_MAX_TOKENS" >> $H/api.env
   ( set -a; . $H/api.env; set +a; cd $H; HOME=$H nohup uvx hindsight-api@1.3.1 --host 127.0.0.1 --port $AP \
       > $B/logs/api_$ARM.log 2>&1 & echo $! > $B/api_$ARM.pid )
   for i in $(seq 1 300); do curl -sf 127.0.0.1:$AP/health >/dev/null && break; sleep 3; done

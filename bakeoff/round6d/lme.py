@@ -17,6 +17,7 @@ import random
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -133,7 +134,7 @@ def cmd_wait(args):
 
 def haiku(tag, prompt, max_tokens=None):
     import openai
-    c = openai.OpenAI(base_url=f"http://127.0.0.1:8891/r7-{tag}/v1", api_key="local-subscription-proxy", timeout=600)
+    c = openai.OpenAI(base_url=f"http://127.0.0.1:{os.environ.get('PROXY_PORT', '8891')}/r7-{tag}/v1", api_key="local-subscription-proxy", timeout=600)
     kw = {"max_tokens": max_tokens} if max_tokens else {}
     for a in range(6):
         try:
@@ -183,10 +184,23 @@ def cmd_ask(system):
             continue
         q = d[qid]
         if system == "hindsight-reflect":
-            t = time.time()
-            r = http("POST", f"/v1/default/banks/{bank(qid)}/reflect", {"query": q["question"],
-                     "context": f"Current date: {q['question_date']}"})
-            rec = {"question_id": qid, "hypothesis": r.get("text", ""), "recall_secs": round(time.time() - t, 2), "context_chars": 0}
+            # full-consolidation rerun: a reflect that fails server-side (e.g. Hindsight's OutputTooLongError on the
+            # local model) is retried once; if it fails again the error text is the hypothesis (judged as given).
+            # LME_PRIOR_FAIL="<qid>|<error>": that qid's first attempt already failed in an earlier (crashed) run.
+            prior = os.environ.get("LME_PRIOR_FAIL", "").split("|", 1)
+            t = time.time(); errs = [prior[1]] if prior[0] == qid else []
+            for attempt in range(2 - len(errs)):
+                try:
+                    r = http("POST", f"/v1/default/banks/{bank(qid)}/reflect", {"query": q["question"],
+                             "context": f"Current date: {q['question_date']}"})
+                    break
+                except urllib.error.HTTPError as e:
+                    errs.append(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}")
+                    r = None
+            rec = {"question_id": qid, "hypothesis": r.get("text", "") if r else f"[reflect error] {errs[-1]}",
+                   "recall_secs": round(time.time() - t, 2), "context_chars": 0}
+            if errs:
+                rec["reflect_errors"] = errs
         else:
             ctx, secs = hs_context(qid, q) if system == "hindsight" else vault_context(qid, q)
             tmpl = READ_FACTS if system == "hindsight" else READ_CHATS

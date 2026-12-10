@@ -1,5 +1,5 @@
 {
- "note": "Round 6d: Hindsight 1.3.1 with local open-weight models (llama.cpp b13069 on one AWS g6e.xlarge, NVIDIA L40S 48 GB, in the repo owner's own AWS account). Same corpus and 42 frozen questions as rounds 3-6 (37 answerable, 5 trick). Ingest, consolidation and Hindsight's own reflect ran on the local models; the shared reader and judge stayed Claude Haiku 4.5 on the Mac via the subscription. Score = (correct + 0.5 partial) / 37. Treat differences under ~7 points as noise.",
+ "note": "Round 6d: Hindsight 1.3.1 with local open-weight models (llama.cpp b13069 on one AWS g6e.xlarge, NVIDIA L40S 48 GB, in the repo owner's own AWS account). Same corpus and 42 frozen questions as rounds 3-6 (37 answerable, 5 trick). Ingest, consolidation and Hindsight's own reflect ran on the local models; the shared reader and judge stayed Claude Haiku 4.5 on the Mac via the subscription. Score = (correct + 0.5 partial) / 37. Treat differences under ~7 points as noise. The top-level systems/banks_at_ask/lme sections are the FIRST run, graded at PARTIAL consolidation; full_consolidation holds the rerun graded after the queues drained.",
  "round3_haiku_hindsight": {
   "hindsight-native": {
    "name": "Hindsight reflect (own answer)",
@@ -632,5 +632,728 @@
   "input_tokens": 6740998,
   "output_tokens": 172969,
   "api_equivalent_usd": 1.42
+ },
+ "full_consolidation": {
+  "note": "Round 6d rerun to FULL consolidation (Dec 9-10 2026): same Hindsight 1.3.1, llama.cpp b13069, GGUFs, plugin replay of the 321-item corpus, 42 frozen questions, Haiku reader and judge. One g6e.xlarge per model. Every bank was drained to pending_consolidation=0 and failed consolidations were re-run once before any question was asked. Asks ran at 8 x 32k llama.cpp slots as in the first run; reflect overflows were retried at 64k (g4) / 1 x 128k (g3) as in the first run.",
+  "systems": {
+   "hindsight-aws-g3": {
+    "name": "Gemma 3 12B: plugin defaults, auto-recall -> shared reader",
+    "mode": "reader",
+    "accuracy_pct": 48.6,
+    "strict_correct_pct": 24.3,
+    "abstain_ok": "4/5",
+    "hallucinated": 1,
+    "wrong": 6,
+    "stale": 0,
+    "missed": 4,
+    "labels": {
+     "correct": 9,
+     "wrong": 6,
+     "partial": 18,
+     "missed": 4,
+     "hallucinated": 1,
+     "correct_abstain": 4
+    },
+    "by_category": {
+     "policy": 60.0,
+     "decision": 21.4,
+     "kanban": 42.3,
+     "changed": 71.4,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": 20508.5,
+    "recall_or_reflect_secs_p50": 0.3,
+    "recall_or_reflect_secs_p95": 0.4
+   },
+   "hindsight-aws-g3+tool": {
+    "name": "Gemma 3 12B: defaults + hindsight_recall tool -> shared reader",
+    "mode": "reader",
+    "accuracy_pct": 51.4,
+    "strict_correct_pct": 29.7,
+    "abstain_ok": "4/5",
+    "hallucinated": 1,
+    "wrong": 4,
+    "stale": 0,
+    "missed": 6,
+    "labels": {
+     "correct": 11,
+     "partial": 16,
+     "wrong": 4,
+     "missed": 6,
+     "hallucinated": 1,
+     "correct_abstain": 4
+    },
+    "by_category": {
+     "policy": 55.0,
+     "decision": 35.7,
+     "kanban": 50.0,
+     "changed": 64.3,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": 41269.0,
+    "recall_or_reflect_secs_p50": 0.6,
+    "recall_or_reflect_secs_p95": 0.7
+   },
+   "hindsight-aws-g3-alltypes": {
+    "name": "Gemma 3 12B: all fact types, auto-recall -> reader",
+    "mode": "reader",
+    "accuracy_pct": 60.8,
+    "strict_correct_pct": 37.8,
+    "abstain_ok": "4/5",
+    "hallucinated": 1,
+    "wrong": 3,
+    "stale": 0,
+    "missed": 3,
+    "labels": {
+     "correct": 14,
+     "partial": 17,
+     "missed": 3,
+     "wrong": 3,
+     "hallucinated": 1,
+     "correct_abstain": 4
+    },
+    "by_category": {
+     "policy": 65.0,
+     "decision": 50.0,
+     "kanban": 57.7,
+     "changed": 71.4,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": 18953.5,
+    "recall_or_reflect_secs_p50": 0.4,
+    "recall_or_reflect_secs_p95": 0.5
+   },
+   "hindsight-aws-g3-alltypes+tool": {
+    "name": "Gemma 3 12B: all fact types + hindsight_recall tool -> reader",
+    "mode": "reader",
+    "accuracy_pct": 54.1,
+    "strict_correct_pct": 29.7,
+    "abstain_ok": "4/5",
+    "hallucinated": 1,
+    "wrong": 5,
+    "stale": 0,
+    "missed": 3,
+    "labels": {
+     "correct": 11,
+     "wrong": 5,
+     "partial": 18,
+     "missed": 3,
+     "hallucinated": 1,
+     "correct_abstain": 4
+    },
+    "by_category": {
+     "policy": 60.0,
+     "decision": 50.0,
+     "kanban": 46.2,
+     "changed": 64.3,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": 38047.5,
+    "recall_or_reflect_secs_p50": 0.9,
+    "recall_or_reflect_secs_p95": 1.0
+   },
+   "hindsight-aws-g3-nativefinal": {
+    "name": "Gemma 3 12B: Hindsight's own answer (hindsight_reflect)",
+    "mode": "native",
+    "accuracy_pct": 41.9,
+    "strict_correct_pct": 10.8,
+    "abstain_ok": "3/5",
+    "hallucinated": 2,
+    "wrong": 9,
+    "stale": 1,
+    "missed": 0,
+    "labels": {
+     "partial": 23,
+     "wrong": 9,
+     "correct": 4,
+     "stale": 1,
+     "correct_abstain": 3,
+     "hallucinated": 2
+    },
+    "by_category": {
+     "policy": 45.0,
+     "decision": 28.6,
+     "kanban": 46.2,
+     "changed": 42.9,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": null,
+    "recall_or_reflect_secs_p50": 27.0,
+    "recall_or_reflect_secs_p95": 49,
+    "reflect_overflow_at_32k": {
+     "n": 42,
+     "qids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K07",
+      "K08",
+      "K09",
+      "K10",
+      "K11",
+      "K12",
+      "K13",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05"
+     ],
+     "retried_at_ctx": "131072 (1 slot)",
+     "ok_after_retry": 42
+    }
+   },
+   "hindsight-aws-g4": {
+    "name": "Gemma 4 E2B: plugin defaults, auto-recall -> shared reader",
+    "mode": "reader",
+    "accuracy_pct": 51.4,
+    "strict_correct_pct": 18.9,
+    "abstain_ok": "5/5",
+    "hallucinated": 0,
+    "wrong": 4,
+    "stale": 0,
+    "missed": 2,
+    "labels": {
+     "correct": 7,
+     "partial": 24,
+     "missed": 2,
+     "wrong": 4,
+     "correct_abstain": 5
+    },
+    "by_category": {
+     "policy": 50.0,
+     "decision": 35.7,
+     "kanban": 61.5,
+     "changed": 50.0,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": 23231.5,
+    "recall_or_reflect_secs_p50": 0.3,
+    "recall_or_reflect_secs_p95": 0.3
+   },
+   "hindsight-aws-g4+tool": {
+    "name": "Gemma 4 E2B: defaults + hindsight_recall tool -> shared reader",
+    "mode": "reader",
+    "accuracy_pct": 45.9,
+    "strict_correct_pct": 16.2,
+    "abstain_ok": "5/5",
+    "hallucinated": 0,
+    "wrong": 4,
+    "stale": 1,
+    "missed": 4,
+    "labels": {
+     "correct": 6,
+     "partial": 22,
+     "missed": 4,
+     "wrong": 4,
+     "stale": 1,
+     "correct_abstain": 5
+    },
+    "by_category": {
+     "policy": 50.0,
+     "decision": 28.6,
+     "kanban": 53.8,
+     "changed": 42.9,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": 46754.0,
+    "recall_or_reflect_secs_p50": 0.5,
+    "recall_or_reflect_secs_p95": 0.6
+   },
+   "hindsight-aws-g4-alltypes": {
+    "name": "Gemma 4 E2B: recall_types=observation,world,experience, auto-recall -> reader",
+    "mode": "reader",
+    "accuracy_pct": 48.6,
+    "strict_correct_pct": 21.6,
+    "abstain_ok": "5/5",
+    "hallucinated": 0,
+    "wrong": 6,
+    "stale": 0,
+    "missed": 3,
+    "labels": {
+     "correct": 8,
+     "partial": 20,
+     "wrong": 6,
+     "missed": 3,
+     "correct_abstain": 5
+    },
+    "by_category": {
+     "policy": 80.0,
+     "decision": 28.6,
+     "kanban": 46.2,
+     "changed": 28.6,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": 19461.5,
+    "recall_or_reflect_secs_p50": 0.4,
+    "recall_or_reflect_secs_p95": 0.5
+   },
+   "hindsight-aws-g4-alltypes+tool": {
+    "name": "Gemma 4 E2B: all fact types + hindsight_recall tool -> reader",
+    "mode": "reader",
+    "accuracy_pct": 45.9,
+    "strict_correct_pct": 18.9,
+    "abstain_ok": "5/5",
+    "hallucinated": 0,
+    "wrong": 8,
+    "stale": 0,
+    "missed": 2,
+    "labels": {
+     "correct": 7,
+     "partial": 20,
+     "wrong": 8,
+     "missed": 2,
+     "correct_abstain": 5
+    },
+    "by_category": {
+     "policy": 65.0,
+     "decision": 28.6,
+     "kanban": 50.0,
+     "changed": 28.6,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": 39024.5,
+    "recall_or_reflect_secs_p50": 0.8,
+    "recall_or_reflect_secs_p95": 0.9
+   },
+   "hindsight-aws-g4-nativefinal": {
+    "name": "Gemma 4 E2B: Hindsight's own answer (hindsight_reflect)",
+    "mode": "native",
+    "accuracy_pct": 51.4,
+    "strict_correct_pct": 24.3,
+    "abstain_ok": "3/5",
+    "hallucinated": 2,
+    "wrong": 5,
+    "stale": 1,
+    "missed": 2,
+    "labels": {
+     "correct": 9,
+     "partial": 20,
+     "wrong": 5,
+     "missed": 2,
+     "stale": 1,
+     "correct_abstain": 3,
+     "hallucinated": 2
+    },
+    "by_category": {
+     "policy": 80.0,
+     "decision": 35.7,
+     "kanban": 46.2,
+     "changed": 35.7,
+     "abstain": 0.0
+    },
+    "reader_context_chars_median": null,
+    "recall_or_reflect_secs_p50": 19.0,
+    "recall_or_reflect_secs_p95": 30.7,
+    "reflect_overflow_at_32k": {
+     "n": 23,
+     "qids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P08",
+      "P10",
+      "D01",
+      "D05",
+      "D06",
+      "K02",
+      "K07",
+      "K08",
+      "K09",
+      "K10",
+      "K11",
+      "K12",
+      "C01",
+      "C03",
+      "C05",
+      "C06",
+      "A04"
+     ],
+     "retried_at_ctx": "65536",
+     "ok_after_retry": 23
+    }
+   }
+  },
+  "banks_at_ask": {
+   "g3": {
+    "total_documents": 321,
+    "total_nodes": 14419,
+    "total_links": 474668,
+    "total_observations": 6378,
+    "pending_consolidation": 0,
+    "failed_consolidation": 7
+   },
+   "g4": {
+    "total_documents": 321,
+    "total_nodes": 7254,
+    "total_links": 178345,
+    "total_observations": 3503,
+    "pending_consolidation": 0,
+    "failed_consolidation": 0
+   }
+  },
+  "drain": {
+   "g3": {
+    "failed_when_drained": 379,
+    "recover_retried": 379,
+    "failed_after_one_recover_pass": 7,
+    "drain_wall_h_after_ingest": 26.2,
+    "partial_run_pending_at_grading": 7030
+   },
+   "g4": {
+    "failed_when_drained": 3,
+    "recover_retried": 3,
+    "failed_after_one_recover_pass": 0,
+    "drain_wall_h_after_ingest": 6.78,
+    "partial_run_pending_at_grading": 2786
+   }
+  },
+  "tuning": [
+   {
+    "ts": 1796881328,
+    "utc": "2026-12-10T05:42:08Z",
+    "arm": "g3",
+    "change": "llama.cpp slots 8x32768 -> 2x131072 (same total KV 262144) for the rest of the drain",
+    "why": "consolidation is serial (1 slot busy); batch prompts outgrew 32k: 108 consolidation-scope context overflows, failed_consolidation 218 and climbing; drain fell to ~1.5 obs/min",
+    "ask_conditions": "restored to 8x32768 before asks (round 6d), reflect retry 1x131072 as in round 6d"
+   },
+   {
+    "ts": 1796889131,
+    "utc": "2026-12-10T07:52:11Z",
+    "arm": "g3",
+    "change": "HINDSIGHT_API_CONSOLIDATION_MAX_COMPLETION_TOKENS=8192 (documented Hindsight 1.3.1 setting; default None = unbounded). hindsight-api restarted from the original uvx env (Dse1frt9bwiqlGev); a brief restart via uvx re-resolved 7 transitive deps (anthropic, boto3/botocore, filelock, google_genai, litellm, protobuf, scikit_learn patch/minor bumps) and was replaced within 25 min; its log kept as api_g3.newdeps-0745.log",
+    "why": "with 128k slots Gemma 3 consolidation replies ran away to ~94k generated tokens per attempt (no max_tokens), each attempt ending only at LLM_TIMEOUT=1800s; no progress 05:53Z-07:44Z (pending flat at 4296). At 32k the same runaways were cut off by the slot size.",
+    "side_effect": "run.sh truncated api_g3.log on the restart: the API log from 2026-12-09 11:2xZ to 2026-12-10 07:45Z is lost; counts already recorded (108 consolidation context overflows, failed 226)"
+   }
+  ],
+  "llama_metrics": {
+   "g3": {
+    "after_asks": {
+     "prompt_tokens_total": 1579050.0,
+     "tokens_predicted_total": 51304.0,
+     "prompt_seconds_total": 331.489,
+     "tokens_predicted_seconds_total": 866.087,
+     "n_decode_total": 52344.0
+    },
+    "before_retry": {
+     "prompt_tokens_total": 989946.0,
+     "tokens_predicted_total": 5828.0,
+     "prompt_seconds_total": 193.143,
+     "tokens_predicted_seconds_total": 89.2143,
+     "n_decode_total": 6450.0
+    },
+    "drain_end": {
+     "prompt_tokens_total": 27086500.0,
+     "tokens_predicted_total": 2588390.0,
+     "prompt_seconds_total": 5070.11,
+     "tokens_predicted_seconds_total": 40013.0
+    }
+   },
+   "g4": {
+    "after_asks": {
+     "prompt_tokens_total": 807822.0,
+     "tokens_predicted_total": 69264.0,
+     "prompt_seconds_total": 29.2174,
+     "tokens_predicted_seconds_total": 390.966,
+     "n_decode_total": 69846.0
+    },
+    "before_retry": {
+     "prompt_tokens_total": 46968700.0,
+     "tokens_predicted_total": 13192200.0,
+     "prompt_seconds_total": 2007.86,
+     "tokens_predicted_seconds_total": 166904.0,
+     "n_decode_total": 3942150.0
+    }
+   }
+  },
+  "lme": {
+   "banks_at_ask": {
+    "banks": 10,
+    "total_documents": 486,
+    "total_nodes": 19647,
+    "pending_consolidation": 0,
+    "total_observations": 9816,
+    "live_ops": 0,
+    "failed_consolidation": 0
+   },
+   "recover": [
+    {
+     "bank": "lme-8a2466db",
+     "ts": 1796843017,
+     "recover": {
+      "retried_count": 1
+     },
+     "consolidate": {
+      "operation_id": "1a67c07a-8ab3-43c8-8eeb-b1d898fe0e2d",
+      "deduplicated": false
+     }
+    },
+    {
+     "bank": "lme-gpt4_0b2f1d21",
+     "ts": 1796843017,
+     "recover": {
+      "retried_count": 1
+     },
+     "consolidate": {
+      "operation_id": "9dcc2650-a968-48ba-9867-89d3ab4e275d",
+      "deduplicated": false
+     }
+    }
+   ],
+   "hindsight_l4_10": {
+    "system": "hindsight",
+    "n": 10,
+    "accuracy": 0.8,
+    "by_type": {
+     "knowledge-update": [
+      1.0,
+      2
+     ],
+     "multi-session": [
+      1.0,
+      2
+     ],
+     "single-session-assistant": [
+      0.0,
+      1
+     ],
+     "single-session-preference": [
+      1.0,
+      1
+     ],
+     "single-session-user": [
+      1.0,
+      2
+     ],
+     "temporal-reasoning": [
+      0.5,
+      2
+     ]
+    },
+    "abstention": [
+     4,
+     4
+    ]
+   },
+   "hindsight_reflect_l4_10_at_32k": {
+    "system": "hindsight-reflect",
+    "n": 10,
+    "accuracy": 0.8,
+    "by_type": {
+     "knowledge-update": [
+      1.0,
+      2
+     ],
+     "multi-session": [
+      1.0,
+      2
+     ],
+     "single-session-assistant": [
+      0.0,
+      1
+     ],
+     "single-session-preference": [
+      0.0,
+      1
+     ],
+     "single-session-user": [
+      1.0,
+      2
+     ],
+     "temporal-reasoning": [
+      1.0,
+      2
+     ]
+    },
+    "abstention": [
+     4,
+     4
+    ]
+   },
+   "hindsight_reflect_l4_10_final": {
+    "system": "hindsight-reflectfinal-strict",
+    "n": 10,
+    "accuracy": 0.9,
+    "rule": "original judge labels for unchanged hypotheses; new label only for 3e321797 (retried at 64k)",
+    "judge_variance_note": "full re-judge of identical hypotheses flipped 8a2466db No->Yes (hindsight-reflectfinal_score.json = 1.0)"
+   },
+   "hindsight_reflect_l4_10_full_rejudge": {
+    "system": "hindsight-reflectfinal",
+    "n": 10,
+    "accuracy": 1.0,
+    "by_type": {
+     "knowledge-update": [
+      1.0,
+      2
+     ],
+     "multi-session": [
+      1.0,
+      2
+     ],
+     "single-session-assistant": [
+      1.0,
+      1
+     ],
+     "single-session-preference": [
+      1.0,
+      1
+     ],
+     "single-session-user": [
+      1.0,
+      2
+     ],
+     "temporal-reasoning": [
+      1.0,
+      2
+     ]
+    },
+    "abstention": [
+     4,
+     4
+    ]
+   },
+   "per_question_10": {
+    "ba61f0b9": {
+     "hindsight": true,
+     "hindsight-reflect-final": true
+    },
+    "f685340e_abs": {
+     "hindsight": true,
+     "hindsight-reflect-final": true
+    },
+    "3fe836c9": {
+     "hindsight": true,
+     "hindsight-reflect-final": true
+    },
+    "a96c20ee_abs": {
+     "hindsight": true,
+     "hindsight-reflect-final": true
+    },
+    "3e321797": {
+     "hindsight": false,
+     "hindsight-reflect-final": true
+    },
+    "8a2466db": {
+     "hindsight": true,
+     "hindsight-reflect-final": false
+    },
+    "15745da0": {
+     "hindsight": true,
+     "hindsight-reflect-final": true
+    },
+    "bc8a6e93_abs": {
+     "hindsight": true,
+     "hindsight-reflect-final": true
+    },
+    "gpt4_0b2f1d21": {
+     "hindsight": false,
+     "hindsight-reflect-final": true
+    },
+    "c8090214_abs": {
+     "hindsight": true,
+     "hindsight-reflect-final": true
+    }
+   }
+  },
+  "partial_for_comparison": {
+   "hindsight-aws-g3": {
+    "accuracy_pct": 4.1,
+    "strict_correct_pct": 0.0,
+    "abstain_ok": "4/5",
+    "hallucinated": 1
+   },
+   "hindsight-aws-g3+tool": {
+    "accuracy_pct": 6.8,
+    "strict_correct_pct": 0.0,
+    "abstain_ok": "4/5",
+    "hallucinated": 1
+   },
+   "hindsight-aws-g3-alltypes": {
+    "accuracy_pct": 58.1,
+    "strict_correct_pct": 29.7,
+    "abstain_ok": "4/5",
+    "hallucinated": 1
+   },
+   "hindsight-aws-g3-alltypes+tool": {
+    "accuracy_pct": 64.9,
+    "strict_correct_pct": 37.8,
+    "abstain_ok": "4/5",
+    "hallucinated": 1
+   },
+   "hindsight-aws-g3-nativefinal": {
+    "accuracy_pct": 41.9,
+    "strict_correct_pct": 13.5,
+    "abstain_ok": "3/5",
+    "hallucinated": 2
+   },
+   "hindsight-aws-g4": {
+    "accuracy_pct": 10.8,
+    "strict_correct_pct": 5.4,
+    "abstain_ok": "5/5",
+    "hallucinated": 0
+   },
+   "hindsight-aws-g4+tool": {
+    "accuracy_pct": 13.5,
+    "strict_correct_pct": 5.4,
+    "abstain_ok": "5/5",
+    "hallucinated": 0
+   },
+   "hindsight-aws-g4-alltypes": {
+    "accuracy_pct": 41.9,
+    "strict_correct_pct": 8.1,
+    "abstain_ok": "5/5",
+    "hallucinated": 0
+   },
+   "hindsight-aws-g4-alltypes+tool": {
+    "accuracy_pct": 50.0,
+    "strict_correct_pct": 16.2,
+    "abstain_ok": "5/5",
+    "hallucinated": 0
+   },
+   "hindsight-aws-g4-nativefinal": {
+    "accuracy_pct": 45.9,
+    "strict_correct_pct": 24.3,
+    "abstain_ok": "2/5",
+    "hallucinated": 3
+   }
+  },
+  "llama_metrics_note": "llama.cpp counters reset at every llama-server restart, so each entry covers only the window since the previous restart. Not totals.",
+  "proxy_total": {
+   "calls": 803,
+   "errors": 0,
+   "input_tokens": 5168645,
+   "output_tokens": 132548,
+   "api_equivalent_usd": 1.09
+  }
  }
 }

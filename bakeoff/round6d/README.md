@@ -24,3 +24,24 @@ Local paths and account identifiers were replaced with these variables for publi
 | `snap.sh`, `lme_snap.py` | Mac | Periodic bank stats: documents, nodes, observations and pending consolidation |
 | `lme.py` | Mac | LongMemEval-S: stratified fixed subset, per-question banks, ask (recall → Haiku reader with the official prompt, and `reflect`), and the official `get_anscheck_prompt` judge prompts with a Haiku judge |
 | `build_r7.py` | Mac | Builds `round6d_scorecard.json` and `round6d_grades_by_question.json` from the saved result files |
+| `build_full.py` | Mac | Full-consolidation rerun: adds `full_consolidation` to `round6d_scorecard.json` and `systems_full_consolidation` to `round6d_grades_by_question.json`. The first run's data is left as it is |
+
+### Full-consolidation rerun (2026-12-09 to 10)
+
+The same scripts were reused, with these additions and changes:
+
+| Script | Runs on | What it does |
+|---|---|---|
+| `ask_arm.sh` | Mac | One model, end to end. Waits for the queue to drain, re-runs failed consolidations once with `consolidation/recover`, then drains again. Then it puts llama.cpp back to 8 × 32k, asks every arm, and retries `reflect` overflows at a larger context |
+| `lme_retry64k.py` | Mac | Retries a LongMemEval `reflect` call that overflowed 32k, with llama.cpp at 64k |
+| `nativefinal.py` | Mac | Builds the final `reflect` answers: the 32k answer, or the retry answer where the 32k call overflowed |
+| `finish_g3.sh` | Mac | After the asks: judge, analyze, pull llama.cpp metrics and logs, and snapshot the bank |
+| `snapshot.sh` | Mac | `pg_dump` of a Hindsight bank to the Mac, private and outside the repo. Needs `PGPW` set to the bank's Postgres password |
+| `remote_api_g3_restart.sh` | instance | Restarts `hindsight-api` from the run's original uv environment, so no dependency is re-resolved |
+
+Changes to existing scripts:
+
+- `run.sh` writes `HINDSIGHT_API_CONSOLIDATION_MAX_COMPLETION_TOKENS` when `CONS_MAX_TOKENS` is set. This was used
+  for the Gemma 3 12B drain only; see the report.
+- `lme.py` retries a failed `reflect` once and records the error.
+- `lme.py` takes the proxy port from `PROXY_PORT`. The rerun used 8892.

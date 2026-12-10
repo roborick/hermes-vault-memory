@@ -4,6 +4,12 @@
 
 > Published on 2026-12-09 as ROUND7.md and renamed to round 6d the same day. The GPU run was planned as part of round 6, and "Round 7" is the separate test of applying memory (corrections, superseded instructions, contradictions, forgetting) promised in the Reddit thread.
 
+> **Rerun to full consolidation, 2026-12-10.** The first run below was graded while thousands of facts were still
+> waiting for consolidation, which breaks the bake-off's own rule. It was rerun with no budget or time stop, and every
+> bank was drained before any question was asked. The new numbers are in
+> [Full-consolidation rerun](#full-consolidation-rerun-2026-12-09-to-10). The first run's numbers are kept below it,
+> labelled **partial consolidation**.
+
 Round 4 couldn't run Hindsight on local models. On a 24 GB Mac, the documented models needed an estimated 3 to 11
 days to process the corpus. This round rents one GPU and tries again:
 
@@ -13,7 +19,7 @@ days to process the corpus. This round rents one GPU and tries again:
   - Gemma 4 E2B, which is its llama.cpp default.
 - **Where the corpus went.** The private corpus was sent to that instance over SSH, to the owner's own cloud account
   and not to a SaaS, with the owner's explicit approval. The instance and everything attached to it was deleted
-  afterwards (see [Teardown](#teardown-and-cost)).
+  afterwards (see [Teardown](#teardown-and-cost-first-run)).
 
 Nothing else changed from [round 3](ROUND3.md):
 
@@ -29,7 +35,205 @@ Nothing else changed from [round 3](ROUND3.md):
 The vault control re-run in this round scored **73.0**, the same as rounds 3, 4 and 5b, so the harness still
 reproduces.
 
-## Short version
+## Full-consolidation rerun (2026-12-09 to 10)
+
+Same Hindsight 1.3.1, same llama.cpp b13069 and pinned GGUFs, same plugin replay of the 321 items, same 42 frozen
+questions, same Haiku reader and judge. What changed:
+
+- **No stop for budget or time.** Both banks were drained to **0 facts waiting** before any question was asked.
+- **Failed consolidations were re-run once** (Hindsight's `consolidation/recover`), then drained again.
+- **One GPU per model.** Two `g6e.xlarge` instances ran in parallel, one model each.
+- **Asks under the first run's conditions.** llama.cpp was put back to 8 slots × 32k for the questions. `reflect`
+  calls that overflowed 32k were retried once at 64k (Gemma 4 E2B) or one 128k slot (Gemma 3 12B), as in the first
+  run.
+
+### Short version (full consolidation)
+
+- **Consolidation fixes the plugin defaults.** The default observation-only recall went from near zero to about
+  half: **10.8 → 51.4** (Gemma 4 E2B) and **4.1 → 48.6** (Gemma 3 12B). The partial run's defaults rows measured an
+  unfinished store, not the setting.
+- **Once consolidated, the arms bunch together at 42–61, below the vault's 73.0.** The best arm is Gemma 3 12B
+  "all types, auto" at **60.8**. Every other arm is 41.9–54.1, and most gaps between arms are inside the ±11-point
+  noise of a single score.
+- **The partial run's best number did not hold up.** Gemma 3 12B "all types + tool" scored 64.9 on the partial
+  store and **54.1** fully consolidated. With the store complete, `recall_types` no longer matters much: defaults and
+  all-types scores are within a few points of each other for each model.
+- **`reflect` (Hindsight's own answer) on local models: 51.4 (Gemma 4 E2B) and 41.9 (Gemma 3 12B).** Round 3's
+  Haiku-backed `reflect` scored 73.0 on the same store design. Both local models still made up 2 answers each and
+  refused only 3 of 5 trick questions, against Haiku's 0 and 5/5.
+- **Against round 3's Haiku-backed Hindsight on the same arms, the local models are lower.** Auto + tool scored 51.4
+  (Gemma 3 12B) and 45.9 (Gemma 4 E2B), against 58.1. `reflect` scored 51.4 and 41.9, against 73.0.
+- **The one arm where local beats round 3 is plain auto-recall (48.6–51.4 against 10.8).** That is about timing,
+  not the model.
+  - **Round 3.** Its 10.8 came from the plugin's 3-second recall wait on a new chat
+    ([round 3](ROUND3.md)): recall there took 3.1 s, so 34 of 42 questions got no memory.
+  - **Here.** Recall took about 0.3 s, so every question got memory.
+- **Consolidating one month of history on local models took a day or more of GPU time.** It took 11 h for Gemma 4
+  E2B and 33 h for Gemma 3 12B, from first item to empty queue. The cost was about **US$88** of GPU time for both
+  models together (see [cost](#cost-of-the-rerun)).
+- **LongMemEval-S, the same 10 questions, Gemma 4 E2B, fully consolidated:** recall → reader **8/10** (partial run:
+  6/10), `reflect` **9/10** (partial run: 8/10), vault 9/10. Still too small to rank.
+
+### Results: the 42 frozen questions, partial vs full
+
+Score = (fully right + ½ × partly right) / 37. "Partial" is the first run's score from the
+[table below](#results-the-42-frozen-questions-first-run-partial-consolidation). "Full" is the rerun after the
+queues drained. Wrong counts wrong and stale. Recall p50 is the whole `reflect` call on the own-answer rows.
+Data: `full_consolidation` in [round6d_scorecard.json](round6d_scorecard.json) and `systems_full_consolidation` in
+[round6d_grades_by_question.json](round6d_grades_by_question.json).
+
+For reference:
+
+- **Vault control:** 73.0 (first run; the vault has no consolidation step and was not re-run).
+- **Round 3, Haiku-backed Hindsight, fully consolidated:** `reflect` 73.0, auto + tool 58.1, auto 10.8.
+
+| System | LLM inside Hindsight | Partial (first run) | **Full (rerun)** | Change | Fully right | Wrong | Made up | Missed | Trick | Recall p50 | Reader input |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hindsight all types, auto | Gemma 3 12B | 58.1 | **60.8** | +2.7 | 37.8 | 3 | 1 | 3 | 4/5 | 0.4 s | 18,953 |
+| Hindsight all types + tool | Gemma 3 12B | 64.9 | **54.1** | −10.8 | 29.7 | 5 | 1 | 3 | 4/5 | 0.9 s | 38,047 |
+| Hindsight auto + tool (defaults) | Gemma 3 12B | 6.8 | **51.4** | +44.6 | 29.7 | 4 | 1 | 6 | 4/5 | 0.6 s | 41,269 |
+| Hindsight auto (defaults) | Gemma 4 E2B | 10.8 | **51.4** | +40.6 | 18.9 | 4 | 0 | 2 | 5/5 | 0.3 s | 23,231 |
+| Hindsight `reflect` (own answer) | Gemma 4 E2B | 45.9 | **51.4** | +5.5 | 24.3 | 6 | 2 | 2 | 3/5 | 19.0 s | — |
+| Hindsight auto (defaults) | Gemma 3 12B | 4.1 | **48.6** | +44.5 | 24.3 | 6 | 1 | 4 | 4/5 | 0.3 s | 20,508 |
+| Hindsight all types, auto | Gemma 4 E2B | 41.9 | **48.6** | +6.7 | 21.6 | 6 | 0 | 3 | 5/5 | 0.4 s | 19,461 |
+| Hindsight auto + tool (defaults) | Gemma 4 E2B | 13.5 | **45.9** | +32.4 | 16.2 | 5 | 0 | 4 | 5/5 | 0.5 s | 46,754 |
+| Hindsight all types + tool | Gemma 4 E2B | 50.0 | **45.9** | −4.1 | 18.9 | 8 | 0 | 2 | 5/5 | 0.8 s | 39,024 |
+| Hindsight `reflect` (own answer) | Gemma 3 12B | 41.9 | **41.9** | 0.0 | 10.8 | 10 | 2 | 0 | 3/5 | 27.0 s | — |
+
+**By question type, full consolidation** ("changed" is the 7 questions whose fact changed during the month):
+
+| Arm | Policy | Decision | Kanban | Changed |
+|---|---:|---:|---:|---:|
+| Vault control (first run) | 95.0 | 64.3 | 65.4 | 64.3 |
+| Gemma 3 12B all types, auto | 65.0 | 50.0 | 57.7 | 71.4 |
+| Gemma 3 12B all types + tool | 60.0 | 50.0 | 46.2 | 64.3 |
+| Gemma 3 12B auto + tool (defaults) | 55.0 | 35.7 | 50.0 | 64.3 |
+| Gemma 4 E2B auto (defaults) | 50.0 | 35.7 | 61.5 | 50.0 |
+| Gemma 4 E2B `reflect` | 80.0 | 35.7 | 46.2 | 35.7 |
+| Gemma 3 12B auto (defaults) | 60.0 | 21.4 | 42.3 | 71.4 |
+| Gemma 4 E2B all types, auto | 80.0 | 28.6 | 46.2 | 28.6 |
+| Gemma 4 E2B auto + tool (defaults) | 50.0 | 28.6 | 53.8 | 42.9 |
+| Gemma 4 E2B all types + tool | 65.0 | 28.6 | 50.0 | 28.6 |
+| Gemma 3 12B `reflect` | 45.0 | 28.6 | 46.2 | 42.9 |
+
+**`reflect` details.**
+
+- **Gemma 4 E2B.** 23 of 42 calls overflowed 32k and all 23 succeeded at 64k. Four answers (D02, K01, K13, C07) are
+  Hindsight's own "output too long" error, not an overflow. The first run's rule did not retry that error (its K01
+  failed the same way), so they are graded as given, as wrong answers.
+- **Gemma 3 12B.** All 42 calls overflowed 32k on the fully consolidated bank, and all 42 succeeded on the one-slot
+  128k retry. The first run's 300-second timeout did not recur.
+
+### Banks when the questions were asked
+
+| | Gemma 4 E2B | Gemma 3 12B |
+|---|---:|---:|
+| Documents | 321 / 321 | 321 / 321 |
+| Nodes (facts + observations) | 7,254 (partial run: 4,816) | 14,419 (partial run: 8,857) |
+| Observations | 3,503 (partial run: 1,010) | 6,378 (partial run: 822) |
+| **Facts waiting for consolidation** | **0** (partial run: 2,786) | **0** (partial run: 7,030) |
+| Failed consolidations when the queue drained | 3 | 379 |
+| **Failed after one `recover` pass** | **0** | **7** |
+| Ingest, first item to last (incl. a pause for a Mac reboot) | 4.3 h | 7.1 h |
+| Drain after ingest, to 0 waiting | 6.8 h | 26.2 h |
+
+Gemma 3 12B's 379 failures were batch consolidation calls. Most were Gemma 3 leaving out text Hindsight requires
+(`_IncompleteAnswerError`, after which Hindsight splits the batch and asks again). The rest were context overflows
+(below). After one re-run, 7 remained failed; they are reported, not hidden.
+
+### Tuning during the Gemma 3 12B drain (disclosed)
+
+The task allowed tuning within Hindsight's documented settings if the drain stalled. Both changes are recorded in
+`results/tuning_log.jsonl` in the run directory and summarised in `full_consolidation.tuning` in the scorecard. They
+applied to the Gemma 3 12B drain only. Gemma 4 E2B drained at 8 × 32k with no change.
+
+1. **8 × 32k → 2 × 128k llama.cpp slots (05:42Z Dec 10, about 4,400 facts still waiting).** The total KV cache was
+   unchanged. As the bank grew, 108 consolidation calls had overflowed 32k, failures were climbing and the drain had
+   fallen to about 1.5 facts a minute. Consolidation runs one call at a time, so only one slot was ever busy.
+2. **`HINDSIGHT_API_CONSOLIDATION_MAX_COMPLETION_TOKENS=8192` (07:45Z Dec 10).** This is a documented Hindsight
+   setting; by default it has no limit.
+   - **Why.** With 128k of room, Gemma 3's consolidation replies ran away to about 94k generated tokens. Each attempt
+     ended only at the 1,800-second LLM timeout, and nothing completed for 1.9 h.
+   - **Why 8192.** The same cap this setup already used for retain.
+   - **Effect.** With the cap, the drain ran at 4–6 facts a minute until empty.
+   - **What this suggests.** At 32k the slot size was cutting these runaways off, which probably explains part of
+     Gemma 3's slow, failure-prone drain in both runs.
+
+So the Gemma 3 12B bank was consolidated partly under the original settings and partly under the tuned ones. The
+questions were asked at the original 8 × 32k.
+
+**Software note.** Restarting the Gemma 3 12B API once through `uvx` re-resolved seven transitive Python packages to
+newer patch and minor versions; `hindsight-api` itself stayed 1.3.1. It was switched back to the original environment
+from the start of the run within 25 minutes, during the drain. That restart also cleared the Gemma 3 API log up to
+that point. The counts above were recorded before then.
+
+### LongMemEval-S (full consolidation)
+
+The same fixed 10-question subset, official data and prompts, Haiku judge, Gemma 4 E2B.
+
+- **Fully drained first.** All 10 banks were drained to 0 waiting before asking: 486 sessions, 19,647 nodes and
+  9,816 observations.
+- **Recovered failures.** Two banks each had one failed consolidation, which was re-run and succeeded, leaving 0
+  failed.
+
+| Arm (same 10 questions) | Partial (first run) | **Full (rerun)** |
+|---|---:|---:|
+| Hindsight (Gemma 4 E2B) recall → Haiku reader | 6 / 10 | **8 / 10** |
+| Hindsight (Gemma 4 E2B) `reflect` (own answer) | 8 / 10 | **9 / 10** |
+| Vault BM25 → Haiku reader (first run) | 9 / 10 | — |
+
+- **One `reflect` retry.** One `reflect` call overflowed 32k and was retried at 64k, as on the corpus. Only that
+  answer was re-judged.
+- **Judge variance.** A full re-judge of all ten `reflect` answers gave 10/10, because the judge flipped one
+  unchanged answer (8a2466db) from wrong to right. The table uses 9/10, the stricter count. Both files are in the run
+  directory. Ten questions are still too few to separate these arms.
+
+### Snapshots
+
+Each Hindsight bank was dumped with `pg_dump` to the operator's Mac before teardown, so a future rerun can start from
+a fully consolidated store:
+
+- Gemma 4 E2B (corpus)
+- Gemma 3 12B (corpus)
+- the 10 LongMemEval banks
+
+They contain the private corpus. They are kept private, outside this repo, with sha256 sums recorded alongside them.
+
+### Teardown and cost of the rerun
+
+#### Teardown
+
+Checked with direct `describe-*` calls in the account and region:
+
+- **Instances.** Both terminated.
+- **Root volumes.** Both `InvalidVolume.NotFound`.
+- **Security group and key pair.** Both `NotFound`.
+- **CloudWatch alarms.** The four idle and hung-instance alarms were deleted, and 0 remain.
+- **Network interface and security-group rule.** Both NotFound. The Resource Groups Tagging API still listed them,
+  the volume and the instance after deletion; its index lags.
+- **Snapshots and AMIs.** 0 owned.
+- **Unrelated Elastic IP.** The one untagged Elastic IP already in the account, noted in the first run, was left
+  alone.
+- **Mac side.** All tunnels, monitors and the dedicated proxy were stopped.
+
+#### Cost of the rerun
+
+Estimate from CloudTrail launch and terminate times:
+
+| Item | Amount |
+|---|---:|
+| `g6e.xlarge`, Gemma 3 12B instance, 34.4 h at $1.861/h | $63.94 |
+| `g6e.xlarge`, Gemma 4 E2B instance (also ran LongMemEval), 12.2 h at $1.861/h | $22.72 |
+| 2 × 200 GB gp3 for the same hours | $1.02 |
+| **Total** | **≈ $87.70** |
+
+- **Haiku.** The proxy made 803 Haiku calls (reader, judge and LongMemEval) on the subscription, so the actual spend
+  was $0. API-equivalent: about $1.09.
+- **Both runs together.** About $111 of GPU time.
+
+---
+
+## Short version (first run, graded at partial consolidation)
 
 - **Consolidation could not finish on local models within budget, so no arm here is the clean "fully consolidated"
   comparison round 3 got.**
@@ -51,12 +255,12 @@ reproduces.
   - That is above round 3's Haiku-backed `+tool` arm (58.1, defaults) and inside the vault's error bars (73.0 ±11).
   - It is a non-default setting, labelled separately below.
 - **LongMemEval-S, 10-question fixed subset, Gemma 4 E2B: recall → reader 6/10, `reflect` 8/10, vault 9/10.** This
-  is too small to separate the systems; see [LongMemEval-S](#longmemeval-s). Round 6 already ran the vault on all
+  is too small to separate the systems; see [LongMemEval-S](#longmemeval-s-first-run-partial-consolidation). Round 6 already ran the vault on all
   500 questions (79.0%).
-- **Cost: about US$23 of GPU time (estimated; see [cost](#teardown-and-cost)).** All Haiku calls ran on the
+- **Cost: about US$23 of GPU time (estimated; see [cost](#teardown-and-cost-first-run)).** All Haiku calls ran on the
   subscription, so the actual spend on them was $0.
 
-## Results: the 42 frozen questions
+## Results: the 42 frozen questions (first run, partial consolidation)
 
 Percent of the 37 answerable questions. Round-3 rows are copied from [round3_scorecard.json](round3_scorecard.json);
 round-6d rows come from [round6d_scorecard.json](round6d_scorecard.json), with per-question labels in
@@ -124,7 +328,7 @@ world and experience facts included, and "missed" drops to 2 to 4.
 | Gemma 4 E2B `reflect` | 70.0 | 28.6 | 46.2 | 28.6 |
 | Gemma 3 12B `reflect` | 40.0 | 28.6 | 46.2 | 50.0 |
 
-## Ingest and consolidation
+## Ingest and consolidation (first run)
 
 Both banks were filled in parallel on the same GPU, each by its own `hindsight-api` 1.3.1 process (`local_external`
 mode, on the instance). Each had its own llama.cpp server and the same replay as round 3: 321 items, oldest first,
@@ -162,7 +366,7 @@ through the plugin's per-turn hooks.
     Both resumed from the replay's own saved state, without re-sending items.
   - **Deliberate pause.** Gemma 3 12B was paused for about 1.5 h to free the GPU for the LongMemEval ingest.
 
-## LongMemEval-S
+## LongMemEval-S (first run, partial consolidation)
 
 [Round 6](ROUND6.md#item-6-longmemeval-s) already ran the vault approach on all 500 LongMemEval-S questions (79.0%,
 GPT judge). Hindsight on a local model is far too slow for that.
@@ -228,7 +432,7 @@ GPT judge). Hindsight on a local model is far too slow for that.
 - **No second judge this round.** [Round 6](ROUND6.md#item-4-second-judge) measured Haiku-vs-GPT agreement at 77%.
 - **The 12k-context first attempt was discarded.** It is described above and not used.
 
-## Teardown and cost
+## Teardown and cost (first run)
 
 Teardown was done and checked with `describe-*` calls in the account and region:
 
@@ -260,6 +464,19 @@ Teardown was done and checked with `describe-*` calls in the account and region:
   above.
 
 ## What this means for a Hindsight user
+
+**Updated after the full-consolidation rerun:**
+
+- **Let consolidation finish before judging Hindsight.** Graded on a full store, the defaults are fine: 46–51 on both
+  local models, against 4–14 on the partial store. The first-run advice below about `recall_types` applies only
+  while a backlog exists.
+- **Budget a day or more of GPU time for a month of history on these local models.** That was 11 h for Gemma 4 E2B
+  and 33 h for Gemma 3 12B on an L40S. Set `HINDSIGHT_API_CONSOLIDATION_MAX_COMPLETION_TOKENS` when you give the
+  local model a large context: without it, Gemma 3 12B's consolidation replies ran away until the timeout.
+- **Fully consolidated, local-model Hindsight scored 42–61 here.** That is below both the vault (73.0) and round 3's
+  Haiku-backed `reflect` (73.0).
+
+**First run (partial consolidation):**
 
 - **Running Hindsight on local models is possible on one rented GPU, but slow.** Consolidation is the bottleneck,
   and in 1.3.1 it runs one operation at a time per bank. A month of one user's agent history left thousands of facts
