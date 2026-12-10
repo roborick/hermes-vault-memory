@@ -1,0 +1,125 @@
+{
+ "brutha": {
+  "binary": "Brutha Solo v1.0.3 (round 8b's binary), sha256 ccea4bc4b1941d3a56e93bdecfce8dbc39a315a8c923165f1bf0747049d2b1c3, re-checked; matches round 8b",
+  "license": "SoloFree: no license key, no account. license_status: mode SoloFree, solo_free true.",
+  "tiers_used": {
+   "primer": "always",
+   "character_save": "always",
+   "character_activate": "always",
+   "character_playbook_get": "always",
+   "memory_synthesize": "always",
+   "memory_search": "always",
+   "character_playbook_save": "admin, called through brutha_tool_call, worked without a key",
+   "character_playbook_list": "admin, called through brutha_tool_call, worked without a key"
+  },
+  "store": "a copy of round 8b's per-turn store (one memory_save per note and chat/Kanban turn); the memory_search control runs on the untouched copy, the pair on the copy that holds the Character",
+  "character": {
+   "built_with": [
+    "character_activate('brutha', read_only) for the Steward's setup rules",
+    "memory_synthesize x3, one per Steward setup question",
+    "composition of persona and playbooks by the agent model (Claude Haiku 5.5)",
+    "character_save(is_default_primer=true)",
+    "character_playbook_save x9 via brutha_tool_call"
+   ],
+   "persona_chars": 3182,
+   "persona_limit_from_steward": 3500,
+   "playbooks": 9,
+   "playbook_kinds": [
+    "checklist",
+    "reference",
+    "rule",
+    "workflow"
+   ],
+   "playbook_chars": [
+    1241,
+    1426,
+    842,
+    1216,
+    994,
+    708,
+    828,
+    730,
+    882
+   ],
+   "synthesize_calls": [
+    {
+     "secs": 2.79,
+     "count": 30,
+     "chars": 95277
+    },
+    {
+     "secs": 0.02,
+     "count": 30,
+     "chars": 132939
+    },
+    {
+     "secs": 0.02,
+     "count": 30,
+     "chars": 115651
+    }
+   ],
+   "composer_prompt_chars": 233201
+  },
+  "primer_per_chat": {
+   "r6": {
+    "chats": 62,
+    "primer_chars_median": 6231.0,
+    "primer_secs_median": 0.0035,
+    "playbook_decision_secs_median": 2.28,
+    "playbooks_loaded_per_chat_mean": 0.69,
+    "chats_with_a_playbook": 33,
+    "requested_but_not_found": 0,
+    "decision_failures": 0
+   },
+   "r7": {
+    "chats": 24,
+    "primer_chars_median": 6231.0,
+    "primer_secs_median": 0.0035,
+    "playbook_decision_secs_median": 2.32,
+    "playbooks_loaded_per_chat_mean": 1,
+    "chats_with_a_playbook": 17,
+    "requested_but_not_found": 0,
+    "decision_failures": 0
+   },
+   "probes": {
+    "chats": 17,
+    "primer_chars_median": 6231,
+    "primer_secs_median": 0.003,
+    "playbook_decision_secs_median": 2.16,
+    "playbooks_loaded_per_chat_mean": 0.47,
+    "chats_with_a_playbook": 6,
+    "requested_but_not_found": 0,
+    "decision_failures": 0
+   }
+  }
+ },
+ "honcho": {
+  "server": "Honcho 3.8.0, ghcr.io/plastic-labs/honcho@sha256:cb0a6ddee32e185eb5df00d46401db0ab190993f15304071fafedbf71fda1e05 (the live stack's image), own Colima VM, own Postgres/pgvector, Redis and Ollama; separate ports and workspace bakeoff-r9",
+  "deriver_and_dreams_model": "Claude Haiku 5.5 via the subscription proxy; embeddings from a local Ollama in the sandbox (same as the live stack's settings)",
+  "plugin": "Hermes honcho memory provider plugin 1.2.0, driven through Hermes' own MemoryManager hooks (round 3 replay)",
+  "config_as_live": {
+   "recallMode": "context",
+   "dialecticEnabled": false,
+   "contextTokens": 2000,
+   "prefetchSearchTokens": 600,
+   "injectionFrequency": "every-turn",
+   "firstTurnBaseWait": 2.0,
+   "sessionStrategy": "per-session"
+  },
+  "ingest": {
+   "items": 321,
+   "hooks": {
+    "initialize_all": 321,
+    "on_turn_start": 814,
+    "sync_all": 814,
+    "on_session_end": 157,
+    "on_memory_write": 164
+   },
+   "wall_secs": 107.9,
+   "deriver_queue_drained": "1655 of 1655 before any question"
+  },
+  "card": "After ingest the peer card was empty. Peer cards come from Honcho's dreams, so one omni dream per observer (the assistant peer and the user peer, each observing the user) and one card_refresh dream (the assistant observing the user) were scheduled through Honcho's own API and allowed to finish before any question. The assistant-observes-user card the plugin reads then held 6 facts.",
+  "injection": "Each new chat gets the plugin's system-block context plus its first-turn prefetch (representation and search sections), as the live setup does. At contextTokens 2000 the per-turn block is about 8,000 characters and the representation fills it, so the card section is cut before it reaches the model in most chats."
+ },
+ "isolation": "positive control 2026-12-10T16:56:52Z: sandboxed curl https://example.com -> exit 6, logged: deny(1) network-outbound /private/var/run/mDNSResponder. Brutha sessions: 0 deny lines, 0 HF requests."
+}

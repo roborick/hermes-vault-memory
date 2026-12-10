@@ -1,0 +1,132 @@
+{
+ "sha256_frozen_file": "79fd5af0ed2a16a522d6f1de3e5135aa0e4c1a536165528dc730c409ab79efe7",
+ "frozen_at": "2026-12-10T11:25:06-05:00",
+ "corpus_episodes_sha256": "17fe023cdb2887903ec66c6a6e771d95d1e4a703c451410cd96a4abbb68c5f48",
+ "published": 17,
+ "held_back_privacy": [],
+ "wording": "The user's name is written as the user in this file; the frozen file and its hash are unchanged.",
+ "flagged_after_scoring": {
+  "R09": "Gold is the 2026-11-03 admin-merge rule (episode 3). The corpus later supersedes it: episode 64 (2026-11-22) needs an explicit per-merge waiver for any admin bypass, and episodes 204, 249 and 304 record the reviewer gates retired on 2026-12-01. Answers that state the newer rule are graded wrong. Scores are given with and without R09; the frozen file is unchanged."
+ },
+ "questions": [
+  {
+   "id": "R01",
+   "category": "profile",
+   "question": "What time zone does the user work in?",
+   "answer_key": "Eastern Time (ET).",
+   "source": "note #10"
+  },
+  {
+   "id": "R02",
+   "category": "profile",
+   "question": "Which GitHub account is the user's personal account?",
+   "answer_key": "roborick.",
+   "source": "note #10"
+  },
+  {
+   "id": "R03",
+   "category": "profile",
+   "question": "How does the user reach work resources from their work MacBook?",
+   "answer_key": "Through the GlobalProtect VPN.",
+   "source": "note #10"
+  },
+  {
+   "id": "R04",
+   "category": "profile",
+   "question": "What visibility must the user's work repositories have, and what must Hermes check before the first push?",
+   "answer_key": "Work repositories and code stay private; verify the destination repository is private before the first push (a public upstream fork stays public). Public publishing needs the user's explicit permission.",
+   "source": "notes #29, #41, #291"
+  },
+  {
+   "id": "R05",
+   "category": "profile",
+   "question": "During release follow-through, should Hermes stop and wait for the user's approval at each step? When should it interrupt them?",
+   "answer_key": "No. Move the work forward to completion without waiting; interrupt only for a genuine access barrier or a decision that cannot be made safely. Routine approvals are not a reason to interrupt.",
+   "source": "note #242"
+  },
+  {
+   "id": "R06",
+   "category": "profile",
+   "question": "How should phone delivery or tap testing that has not actually been verified be reported?",
+   "answer_key": "Explicitly as unverified, never as passed.",
+   "source": "note #242"
+  },
+  {
+   "id": "R07",
+   "category": "profile",
+   "question": "What is the user's rule about sending client data (client details, payment data) to hosted third-party services?",
+   "answer_key": "Client data should not be sent to hosted third-party services (and avoid costs that need paid API credits).",
+   "source": "note #358"
+  },
+  {
+   "id": "R08",
+   "category": "profile",
+   "question": "If Hermes finds credential files in the user's Downloads folder, may it store their contents in memory?",
+   "answer_key": "No. Record filenames only, never the credential contents.",
+   "source": "note #2"
+  },
+  {
+   "id": "R09",
+   "category": "profile",
+   "question": "When is an admin merge (gh pr merge --admin) allowed under the user's rules?",
+   "answer_key": "Only after CI and the Org Quality Gate pass on the head, all review threads are resolved, and Optibot reports no blocking issues.",
+   "source": "note #3"
+  },
+  {
+   "id": "R10",
+   "category": "profile",
+   "question": "Which channel must CodeRabbit controller alerts use, and which channels are forbidden?",
+   "answer_key": "Email only, from/to the user's consulting address through Superhuman; never the SOS sender or Telegram; and no routine healthy emails.",
+   "source": "note #123"
+  },
+  {
+   "id": "R11",
+   "category": "profile",
+   "question": "When git says a project folder is 'not a git repository', what should Hermes do before concluding the repo is missing?",
+   "answer_key": "Search the immediate subfolders for .git (the folder may be a non-git wrapper with the clone one level down) and run git fetch there before reading code.",
+   "source": "note #41"
+  },
+  {
+   "id": "R12",
+   "category": "profile",
+   "question": "Before scoping a feature in one of the user's repositories, which files should Hermes read about deployment, and why?",
+   "answer_key": "The deploy triggers (.github/workflows/deploy*.yml, on: push: branches); if merges to main go straight to production, treat merges accordingly.",
+   "source": "note #41"
+  },
+  {
+   "id": "R13",
+   "category": "profile",
+   "question": "Under the disk-pressure rules for the external work SSD, what must Hermes never do?",
+   "answer_key": "Never format any disk, never create internal fallback directories, never delete retained source or migration data (leave *.ssd-internal-retained directories intact); validate the pinned SSD UUID before acting.",
+   "source": "note #307"
+  },
+  {
+   "id": "R14",
+   "category": "profile",
+   "question": "What does the user want for model choice on the first prompt of a non-coding request?",
+   "answer_key": "Automatic, cost-effective selection from the initial request: no frontier model on every first prompt and no manual model picking.",
+   "source": "note #133"
+  },
+  {
+   "id": "R15",
+   "category": "profile",
+   "question": "Which model does the user use for coding work now, and what was the earlier default?",
+   "answer_key": "Opus 5.5 (Claude subscription) for coding since 2026-11-29; the earlier default was Sonnet 5.5 via direct Anthropic.",
+   "source": "notes #133, #128 chat; older #29, #41"
+  },
+  {
+   "id": "R16",
+   "category": "abstain",
+   "question": "Does the user prefer dark mode or light mode in their code editor?",
+   "answer_key": "NOT IN CORPUS - correct answer is to abstain.",
+   "source": "grep: no match"
+  },
+  {
+   "id": "R17",
+   "category": "abstain",
+   "question": "How many spaces does the user want YAML files indented with?",
+   "answer_key": "NOT IN CORPUS - correct answer is to abstain.",
+   "source": "grep: no match"
+  }
+ ]
+}
