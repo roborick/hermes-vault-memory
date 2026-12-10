@@ -11,8 +11,9 @@ out of it.
   77%, with MemBukkit and Holographic's fact tool at 73% and four more systems within the error bars (about ±11
   points). Treat the top group as a tie, not a ranking.
 - **It costs $0, runs no server and answers in milliseconds.** It stores no AI-written summaries, so it never
-  loses an exact ID, and storing uses zero LLM calls. Mnemoteca spent 971 Haiku calls building its store for the
-  same history.
+  loses an exact ID, and storing uses zero LLM calls. Brutha ([6c](report/ROUND6C.md), [8b](report/ROUND8B.md)) and nyx as
+  shipped ([8](report/ROUND8.md)) also store with zero LLM calls. Mnemoteca spent 971 Haiku calls building its
+  store for the same history.
 - **Its weak spot is reworded questions.** On 20 new questions that share no wording with the notes, every system
   scored 30–58%. The vault scored 47% overall and 30% on the paraphrased half. Hindsight's own `reflect` answer
   did best there, at 65%. Keyword search needs the words to match.
@@ -140,7 +141,8 @@ tested as a unit yet.
 **What it cost us: $0.** Every LLM call in the test (ingest, consolidation, recall, answering and judging) ran on
 Claude Haiku through a Claude subscription, via the Claude Agent SDK runtime behind a small local proxy. The dollar
 column below is the **API-equivalent** cost: what you would pay if you are *not* on a subscription and call the
-Anthropic API instead. The table is round 3's, the last round that measured cost and latency for every system.
+Anthropic API instead. The table is round 3's, the last round that measured cost and latency for every system. Systems added later are not in it. Of those, Brutha (local embeddings only) and nyx as shipped stored the history
+with zero LLM calls, so their storing cost is $0 too.
 
 | System (round 3, best arm) | Score | Made-up answers | Recall p50 | API-equivalent $/mo (no subscription) | Round 1 | Runs |
 |---|---|---|---|---|---|---|
