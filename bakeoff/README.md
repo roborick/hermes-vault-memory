@@ -47,7 +47,9 @@ python -m bakeoff.adapters.fidelis ask fidelis --url http://127.0.0.1:8879
 python -m bakeoff.judge fidelis
 ```
 
-Keep the same disposable Fidelis server running through `ask`, then stop it. The adapter sends one verbatim
+Keep the same disposable Fidelis server and store running unchanged through `ask`, then stop the server. Use a
+fresh `BAKEOFF_DIR` for each comparison. Each `ask` replaces any existing answer rows for the arm. The adapter
+sends one verbatim
 record per episode to Fidelis and gives the shared reader up to eight ranked records and 33,000 characters.
 The retrieval path uses local embeddings. The harness still controls the reader and judge for scored runs.
 An offline synthetic check demonstrates ingestion and retrieval. Its output scores are plumbing checks.

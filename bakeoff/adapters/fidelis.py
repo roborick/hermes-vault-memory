@@ -24,6 +24,7 @@ import time
 from urllib.parse import urlsplit
 
 from bakeoff import common
+from bakeoff.freeze import sha
 from bakeoff.parallel import ask_all
 
 VERSION = "0.2.0"
@@ -51,6 +52,7 @@ class Fidelis:
             raise ValueError("Fidelis must be on loopback")
         self.host = str(address)
         self.port = endpoint.port
+        self.endpoint = [self.host, self.port]
 
     def request(self, path: str, payload: dict | None = None) -> dict:
         conn = http.client.HTTPConnection(self.host, self.port, timeout=HTTP_TIMEOUT)
@@ -79,6 +81,8 @@ class Fidelis:
 
 
 def ingest(arm: str, client: Fidelis) -> None:
+    corpus_path = common.CORPUS / "episodes.jsonl"
+    corpus_hash = sha(corpus_path)
     health = client.health()
     if health.get("store_loaded") is False and health.get("count") == -1:
         client.request("/query", {"text": "synthetic bake-off readiness probe", "limit": 1})
@@ -101,23 +105,32 @@ def ingest(arm: str, client: Fidelis) -> None:
             log.add(episode["n"], time.monotonic() - start)
         if not log.items or client.health().get("count") != len(log.items):
             raise RuntimeError("Fidelis stored record count differs from the nonempty corpus size")
+        if sha(corpus_path) != corpus_hash:
+            raise RuntimeError("The corpus changed during Fidelis ingestion")
         complete = True
     finally:
-        log.save(version=VERSION, record_unit="episode", complete=complete)
+        log.save(version=VERSION, record_unit="episode", complete=complete,
+                 endpoint=client.endpoint, corpus_episodes_sha256=corpus_hash)
 
 
 def ask(arm: str, client: Fidelis, top_k: int, context_chars: int) -> None:
     with (common.RESULTS / f"{arm}_ingest.json").open(encoding="utf-8") as file:
         log = json.load(file)
+    with (common.CORPUS / "questions_frozen.json").open(encoding="utf-8") as file:
+        frozen_questions = json.load(file)
+    corpus_hash = sha(common.CORPUS / "episodes.jsonl")
+    if log.get("corpus_episodes_sha256") != corpus_hash or frozen_questions.get("corpus_episodes_sha256") != corpus_hash:
+        raise RuntimeError("Ask requires the same corpus for question freeze and Fidelis ingest")
     health = client.health()
-    if not log.get("complete") or log.get("version") != VERSION or health.get("count") != log["episodes"]:
+    if (not log.get("complete") or log.get("version") != VERSION or log.get("endpoint") != client.endpoint
+            or health.get("count") != log["episodes"]):
         raise RuntimeError("Ask requires the successfully ingested Fidelis store")
 
     def recall(question: str) -> tuple[str, None]:
         result = client.request("/query", {"text": question, "limit": top_k})
         return "\n\n".join(memory["text"] for memory in result["memories"])[:context_chars], None
 
-    ask_all(arm, recall)
+    ask_all(arm, recall, fresh=True)
 
 
 def main() -> None:
