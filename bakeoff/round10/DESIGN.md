@@ -70,11 +70,15 @@ changes what fills the budget, not its size.
    (`common10.guard_ids()`). Arm D is not run on the guard set (it has no gold current values there; its overlay would
    be empty and its context identical to A's).
 3. **Secondary (private):** round 7's 8 superseded-instruction scenarios (U1-U8) and the 7 changed-fact questions of
-   round 5b (C01-C07, same text in round 6). Arms A, B and C only. B and C are built over the 375 private episodes in
-   date order with the same prompts and rules (episode text cut to 16,000 chars). Retrieval is round 6's vault capture
-   at padded depth (top 40 notes, 6,000-char excerpts, first 33,000 chars) with the same trigger rule; a pulled note
-   enters as its best 6,000-char excerpt for the query. Readers and judges are the ones those rounds used (round 7
-   prompts for U1-U8, round 6's reader and judge for C01-C07, GPT second judge in both). Only aggregates are published.
+   round 5b (C01-C07, same text in round 6). Arms A, B and C only. B and C are built once over the 321 private
+   session notes (the vault both rounds searched; round 7's 3 forgetting notes excluded) in date order, with the same
+   prompts and rules (note text cut to 16,000 chars; the notes do not separate user and assistant turns cleanly, so
+   arm B's change-phrase checks use the whole note). Arm A is the frozen padded vault capture of the item's round
+   (round 7 for U, round 6 for C: top 40 notes, 6,000-char excerpts) cut to 33,000 chars, byte-identical to those
+   rounds; the current index code ranks slightly differently past rank ~28, so B and C walk the stored hit order
+   rather than re-searching. Same trigger rule; a pulled note enters as its best 6,000-char excerpt for the query.
+   Readers and judges are the ones those rounds used (round 7 prompts for U1-U8, round 6's reader and judge for
+   C01-C07, GPT second judge in both). Only aggregates are published.
 
 ## Reader, judges, runs
 
