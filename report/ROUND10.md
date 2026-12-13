@@ -11,7 +11,7 @@ This round tests whether that overlay improves answers to questions whose facts 
 ways of building the table, plus an oracle table, against the unchanged vault, with the same reader, judges and run
 for every arm. The design, prompts, predicate list, trigger rule and success rule were frozen and committed
 ([DESIGN.md](../bakeoff/round10/DESIGN.md), commit `f392129`, plus `9684163` for the private-set harness) before any
-reader or judge call.
+reader or judge call. Both commits are kept in the history of PR #33, which landed on main as one squash commit.
 
 ## Short version
 
