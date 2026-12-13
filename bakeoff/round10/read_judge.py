@@ -1,6 +1,6 @@
 """Round 10: contexts, reader and the two judges for the public LongMemEval-S sets.
 
-  python -I read_judge.py contexts                 # results/ctx/<arm>.jsonl for A, B, C, D (no LLM)
+  python -I read_judge.py contexts [ABCD]          # results/ctx/<arm>.jsonl for A, B, C, D (no LLM)
   python -I read_judge.py read <arm> <run> [w]     # Haiku reader, round 6 / 8d prompt, max_tokens 1500
   python -I read_judge.py judge_haiku <arm> <run> [w]
   python -I read_judge.py judge_gpt <arm> <run> [w]   # run with HERMES_HOME unset (ChatGPT-plan login)
@@ -30,9 +30,9 @@ def arm_ids(arm):
     return c.ku_ids() if arm == "D" else c.all_ids()
 
 
-def contexts():
+def contexts(arms=ARMS):
     rk = {r["question_id"]: r["ranked"] for r in c.jsonl(c.RES / "ranked.jsonl")}
-    for arm in ARMS:
+    for arm in arms:
         tables = None
         if arm != "A":
             p = c.RES / "overlay" / f"{arm}.jsonl"
@@ -123,7 +123,7 @@ def judge(arm, run, which, workers=6):
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "contexts":
-        contexts()
+        contexts(tuple(sys.argv[2]) if len(sys.argv) > 2 else ARMS)
     elif cmd == "read":
         read(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 6)
     elif cmd in ("judge_haiku", "judge_gpt"):

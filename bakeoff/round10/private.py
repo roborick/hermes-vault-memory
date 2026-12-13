@@ -215,7 +215,13 @@ def read(run, workers=4):
 
 def judge_gpt(run):
     assert "HERMES_HOME" not in os.environ
-    from bakeoff.round7 import gpt_judge as g7
+    import importlib.util
+    # loaded by path under another name: the module drops every bakeoff.* entry from sys.modules while it loads,
+    # which breaks a normal package import of itself
+    spec = importlib.util.spec_from_file_location(
+        "r7_gpt_judge", Path(__file__).resolve().parent.parent / "round7" / "gpt_judge.py")
+    g7 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(g7)
     its = {it["id"]: (k, it) for k, it in items()}
     S = {it["id"]: it for k, it in items() if k == "U"}
     out = OUT / f"gpt_r{run}.jsonl"
