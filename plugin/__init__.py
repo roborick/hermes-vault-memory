@@ -24,7 +24,7 @@ if __package__:  # loaded by Hermes as a plugin package
     from .vault_memory.cli import make_handler, setup
     from .vault_memory.exporter import export
     from .vault_memory.index import VaultIndex
-else:  # imported as a plain module (e.g. pytest walking the repo root)
+else:  # imported as a plain module (plugin/ on sys.path, e.g. under pytest)
     from vault_memory import config as _config
     from vault_memory.activity import day_material
     from vault_memory.cli import make_handler, setup
