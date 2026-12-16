@@ -46,14 +46,16 @@ Restart Hermes (or start a new session) so the tools and skill load. After that,
 sessions in the background every 15 minutes. You can turn that off with `auto_export: false` and run `hermes
 vault-memory export` from cron or launchd instead.
 
-**Installed before the move to `plugin/`?** Earlier installs copied the whole repository. Remove and reinstall
-once; your settings in `config.yaml`, the vault and the index are kept:
+**Installed before the move to `plugin/`?** Earlier installs copied the whole repository, bake-off harness
+included. Switch once by reinstalling from the subfolder over the old install:
 
 ```bash
-hermes plugins remove vault-memory
-hermes plugins install roborick/hermes-vault-memory/plugin
-hermes plugins enable vault-memory
+hermes plugins install roborick/hermes-vault-memory/plugin --force
 ```
+
+That replaces the installed files and keeps your settings, the vault and the index. `hermes plugins update`
+cannot make this switch (it would fetch the whole repository again, and Hermes's install scan refuses that),
+and `hermes plugins remove` followed by a fresh install would drop the plugin's settings from `config.yaml`.
 
 ### Profiles
 

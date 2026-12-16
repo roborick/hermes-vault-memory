@@ -311,8 +311,9 @@ hermes plugins enable vault-memory
 hermes vault-memory export --days 30      # optional: backfill the last 30 days
 ```
 
-Installed before the plugin moved to `plugin/`? Run `hermes plugins remove vault-memory` once, then install and
-enable it again as above; settings, vault and index are kept. See [plugin/README.md](plugin/README.md#install).
+Installed before the plugin moved to `plugin/`? Switch once with `hermes plugins install
+roborick/hermes-vault-memory/plugin --force`; it keeps your settings, vault and index. See
+[plugin/README.md](plugin/README.md#install).
 
 ## Rerunning the bake-off
 
