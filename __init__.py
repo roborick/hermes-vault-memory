@@ -10,6 +10,7 @@ Not a memory provider: it runs next to Honcho, Mem0 or any other provider (or no
 """
 from __future__ import annotations
 
+import contextvars
 import json
 import logging
 import threading
@@ -32,7 +33,12 @@ else:  # imported as a plain module (e.g. pytest walking the repo root)
 
 log = logging.getLogger(__name__)
 HERE = Path(__file__).resolve().parent
-_state: dict[str, Any] = {"get": None, "last_index": 0.0, "last_export": 0.0, "exporting": False}
+_state: dict[str, Any] = {"get": None}
+# Throttle state per profile, keyed by the resolved cache folder: one gateway process can serve several Hermes
+# profiles, and one profile's refresh or running export must not hold back another's.
+_last_index: dict[str, float] = {}
+_last_export: dict[str, float] = {}
+_exporting: set[str] = set()
 _lock = threading.Lock()
 
 SEARCH_SCHEMA: dict[str, Any] = {
@@ -91,6 +97,7 @@ BRIEF_PROMPT = (
 
 
 def _settings():
+    """Settings with absolute paths, resolved against the Hermes home active in the calling thread."""
     return _config.load(_state["get"])
 
 
@@ -117,10 +124,11 @@ def handle_search(args: Any, **_: Any) -> str:
     try:
         st = _settings()
         idx = _index(st)
+        key = str(st.cache)
         with _lock:
-            if time.time() - _state["last_index"] > st.index_refresh_seconds:
+            if time.time() - _last_index.get(key, 0.0) > st.index_refresh_seconds:
                 idx.update()
-                _state["last_index"] = time.time()
+                _last_index[key] = time.time()
         hits = idx.search(q, k=limit, chars=chars, kind=a.get("kind") or None, since=a.get("since") or None)
         return idx.format(q, hits)
     except Exception as e:  # noqa: BLE001 - a tool must answer, not raise
@@ -138,15 +146,17 @@ def handle_activity(args: Any, **_: Any) -> str:
 
 
 def _export_in_background(force: bool = False) -> None:
+    # Resolve config and every path here, in the hook's thread, where the calling profile's Hermes home is bound.
     st = _settings()
     if not st.auto_export:
         return
+    key = str(st.cache)
     with _lock:
-        due = force or time.time() - _state["last_export"] > st.auto_export_interval_minutes * 60
-        if not due or _state["exporting"]:
+        due = force or time.time() - _last_export.get(key, 0.0) > st.auto_export_interval_minutes * 60
+        if not due or key in _exporting:
             return
-        _state["exporting"] = True
-        _state["last_export"] = time.time()
+        _exporting.add(key)
+        _last_export[key] = time.time()
 
     def run():
         try:
@@ -154,9 +164,13 @@ def _export_in_background(force: bool = False) -> None:
         except Exception as e:  # noqa: BLE001 - never break a turn
             log.warning("vault-memory export failed: %s", e)
         finally:
-            _state["exporting"] = False
+            with _lock:
+                _exporting.discard(key)
 
-    threading.Thread(target=run, name="vault-memory-export", daemon=True).start()
+    # Run in a copy of the caller's context as well, so anything the export reads from context variables
+    # (Hermes binds the active profile there) matches the profile whose hook fired.
+    ctx = contextvars.copy_context()
+    threading.Thread(target=ctx.run, args=(run,), name="vault-memory-export", daemon=True).start()
 
 
 def on_session_end(**_: Any) -> None:  # fires after every turn; throttled
