@@ -26,6 +26,11 @@ RUNS = 5
 SEED = 6
 N_BOOT = 10000
 ARMS = ("A", "B", "C", "D")
+# Post-hoc diagnostic (added after step-1 scoring, not pre-registered): D4 = round 4's stored recall-tool contexts
+# (plugin 0.28.x, engine 0.26.0, same corpus and construction) re-read now, to separate plugin/engine change from
+# reader/judge drift. Never eligible for the LME arm selection.
+POSTHOC = ("D4",)
+R4_TOOL = Path(os.environ.get("R4", "bakeoff-r4")) / "results/yantrikdb026+tool_answers.jsonl"
 TOOL_MARK = "[yantrikdb_recall tool result]\n"
 # Identifier-style questions: gold answer contains a PR/issue number, commit hash, task/AMI/other ID or version
 # (regex in DESIGN.md, run once over the frozen gold answers before any scoring).
@@ -77,7 +82,20 @@ def contexts():
         print(arm, len(rows))
 
 
-def read(run, workers=6):
+def contexts_d4():
+    ids = {q["id"] for q in questions()}
+    rows = {r["qid"]: r for r in jl(R4_TOOL) if r["qid"] in ids}
+    assert len(rows) == 42, len(rows)
+    with open(OUT / "ctx" / "D4.jsonl", "w") as f:
+        for qid in sorted(rows):
+            c = rows[qid]["context"]  # round 4 stored the first 8,000 chars; its block was empty
+            assert c.startswith(TOOL_MARK)
+            f.write(json.dumps({"arm": "D4", "qid": qid, "full_chars": rows[qid]["context_chars"], "context": c[:CUT],
+                                "recall_secs": rows[qid].get("recall_secs")}, ensure_ascii=False) + "\n")
+    print("D4", len(rows))
+
+
+def read(run, workers=6, arms=ARMS):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     os.environ["BAKEOFF_DIR"] = str(OUT / "bd")  # common.RESULTS etc. (unused paths, kept inside R11)
     from bakeoff import common
@@ -87,7 +105,7 @@ def read(run, workers=6):
     out = OUT / f"answers_r{run}.jsonl"
     done = {(r["arm"], r["qid"]) for r in jl(out) if r["label"] != "ERROR" and r["answer"] != "ERROR"}
     jobs = []
-    for arm in ARMS:
+    for arm in arms:
         for c in jl(OUT / "ctx" / f"{arm}.jsonl"):
             if (arm, c["qid"]) not in done:
                 jobs.append((arm, qs[c["qid"]], c["context"]))
@@ -186,7 +204,7 @@ def stats():
         lab = labels(judge)
         for sname, ids in sets.items():
             means = {}
-            for arm in ARMS:
+            for arm in ARMS + POSTHOC:
                 L = lab.get(arm, {})
                 m = {q: statistics.mean(L[q].values()) for q in ids if q in L and len(L[q]) == RUNS}
                 means[arm] = m
@@ -196,11 +214,17 @@ def stats():
                 summary["arms"].setdefault(judge, {}).setdefault(sname, {})[arm] = {
                     "n": len(m), "acc": round(100 * statistics.mean(m.values()), 1), "ci95": boot(list(m.values())),
                     "per_run": [round(x, 1) for x in per_run], "run_sd": round(statistics.stdev(per_run), 2)}
-            for arm in ("B", "C", "D"):
+            for arm in ("B", "C", "D") + POSTHOC:
                 common = sorted(set(means[arm]) & set(means["A"]))
                 if not common:
                     continue
                 d = [means[arm][q] - means["A"][q] for q in common]
+                if arm == "D4" and means.get("D"):  # post-hoc: 0.36.0 tool minus round 4 tool
+                    cd = sorted(set(means["D"]) & set(means["D4"]))
+                    dd = [means["D"][q] - means["D4"][q] for q in cd]
+                    summary.setdefault("posthoc_D_minus_D4", {}).setdefault(judge, {})[sname] = {
+                        "n": len(cd), "diff": round(100 * statistics.mean(dd), 1), "ci95": boot(dd),
+                        "better": sum(x > 0 for x in dd), "worse": sum(x < 0 for x in dd)}
                 summary["diffs"].setdefault(judge, {}).setdefault(sname, {})[arm] = {
                     "n": len(common), "diff": round(100 * statistics.mean(d), 1), "ci95": boot(d),
                     "better": sum(x > 0 for x in d), "worse": sum(x < 0 for x in d)}
@@ -217,8 +241,10 @@ if __name__ == "__main__":
     cmd, *rest = sys.argv[1:]
     if cmd == "contexts":
         contexts()
+    elif cmd == "contexts_d4":
+        contexts_d4()
     elif cmd == "read":
-        read(int(rest[0]), *(int(x) for x in rest[1:]))
+        read(int(rest[0]), *(int(x) for x in rest[1:2]), *([tuple(rest[2].split(","))] if len(rest) > 2 else []))
     elif cmd == "gpt":
         gpt(*(int(x) for x in rest))
     elif cmd == "stats":
