@@ -269,11 +269,13 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
 | [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md), [round 7](report/ROUND7.md), [round 8](report/ROUND8.md), [round 8b](report/ROUND8B.md), [round 8c](report/ROUND8C.md), [round 8d](report/ROUND8D.md), [round 8e](report/ROUND8E.md), [round 9](report/ROUND9.md), [round 10](report/ROUND10.md), [round 10b](report/ROUND10B.md) and [round 11](report/ROUND11.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
-| `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
-| [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
+| [`plugin/`](plugin/) | The **vault-memory** Hermes plugin: the only folder Hermes installs (`plugin.yaml`, `__init__.py`, `vault_memory/`, `skills/`, `templates/cron/` digest prompts) |
+| [`vault_memory/`](vault_memory/) | Import alias so the bake-off scripts load `plugin/vault_memory`; not installed |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |
 
 ## The vault-memory plugin
+
+The plugin lives in [`plugin/`](plugin/); that folder is all Hermes installs. Full documentation (configuration, profiles, digests, development): [plugin/README.md](plugin/README.md).
 
 The plugin does three things:
 - **Exports sessions.** Each finished Hermes chat or Kanban session becomes one Markdown note in a folder you
@@ -304,59 +306,14 @@ anywhere you wouldn't keep the raw chats.
 ### Install
 
 ```bash
-hermes plugins install roborick/hermes-vault-memory
+hermes plugins install roborick/hermes-vault-memory/plugin
 hermes plugins enable vault-memory
-hermes plugins config vault-memory        # optional: set the vault folder etc.
 hermes vault-memory export --days 30      # optional: backfill the last 30 days
-hermes vault-memory search "release checklist"
 ```
 
-Restart Hermes (or start a new session) so the tools and skill load. After that, the plugin exports finished
-sessions in the background every 15 minutes. You can turn that off with `auto_export: false` and run `hermes
-vault-memory export` from cron or launchd instead.
-
-### Configuration
-
-Settings live under `plugins.entries.vault-memory.settings` in `config.yaml`. Each one can also be set with an
-environment variable, `VAULT_MEMORY_<KEY>` in upper case.
-
-| Key | Default | Meaning |
-|---|---|---|
-| `vault_path` | `vault` | Vault root (absolute, `~`, or relative to the Hermes home). Point it inside your Obsidian vault if you use one. |
-| `sessions_folder` | `Sessions` | Folder in the vault for exported sessions |
-| `exclude_sources` | `[cron, subagent, oneshot, tool]` | Session sources never exported (add `kanban` to skip worker sessions) |
-| `exclude_globs` | `[]` | Vault-relative globs the index skips, e.g. `Private/*` |
-| `extra_scrub_patterns` | `[]` | Extra regexes removed from transcripts before export |
-| `quiet_minutes` | `10` | Idle time after which a session counts as finished (it is rewritten if it continues) |
-| `export_window_days` | `2` | How far back each incremental export looks |
-| `auto_export` / `auto_export_interval_minutes` | `true` / `15` | Background export from inside Hermes |
-| `index_refresh_seconds` | `60` | How often `vault_search` checks for changed files |
-| `timezone` | system local | IANA timezone for note dates and folders |
-| `user_label` | `User` | How your turns are labelled in notes |
-| `state_db` / `cache_dir` | `state.db` / `cache/vault-memory` | Relative to the Hermes home |
-
-### Plain folder or Obsidian?
-
-Either works, and the agent can't tell the difference. Obsidian adds a UI, phone sync and a graph for *you*.
-If you sync the vault to a phone, consider leaving `Sessions/` out of Sync: it holds full transcripts.
-
-### Nightly digest and morning brief (optional)
-
-The `templates/cron/` prompts are also registered as blueprints (`/blueprint` → `vault-memory:nightly-digest`,
-`vault-memory:morning-brief`). The digest is a short daily note that links to the raw sessions. It does not
-replace them: the report found that summaries drop the exact IDs people ask about. These two jobs are the
-only part that uses an LLM: they run on whatever model your Hermes cron jobs use, so they cost nothing extra
-on a subscription and two short agent runs a day on a pay-as-you-go API.
-
-### Development
-
-```bash
-uv venv && uv pip install pytest pyyaml ruff
-.venv/bin/ruff check . && .venv/bin/pytest
-```
-
-CI runs the same commands on Python 3.11–3.13. The tests cover the scrubber, the indexer and search, the
-exporter, plugin registration, and an offline end-to-end run of the bake-off harness on the sample corpus.
+Installed before the plugin moved to `plugin/`? Switch once with `hermes plugins install
+roborick/hermes-vault-memory/plugin --force`; it keeps your settings, vault and index. See
+[plugin/README.md](plugin/README.md#install).
 
 ## Rerunning the bake-off
 
