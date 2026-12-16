@@ -67,7 +67,7 @@ to 33,000 characters. That is the fairest comparison, because it removes "the va
 | OpenViking | 53% | `viking_search` | [3](report/ROUND3.md) |
 | Mnemosyne | 51% | configured, + tool | [3](report/ROUND3.md) |
 | Honcho | 47% | `honcho_search` | [3](report/ROUND3.md) |
-| YantrikDB | 43% | recall tool, newer engine | [4](report/ROUND4.md) |
+| YantrikDB | 43% | recall tool, newer engine; plugin 0.36.0 scored 30% (auto-recall block, 8k, same-run vault 69%) but tied the vault on LongMemEval-S (73% vs 72%) | [4](report/ROUND4.md), [11](report/ROUND11.md) |
 | Mem0 | 39% | `mem0_search` | [3](report/ROUND3.md) |
 | nyx | 38% | as shipped, prefetch; recall stays under 16k characters | [8](report/ROUND8.md) |
 | claude-mem | 24–28% | – | [4](report/ROUND4.md) |
@@ -202,6 +202,12 @@ did not test. Those numbers are from Honcho plugin 1.2.0; 1.3.0 injects a smalle
   current-state questions to the latest note per topic and leaves history questions on the control's retrieval, with
   0 LLM calls. It labelled only 15 of 78 knowledge-update questions as current-state and changed 6 contexts: no
   effect (-0.8, CI -2.1 to 0.0; guard unchanged).
+- **Round 11** ([report/ROUND11.md](report/ROUND11.md)) reruns YantrikDB with plugin 0.36.0, which its developer says
+  fixes round 4's gaps. Auto-recall now works (30%, was 0%), but on the private set every YantrikDB arm trails the
+  same-run vault by 40 to 50 points (CIs exclude zero), most on identifier questions (PR numbers, hashes, IDs). On
+  LongMemEval-S it ties the vault (72.6% vs 72.0%, paired +0.6, CI -4.0 to +5.0; GPT judge 80.8% vs 79.0%) with a
+  fifth of the context. The developer's "evidence for 94 vs the vault's 85" did not reproduce: the vault's gold turn
+  was in context on 94.5% of questions, the plugin's on 86.2% (default) and 92.8% (`capture=conversation`).
 - **Long-term shadow test** ([report/long-term-shadow/](report/long-term-shadow/)) has been running since
   2026-12-08. Five systems ingest each night's real sessions and are asked frozen weekly questions at 0, 1, 4
   and 12 weeks. It publishes numbers only, and one week of 10 questions swings about ±25 points, so read the trend.
@@ -262,7 +268,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md), [round 7](report/ROUND7.md), [round 8](report/ROUND8.md), [round 8b](report/ROUND8B.md), [round 8c](report/ROUND8C.md), [round 8d](report/ROUND8D.md), [round 8e](report/ROUND8E.md), [round 9](report/ROUND9.md), [round 10](report/ROUND10.md) and [round 10b](report/ROUND10B.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md), [round 7](report/ROUND7.md), [round 8](report/ROUND8.md), [round 8b](report/ROUND8B.md), [round 8c](report/ROUND8C.md), [round 8d](report/ROUND8D.md), [round 8e](report/ROUND8E.md), [round 9](report/ROUND9.md), [round 10](report/ROUND10.md), [round 10b](report/ROUND10B.md) and [round 11](report/ROUND11.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |
