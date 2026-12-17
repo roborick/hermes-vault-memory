@@ -63,6 +63,12 @@ Each Hermes profile keeps its own vault, index and export state. Relative paths 
 `cache/vault-memory`) resolve against the home of the profile whose session or tool call is running, also in a
 gateway that serves several profiles at once.
 
+### Non-English vaults
+
+Queries keep accented letters (ä, ö, ü, ß, é ...) inside words, the same way the index does, so `Prüfung`
+finds notes that contain `Prüfung`. Spelling variants are not folded: `Pruefung` or `Prufung` will not match
+`Prüfung`. Search for the spelling your notes use.
+
 ### Configuration
 
 Settings live under `plugins.entries.vault-memory.settings` in `config.yaml`. Each one can also be set with an
