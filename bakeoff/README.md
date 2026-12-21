@@ -54,6 +54,43 @@ record per episode to Fidelis and gives the shared reader up to eight ranked rec
 The retrieval path uses local embeddings. The harness still controls the reader and judge for scored runs.
 An offline synthetic check demonstrates ingestion and retrieval. Its output scores are plumbing checks.
 
+### Before scoring Fidelis
+
+Check storage and the embedding window separately. Run the optional
+[synthetic probe](check_fidelis.py) at the repository root in a fresh environment.
+It uses the released HTTP handler, a temporary Chroma store and an existing
+Ollama server on `127.0.0.1:11434` with `nomic-embed-text:latest` installed.
+It never reads a benchmark corpus. Use a separate process for this check.
+
+```bash
+python -m pip install 'fidelis-memory==0.2.0' 'mem0ai==2.2.1' 'ollama==0.6.5'
+python -m bakeoff.check_fidelis
+```
+
+**Storage.** The [0.2.0 handler](https://github.com/hermes-labs-ai/fidelis/blob/v0.2.0/src/fidelis/server.py)
+uses [`safe_add(kind="store")`](https://github.com/hermes-labs-ai/fidelis/blob/v0.2.0/src/fidelis/degrade.py).
+It embeds the whole input once and inserts one vector with the original text.
+The probe fails if Mem0's `add` or `generate_response` is called during that
+write, checks the insert and reads back the full synthetic text through
+`/query`. This covers the synchronous `/store` path. Other endpoints and
+the benchmark reader and judge have different behavior.
+
+**Retrieval.** Fidelis does no chunking or pooling across chunks on this path.
+Mem0 passes one input to Ollama's `/api/embed` with its default truncation
+setting. On Ollama 0.40.22 with model digest
+`0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f`,
+a 148,006-character record round-tripped. Changing its final word produced
+identical 768-dimensional vectors, while the same change affected short inputs.
+Both long requests reported 2,048 prompt tokens. Disabling truncation returned
+HTTP 400 for exceeding the context length. This is a local observation.
+Repeat the probe for your own model and settings. A passage near the end
+may be stored yet contribute nothing to retrieval.
+
+For a scored run, report the probe output, one record per episode, the
+retrieval limit and the shared reader's character budget. Disclose any
+window loss or uncertainty. A successful write cannot establish how much
+of each episode influenced its vector. Give a chunked variant a separate arm.
+
 ## A real run
 
 1. **LLM endpoint.** Use any OpenAI-compatible endpoint. The published run sent everything to Claude Haiku through
