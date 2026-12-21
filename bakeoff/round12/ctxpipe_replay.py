@@ -311,7 +311,7 @@ def read_context(situation):
             best, score = p, s
     if best:
         parts.append(f"=== .ai/memory/decisions/{best.name}\n{best.read_text()}")
-    rows = [l for l in (MEM / "glossary.md").read_text().splitlines()[3:] if any(k in l.lower() for k in kws)]
+    rows = [ln for ln in (MEM / "glossary.md").read_text().splitlines()[3:] if any(k in ln.lower() for k in kws)]
     if rows:
         parts.append("=== .ai/memory/glossary.md (matching rows)\n" + "\n".join(rows))
     return "\n\n".join(parts)
